@@ -1,0 +1,15 @@
+[
+  {
+    "origin": [
+      "https://algeria-job-sumit.web.app",
+      "https://algeria-job-sumit-admin.web.app",
+      "https://algeriajobsummit.com",
+      "https://www.algeriajobsummit.com",
+      "http://localhost:5173",
+      "http://localhost:5174"
+    ],
+    "method": ["GET", "HEAD", "PUT", "POST"],
+    "responseHeader": ["Content-Type"],
+    "maxAgeSeconds": 3600
+  }
+]

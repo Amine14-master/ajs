@@ -1,0 +1,52 @@
+{
+  "rules": {
+    "visitors": {
+      ".read": "auth != null",
+      ".indexOn": ["email"],
+      "$visitorId": {
+        ".write": "auth != null || !data.exists() || (!data.child('badgeUrl').exists() && newData.hasChild('badgeUrl'))",
+        ".validate": "newData.hasChildren(['nom', 'prenom', 'email', 'phone', 'wilaya', 'fonction'])"
+      }
+    },
+    "exhibitors": {
+      ".read": true,
+      "$exhibitorId": {
+        ".write": "auth != null || !data.exists()",
+        ".validate": "newData.hasChildren(['denomination', 'email', 'phone'])"
+      }
+    },
+    "sponsors": {
+      ".read": true,
+      "$sponsorId": {
+        ".write": "auth != null || !data.exists()",
+        ".validate": "newData.hasChildren(['denomination', 'email', 'phone'])"
+      }
+    },
+    "speakers": {
+      ".read": "auth != null",
+      "$speakerId": {
+        ".write": "auth != null || !data.exists()",
+        ".validate": "newData.hasChildren(['nom', 'prenom', 'email'])"
+      }
+    },
+    "messages": {
+      ".read": "auth != null",
+      "$messageId": {
+        ".write": "auth != null || (!data.exists() && newData.exists())",
+        ".validate": "newData.hasChildren(['name', 'email', 'message'])"
+      }
+    },
+    "programme": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+    "popup": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+    "settings": {
+      ".read": true,
+      ".write": "auth != null"
+    }
+  }
+}

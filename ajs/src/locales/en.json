@@ -1,0 +1,729 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "programme": "Program",
+    "sponsors": "Sponsors & Partners",
+    "exhibitors": "Exhibitors",
+    "contact": "Contact",
+    "exhibitorSpace": "Exhibitor Area",
+    "visitorBadge": "GET MY BADGE",
+    "events": "Events",
+    "events_agenda": "2027 Editions",
+    "events_agenda_desc": "Check the detailed schedule of all sessions, conferences, and workshops.",
+    "events_agenda_link": "View 2027 Editions",
+    "events_archives": "Archives",
+    "events_archives_desc": "Relive our past events and access shared resources.",
+    "events_archives_link": "Browse Archives",
+    "events_upcoming": "Upcoming Events",
+    "events_upcoming_desc": "Discover our upcoming summits, webinars, and professional networking sessions.",
+    "events_upcoming_link": "View all",
+    "changeLanguage": "Change language",
+    "visitors": "Visitors"
+  },
+  "hero": {
+    "title1": "ALGERIA JOB SUMMIT",
+    "title2": "ORAN 2027",
+    "subtitle": "The National Exhibition for Employment, Training, and Entrepreneurship",
+    "ctaTitle": "Where talent meets the companies building the future",
+    "ctaDesc": "Three days to promote your training programs, recruit new talents, build corporate partnerships, and foster professional growth.",
+    "ctaBtn": "Get my visitor badge",
+    "venueLabel": "Event Venue",
+    "venueValue": "Oran Convention Center (CCO)",
+    "dateLabel": "Event Dates",
+    "dateValue": "January 10, 11, and 12, 2027",
+    "statusLabel": "Status",
+    "statusValue": "Registration open",
+    "badge": "21st Edition • Oran 2027"
+  },
+  "about": {
+    "editions": "Editions",
+    "editions_desc": "Past and upcoming editions",
+    "tag": "About Us",
+    "title": "Why your company should exhibit at AJS Oran 2027",
+    "subtitle": "Participating in AJS goes beyond mere visibility. It is about meeting your future employees, showcasing your expertise, strengthening your brand, and building lasting professional relationships in Western Algeria.",
+    "feat1Title": "Establish Your Presence",
+    "feat1Desc": "Showcase your brand, your career opportunities, and your projects to a highly targeted audience.",
+    "feat2Title": "Meet Your Future Talent",
+    "feat2Desc": "Engage directly with motivated candidates and identify the perfect profiles for your needs.",
+    "feat3Title": "Highlight Your Expertise",
+    "feat3Desc": "Spotlight your innovations, your solutions, and your unique corporate culture.",
+    "feat4Title": "Expand Your Network",
+    "feat4Desc": "Create new synergies with participating companies, schools, institutions, and entrepreneurs."
+  },
+  "buttons": {
+    "becomeSponsor": "Become a Sponsor",
+    "becomeExhibitor": "Become an Exhibitor"
+  },
+  "home": {
+    "contact": {
+      "form": {
+        "sending": "Sending...",
+        "success": "Message sent successfully!",
+        "title": "Send us a message",
+        "name": "Full Name",
+        "name_ph": "Your first and last name",
+        "email": "Email",
+        "email_ph": "your@email.com",
+        "phone": "Phone",
+        "optional": "(Optional)",
+        "subject": "Subject",
+        "subject_ph": "Select a subject",
+        "subject_opt1": "Visitor Registration",
+        "subject_opt2": "Stand Booking",
+        "subject_opt3": "Partnership or Sponsoring",
+        "subject_opt4": "Media Accreditation",
+        "subject_opt5": "Program and Conferences",
+        "subject_opt6": "Other Request",
+        "msg": "Message",
+        "msg_ph": "How can we help you?",
+        "agree_1": "I agree to the",
+        "agree_2": "privacy policy",
+        "agree_3": "and the processing of my data.",
+        "submit": "Send Message",
+        "privacy": "Your data is secure and will never be shared."
+      },
+      "tag": "Reach out directly",
+      "title_1": "LET'S DISCUSS",
+      "title_2": "YOUR PARTICIPATION",
+      "desc": "Visitor badge, stand booking, partnership, or practical information: our team is here to assist and guide you.",
+      "info": {
+        "tag": "Information",
+        "title": "Contact Information",
+        "desc": "Our team is available from Sunday to Thursday to assist you.",
+        "email": "Email",
+        "phone": "Phone",
+        "address": "Office Address",
+        "address_value_1": "Organizer's office address: SARL Culture Communication,",
+        "address_value_2": "Résidence El Moustakbel Ain Allah, Dely Brahim, Algiers",
+        "hours": "Business Hours",
+        "days": "Sunday — Thursday",
+        "time": "8:00 AM — 5:00 PM (GMT+1)"
+      }
+    },
+    "countdown": {
+      "tag": "Countdown",
+      "btn_sponsor": "Become a Sponsor",
+      "btn_exhibitor": "Become an Exhibitor",
+      "btn_visitor": "Visitor Badge",
+      "title": "Oran is preparing for the 21st edition",
+      "days": "Days",
+      "hours": "Hours",
+      "minutes": "Minutes",
+      "seconds": "Seconds"
+    },
+    "features": {
+      "tag": "ONE EVENT, OPPORTUNITIES FOR EVERYONE",
+      "title_1": "Meet today the key players",
+      "title_2": "who will shape your future tomorrow",
+      "exhibitors_title": "Exhibitors",
+      "exhibitors_text": "Present your company, meet qualified talent, and boost your employer brand with an engaged audience. AJS provides you with a dedicated space to recruit, communicate, and build new partnerships.",
+      "exhibitors_btn": "Exhibit at AJS",
+      "visitors_title": "Visitors",
+      "visitors_text": "Discover companies that are hiring, interact directly with HR managers, and explore training, career paths, and opportunities capable of advancing your professional future.",
+      "visitors_btn": "Get my free badge",
+      "sponsors_title": "Sponsors & Partners",
+      "sponsors_text": "Associate your brand with a meaningful national event and affirm your commitment to employment, youth, training, and entrepreneurship.",
+      "sponsors_btn": "Become a Sponsor",
+      "media_title": "Media",
+      "media_text": "Cover the shifts in the job market, give a voice to decision-makers, and highlight the initiatives shaping employment and skills in Algeria.",
+      "media_btn": "Press Contact"
+    },
+    "agenda_preview": {
+      "tag": "The 21st Edition comes to Oran",
+      "title_1": "The 21st Edition",
+      "title_2": "comes to Oran",
+      "desc": "From January 10 to 12, 2027, the Oran Convention Center becomes the gathering point for companies, talent, training institutions, and entrepreneurial leaders. Three days to network, learn, recruit, and launch businesses.",
+      "date_label": "Dates",
+      "date_value": "January 10–12, 2027",
+      "location_label": "Venue",
+      "location_value": "Oran Convention Center (CCO)",
+      "ready_title": "Your next opportunity starts here",
+      "ready_desc": "Register now to secure your spot. Spaces are limited!",
+      "btn_register": "Get my free badge",
+      "btn_all": "Book a stand"
+    },
+    "gallery": {
+      "tag": "The experience in pictures",
+      "title_1": "The Algeria Job Summit experience",
+      "title_2": "in pictures",
+      "desc": "Relive the meetings, discussions, and highlights that marked the previous editions of AJS.",
+      "item_image": "image",
+      "item_video": "video"
+    },
+    "exhibitors": {
+      "btn": "View all exhibitors",
+      "tag": "Algeria Jobs Exhibitors",
+      "title_1": "THEY WILL BE PRESENT",
+      "title_2": "IN ORAN",
+      "desc": "Discover soon the companies, schools, organizations, and institutions that will participate in AJS Oran 2027.",
+      "btn_all": "Discover the exhibitors"
+    },
+    "sponsors": {
+      "btn": "Become a partner",
+      "tag": "Global AJS Network",
+      "title_1": "OUR SPONSORS &",
+      "title_2": "PARTNERS",
+      "desc": "Organizations committed to AJS in bringing together talent, skills, and opportunities.",
+      "btn_all": "View all sponsors"
+    },
+    "programme": {
+      "tag": "Program",
+      "title_1": "The Event",
+      "title_2": "Program",
+      "desc": "Conferences, practical workshops, HR meetings, career presentations, and networking sessions will set the pace for this 21st edition. The detailed program and speakers will be announced gradually.",
+      "day1": {
+        "name": "Day 1",
+        "date": "Sunday, January 10, 2027",
+        "events": [
+          {
+            "type": "Ceremony",
+            "title": "Opening",
+            "desc": "Official opening, company-talent meetings, and conferences on job market trends.",
+            "location": "CCO"
+          }
+        ]
+      },
+      "day2": {
+        "name": "Day 2",
+        "date": "Monday, January 11, 2027",
+        "events": [
+          {
+            "type": "Workshop",
+            "title": "Workshops & Training",
+            "desc": "Career workshops, recruitment, training, entrepreneurship, and new skills.",
+            "location": "CCO"
+          }
+        ]
+      },
+      "day3": {
+        "name": "Day 3",
+        "date": "Tuesday, January 12, 2027",
+        "events": [
+          {
+            "type": "Networking",
+            "title": "Networking",
+            "desc": "Networking, professional meetings, and closing of the edition.",
+            "location": "CCO"
+          }
+        ]
+      }
+    },
+    "connect_blocks": {
+      "scroll": "Scroll to discover",
+      "tag": "Connect • Learn • Grow",
+      "block1": {
+        "eyebrow": "01. Networking",
+        "title": [
+          "CONNECT WITH",
+          "DECISION MAKERS"
+        ],
+        "hl": "LEADERS",
+        "subtitle": "Meet the brilliant minds of the industry.",
+        "desc": "Engage with executives, HR managers, experts, and entrepreneurs in an environment designed to foster authentic and valuable connections."
+      },
+      "block2": {
+        "eyebrow": "02. Knowledge",
+        "title": [
+          "LEARN",
+          "FROM THE EXPERTS"
+        ],
+        "hl": "BEST",
+        "subtitle": "Acquire skills that will transform your career.",
+        "desc": "Attend conferences and practical workshops to better understand the job market, strengthen your skills, and prepare for your next professional step."
+      },
+      "block3": {
+        "eyebrow": "03. Opportunities",
+        "title": [
+          "TURN YOUR POTENTIAL",
+          "INTO OPPORTUNITY"
+        ],
+        "hl": "SUCCEED",
+        "subtitle": "Find the role that matches your potential.",
+        "desc": "Present your profile, discover hiring companies, and make the connections that can give a new direction to your career path."
+      }
+    },
+    "patronage": {
+      "tag": "Official Support",
+      "title_1": "Institutional partners for the 2027 edition — to be announced soon",
+      "title_2": ""
+    },
+    "showcase": {
+      "slide2": {
+        "title": "Networking",
+        "lead": "Unique opportunities for exchange",
+        "btn1": "View more",
+        "btn2": "Register"
+      },
+      "slide3": {
+        "title": "Conferences",
+        "lead": "Learn from top experts",
+        "btn1": "Program",
+        "btn2": "Speakers"
+      },
+      "tag": "Gallery",
+      "title_1": "Discover",
+      "title_2": "The Previous Edition",
+      "desc": "Relive the highlights of our last edition through these images.",
+      "slide1": {
+        "title": "Exhibition",
+        "lead": "Discover the latest industry innovations",
+        "btn1": "Sponsors",
+        "btn2": "Exhibitors"
+      }
+    },
+    "testimonials": {
+      "tag": "Testimonials",
+      "title": "THEY LIVED THE AJS EXPERIENCE",
+      "desc": "Companies, visitors, schools, and partners share what the Algeria Job Summit has brought to their projects, their recruitment, and their network.",
+      "t1": {
+        "text": "An exceptional event that allowed us to recruit excellent talent.",
+        "role": "CEO"
+      },
+      "t2": {
+        "text": "The organization was flawless, we will definitely be back next year.",
+        "role": "HR Director"
+      },
+      "t3": {
+        "text": "A great opportunity for our students to meet with top companies.",
+        "role": "Professor"
+      },
+      "t4": {
+        "text": "Without a doubt, the best job fair in Algeria.",
+        "role": "Founder"
+      },
+      "t5": {
+        "text": "We forged highly strategic partnerships during the event.",
+        "role": "General Manager"
+      },
+      "t6": {
+        "text": "Media coverage that truly matched the scale of the event.",
+        "role": "Journalist"
+      }
+    },
+    "press": {
+      "tag": "Press",
+      "title_1": "ALGERIA JOB SUMMIT IN THE",
+      "title_2": "MEDIA",
+      "desc": "Find reports, interviews, and publications dedicated to previous editions of the Algeria Job Summit.",
+      "btn": "Read the article"
+    },
+    "faq": {
+      "tag": "FAQ",
+      "title_1": "Frequently Asked",
+      "title_2": "Questions",
+      "desc": "Got questions? We have the answers.",
+      "q1": {
+        "q": "Is visitor registration free?",
+        "a": "Yes. Visitor access is free upon prior registration. Your personal badge will be emailed to you after validation."
+      },
+      "q2": {
+        "q": "Where will the Oran 2027 edition take place?",
+        "a": "The Oran edition will be held from January 10 to 12, 2027, at the Oran Convention Center (CCO)."
+      },
+      "q3": {
+        "q": "Is there also an edition planned in Algiers?",
+        "a": "Yes. An edition of the Algeria Job Summit is planned in Algiers in June 2027. Exact dates and venue will be announced soon."
+      },
+      "q4": {
+        "q": "Who should visit the exhibition?",
+        "a": "The exhibition welcomes students, recent graduates, professionals, job seekers, project leaders, entrepreneurs, and anyone looking to advance their career."
+      },
+      "cta": {
+        "title": "Have more questions?",
+        "desc": "Our team is available to answer them.",
+        "btn": "Contact us"
+      },
+      "q5": {
+        "q": "How can I become an exhibitor?",
+        "a": "Fill out the exhibitor form or request our commercial brochure. Our team will contact you to present the available spaces and packages."
+      },
+      "q6": {
+        "q": "How can I become a partner or sponsor?",
+        "a": "Contact our team to receive the partnership brochure and build a package tailored to your visibility and engagement goals."
+      },
+      "q7": {
+        "q": "Can I submit my resume (CV)?",
+        "a": "Yes. Prepare an updated CV, in both digital and printed versions, to present directly to participating companies."
+      }
+    },
+    "map": {
+      "title": "Oran Convention Center",
+      "address": "Route d'Ain El Turk, Oran, Algeria",
+      "btn": "Open in Google Maps",
+      "tag": "Event Venue"
+    }
+  },
+  "agenda_page": {
+    "title_1": "Our",
+    "title_2": "Agenda",
+    "desc": "Discover our upcoming events and get ready to transform your professional future with the Algeria Job Summit.",
+    "tag": "Upcoming Event",
+    "event_oran_title": "Algeria Job Summit - Oran Edition",
+    "event_oran_desc": "Join us for the next major edition of the Algeria Job Summit in Oran. An essential hub for professional opportunities, entrepreneurship, and innovation in Western Algeria.",
+    "event_oran_h1": "Over 50 national and international exhibitors",
+    "event_oran_h2": "Exclusive conferences on the future of employment",
+    "event_oran_h3": "Practical training workshops",
+    "event_oran_h4": "B2B networking sessions",
+    "program_title": "On the agenda:",
+    "btn_register": "Register Now",
+    "btn_exhibit": "Become an Exhibitor",
+    "past_title": "Past Events",
+    "status_done": "Completed",
+    "btn_archive": "Explore Photo Galleries",
+    "lbl_date": "Date",
+    "lbl_time": "Time",
+    "lbl_loc": "Location",
+    "event_oran_date": "January 10–12, 2027",
+    "event_oran_time": "09:00 AM - 06:00 PM",
+    "event_oran_loc": "Oran Convention Center (CCO)",
+    "event_past1_title": "Algeria Job Summit - Algiers Edition",
+    "event_past1_date": "May 12 - 14, 2024",
+    "event_past1_loc": "Algiers, Algeria",
+    "event_past2_title": "AJS Tech & Innovation",
+    "event_past2_date": "October 2023",
+    "event_past2_loc": "Oran, Algeria"
+  },
+  "archive_page": {
+    "title_1": "Our",
+    "title_2": "Archives",
+    "desc": "Relive the highlights of previous editions. A retrospective in pictures and videos of the energy and opportunities created by the Algeria Job Summit.",
+    "item_title": "Previous Edition",
+    "item_subtitle": "Algeria Job Summit"
+  },
+  "footer": {
+    "desc": "The national gathering that brings together talent, companies, training, and entrepreneurship.",
+    "links": "Quick Links",
+    "about": "About",
+    "programme": "Program",
+    "exhibitors": "Exhibitors",
+    "sponsors": "Sponsors & Partners",
+    "faq": "FAQ",
+    "legal": "Legal",
+    "legal_notice": "Legal Notice",
+    "privacy": "Privacy Policy",
+    "cgu": "Terms of Service",
+    "sitemap": "Sitemap",
+    "contact": "Contact",
+    "rights": "© 2027 Algeria Job Summit. All rights reserved.",
+    "made_in": "Made with ❤️ in Algeria",
+    "editions_info": "Oran: January 10–12, 2027 · Oran Convention Center | Algiers: June 2027 · Details coming soon"
+  },
+  "docs_page": {
+    "filter_all": "All",
+    "doc1_title": "Official Program 2027",
+    "doc1_date": "May 2027",
+    "doc1_desc": "Full 3-day schedule: conferences, workshops, roundtables, and detailed timings.",
+    "cat_prog": "Program",
+    "doc2_title": "2027 Edition Brochure",
+    "doc2_date": "May 2027",
+    "doc2_desc": "General overview and sponsorship offers for companies.",
+    "cat_comm": "Communication",
+    "doc3_title": "Exhibitor Guide 2027",
+    "doc3_date": "May 2027",
+    "doc3_desc": "Everything exhibiting companies need to know: setup, badges, regulations.",
+    "cat_exh": "Exhibitors",
+    "doc4_title": "Registration Form",
+    "doc4_date": "April 2027",
+    "doc4_desc": "Word form to fill out and send to reserve your exhibition space.",
+    "doc5_title": "Speaker List 2027",
+    "doc5_date": "May 2027",
+    "doc5_desc": "Biographies and photos of the 40+ expected national and international speakers.",
+    "doc6_title": "Exhibition Center Map",
+    "doc6_date": "May 2027",
+    "doc6_desc": "Interactive map of the SAFEX Exhibition Center: halls, stands, conference rooms, and access.",
+    "cat_logistics": "Logistics",
+    "doc7_title": "AJS Brand Guidelines",
+    "doc7_date": "Jul 2025",
+    "doc7_desc": "Logos, official colors, and visual templates for partners and media.",
+    "doc8_title": "Annual Report 2025",
+    "doc8_date": "Jan 2027",
+    "doc8_desc": "Review of the previous edition: key figures, impact, and testimonials.",
+    "cat_reports": "Reports",
+    "doc9_title": "Partner Dashboard",
+    "doc9_date": "May 2027",
+    "doc9_desc": "Consolidated data of confirmed partners, sponsorship levels, and benefits.",
+    "doc10_title": "Institutional Presentation",
+    "doc10_date": "April 2027",
+    "doc10_desc": "Presentation deck for official meetings and institutional outreach.",
+    "doc11_title": "Visitor FAQ 2027",
+    "doc11_date": "May 2027",
+    "doc11_desc": "Answers to the most frequent questions: access, parking, badges, program.",
+    "doc12_title": "Media Press Kit 2027",
+    "doc12_date": "May 2027",
+    "doc12_desc": "Press release, high-resolution photos, and PR materials for journalists.",
+    "tag": "Official Resources",
+    "title_1": "Documents to",
+    "title_2": "Download",
+    "desc": "Find all the official documents for the Algeria Job Summit, guides, and practical information.",
+    "stat_total": "Total Documents",
+    "stat_avail": "Available",
+    "stat_update": "Last Updated",
+    "search_placeholder": "Search for a document (e.g., Program, Guide)...",
+    "badge_popular": "Popular",
+    "lbl_size": "Size:",
+    "btn_download": "Download",
+    "empty_title": "No documents found",
+    "empty_desc": "Try using different keywords."
+  },
+  "exhibitors_page": {
+    "pack1_name": "9m² Stand",
+    "pack1_price": "153,000 DZD (Excl. VAT)",
+    "pack1_furn": "1 table, 3 chairs, front signage, carpet, waste bin, and power outlet.",
+    "pack1_ben1": "Visibility on the event website",
+    "pack1_ben2": "Participation announcement on our social media",
+    "pack1_ben3": "Mailing campaign inclusion",
+    "pack2_name": "12m² Stand",
+    "pack2_price": "204,000 DZD (Excl. VAT)",
+    "pack3_name": "15m² Stand",
+    "pack3_price": "225,000 DZD (Excl. VAT)",
+    "pack4_name": "18m² Stand",
+    "pack4_price": "306,000 DZD (Excl. VAT)",
+    "pack4_furn": "2 tables, 6 chairs, front signage, carpet, waste bin, power outlet, and reception desk.",
+    "pack4_ben1": "Premium visibility on the event website",
+    "pack5_name": "Bare Space",
+    "pack5_price": "15,000 DZD (Excl. VAT)/m²",
+    "pack5_furn": "Space delivered bare, without partitions, furniture, or carpet. Designed for exhibitors with custom stands.",
+    "pack6_name": "Incubator Zone",
+    "pack6_price": "125,000 DZD (Excl. VAT)",
+    "pack6_furn": "Special rate to encourage the startup ecosystem.",
+    "pack6_ben1": "Each exhibitor may include 1 to 2 startups in their space",
+    "ben1_title": "Access to a Large Talent Pool",
+    "ben1_desc": "Meet face-to-face with over 5,000 qualified candidates: engineers, students, technicians, and career changers—all motivated and ready to apply.",
+    "ben2_title": "Visibility & Employer Branding",
+    "ben2_desc": "Strengthen your image among future talent through your stand, your presence in the official program, and our digital partner channels.",
+    "ben3_title": "B2B & Institutional Networking",
+    "ben3_desc": "Connect with other companies and institutions in your industry.",
+    "ben4_title": "Speaking Opportunities & Conferences",
+    "ben4_desc": "Position your company as an innovation leader.",
+    "ben5_title": "Reports & Candidate Data",
+    "ben5_desc": "Receive a detailed post-event report: profiles of candidates met, visitor statistics, and impact measurement.",
+    "ben6_title": "Dedicated Support",
+    "ben6_desc": "An account manager will assist you from booking to setup.",
+    "title_tag": "Become an Exhibitor – Algeria Job Summit",
+    "title_1": "Exhibit at the",
+    "title_2": "Algeria Job Summit",
+    "desc": "Meet thousands of talents, boost your employer brand, and expand your network at the must-attend event of the year.",
+    "benefits_title": "Why exhibit at AJS?",
+    "packs_title": "Exhibitor Packages",
+    "packs_desc": "Choose the stand size and configuration that best fits your company's needs.",
+    "badge_recommended": "Recommended",
+    "lbl_furniture": "Furniture Included",
+    "lbl_benefits": "Benefits",
+    "btn_book": "Book this stand",
+    "form_title": "Book Your Stand",
+    "form_desc": "Fill out the form below to receive our commercial proposal."
+  },
+  "register_exhibitor": {
+    "success_title": "Request Sent!",
+    "success_msg": "Thank you for your interest. Your request has been successfully registered. Our team will review your application and contact you shortly.",
+    "btn_home": "Back to Home",
+    "tab_exh": "I am an Exhibitor",
+    "tab_sponsor": "I am a Sponsor",
+    "sec1_title": "1. Company Information",
+    "lbl_company": "Official Company Name *",
+    "lbl_sector": "Industry Sector *",
+    "lbl_address": "Full Company Address *",
+    "lbl_wilaya": "State/Wilaya *",
+    "ph_wilaya": "Select a Wilaya",
+    "sec2_title": "2. Representative & Contact",
+    "lbl_nom": "Representative's Last Name *",
+    "lbl_prenom": "Representative's First Name *",
+    "lbl_function": "Job Title *",
+    "ph_function": "E.g., HR Director, CEO...",
+    "lbl_email": "Email *",
+    "lbl_phone": "Main Phone *",
+    "lbl_phone2": "Phone 2 (Optional)",
+    "lbl_fix": "Landline (Optional)",
+    "lbl_fax": "Fax (Optional)",
+    "sec3_title": "3. Options & Logo",
+    "lbl_pack": "Select Package *",
+    "lbl_message": "Message (Optional)",
+    "lbl_logo": "Company Logo *",
+    "logo_btn": "Click to upload your logo",
+    "logo_hint": "PNG, JPG up to 2MB",
+    "btn_submitting": "Sending...",
+    "btn_submit": "Submit Request",
+    "form": {
+      "section1": "1. Representative details",
+      "denomination": "Company Name / Denomination *",
+      "denomination_ph": "Ex: SARL Algeria Job Summit",
+      "adresse": "Full Address *",
+      "adresse_ph": "Ex: 12 Employment Street, Oran",
+      "wilaya": "Wilaya *",
+      "wilaya_ph": "Select your Wilaya",
+      "phone": "Phone Number *",
+      "email": "Business Email *",
+      "nom": "Last Name *",
+      "prenom": "First Name *",
+      "fonction": "Job Title *",
+      "section2": "2. Company Information",
+      "secteur": "Industry Sector *",
+      "secteur_ph": "Ex: IT, Construction, Healthcare...",
+      "logo": "Company Logo (optional)",
+      "logo_hint": "Click or drag your logo here (JPG, PNG, max 3MB)"
+    }
+  },
+  "register_visitor": {
+    "tag_free": "Free Entry & Open to All",
+    "hero_title_1": "Visitor",
+    "hero_title_2": "Area",
+    "hero_desc": "Get your free badge and experience a unique event: meet top recruiters, attend conferences, and boost your career.",
+    "why_title": "Why participate in the",
+    "why_desc": "Three days dedicated to opportunities, professional networking, and continuous training.",
+    "benefits": [
+      {
+        "title": "Direct Meetings",
+        "desc": "Meet face-to-face with HR Directors and recruitment managers from over 80 companies."
+      },
+      {
+        "title": "Free Conferences",
+        "desc": "Attend sessions led by experts on AI, entrepreneurship, and market trends."
+      },
+      {
+        "title": "Networking",
+        "desc": "Build your network and connect with professionals in your industry."
+      },
+      {
+        "title": "Resume Coaching",
+        "desc": "Get personalized feedback on your CV and prepare for your interviews."
+      },
+      {
+        "title": "Startup Zone",
+        "desc": "Discover innovative startups and explore new trends."
+      },
+      {
+        "title": "Certificates",
+        "desc": "Obtain an official certificate of attendance to showcase your commitment on LinkedIn."
+      }
+    ],
+    "join_title": "Join the adventure.",
+    "join_desc": "Create your digital badge in seconds. It grants you full access to the exhibition, conferences, and networking areas.",
+    "join_bullets": [
+      "100% Free Access",
+      "Instant Digital Badge",
+      "Automatic Delivery by Email"
+    ],
+    "join_stats": "Join over 10,000<br/>registered participants",
+    "form": {
+      "nom": "Last Name *",
+      "nom_ph": "Your last name",
+      "prenom": "First Name *",
+      "prenom_ph": "Your first name",
+      "wilaya": "Wilaya *",
+      "wilaya_ph": "Select your Wilaya",
+      "fonction": "Occupation *",
+      "fonction_ph": "E.g., Developer...",
+      "secure": "Your data is secure and strictly confidential.",
+      "error": "An error occurred during registration."
+    },
+    "success": {
+      "title": "Congratulations!",
+      "subtitle": "Your registration is confirmed.",
+      "badge_ready": "Badge generated and ready",
+      "dl_pdf": "Download PDF",
+      "dl_img": "Download Image",
+      "email_sent": "An email with your badge has been sent to you.",
+      "btn_home": "Back to Home Page"
+    },
+    "btn_home": "Back to Home",
+    "lbl_email": "Email Address *",
+    "lbl_phone": "Phone *",
+    "btn_submitting": "Generating...",
+    "btn_submit": "Get My Free Badge",
+    "success_title": "Registration Successful!",
+    "success_msg": "Your visitor badge has been generated successfully. You will receive an email shortly with your participation details.",
+    "tag": "Visitor Area",
+    "title": "Request My Badge",
+    "desc": "Get free access to the summit and meet the best recruiters in Algeria.",
+    "lbl_fullname": "Full Name *",
+    "lbl_profession": "Profession / Studies *",
+    "ph_profession": "E.g., Web Developer, Master's Student",
+    "lbl_experience": "Years of Experience *",
+    "exp_student": "Student",
+    "exp_junior": "0 to 2 years (Junior)",
+    "exp_intermediate": "3 to 5 years (Intermediate)",
+    "exp_senior": "Over 5 years (Senior)"
+  },
+  "sponsors_page": {
+    "btn_become": "Become a Sponsor",
+    "packs": [
+      {
+        "features": [
+          "12m² exhibition space",
+          "Logo on all materials (Print & Web)",
+          "2 broadcasts on giant screens daily",
+          "VIP access for 4 people"
+        ],
+        "name": "Gold Sponsor",
+        "price": "1,785,000 DZD (Incl. VAT)"
+      },
+      {
+        "features": [
+          "9m² exhibition space",
+          "Logo on the website and banners",
+          "1 broadcast on giant screens",
+          "VIP access for 2 people"
+        ],
+        "name": "Silver Sponsor",
+        "price": "952,000 DZD (Incl. VAT)"
+      },
+      {
+        "features": [
+          "6m² exhibition space",
+          "Logo on the website",
+          "Standard access for 2 people"
+        ],
+        "name": "Bronze Sponsor",
+        "price": "595,000 DZD (Incl. VAT)"
+      }
+    ],
+    "benefits": {
+      "0": {
+        "title": "Maximum Visibility",
+        "desc": "Enjoy optimal visibility before, during, and after the event."
+      },
+      "1": {
+        "title": "Leadership Positioning",
+        "desc": "Assert your leadership in your sector and show your commitment to employment."
+      },
+      "2": {
+        "title": "High-Level Networking",
+        "desc": "Gain exclusive access to VIP areas and networking evenings gathering decision-makers, officials, and CEOs."
+      },
+      "3": {
+        "title": "Precise Targeting",
+        "desc": "Directly reach your target audience through our communication tools and qualified databases."
+      },
+      "4": {
+        "title": "Strategic Partnership",
+        "desc": "Develop lasting partnerships with key economic and institutional players."
+      },
+      "5": {
+        "title": "Return on Investment",
+        "desc": "Generate qualified leads and strengthen your brand image among a targeted audience."
+      }
+    },
+    "tag": "Sponsorship & Partnerships – Algeria Job Summit",
+    "title_main": "Sponsor the 21st Edition of the <span class=\"text-transparent bg-clip-text bg-gradient-to-r from-secondary-500 to-primary-500\">Algeria Job Summit</span>",
+    "desc_main": "Associate your brand with the benchmark event for the job market in Algeria.",
+    "sec_benefits_title": "Why Become a Sponsor?",
+    "sec_packs_title": "Sponsorship Packages",
+    "sec_packs_desc": "Choose the partnership package that will maximize your return on investment and institutional visibility.",
+    "recommended": "Recommended",
+    "included_services": "Included Services",
+    "sec_register_title": "Become a Sponsor",
+    "sec_register_desc": "Fill out the form below to receive our sponsorship brochure."
+  },
+  "alger_banner": {
+    "badge": "Official Announcement",
+    "subtitle": "Talent. Connections. Opportunities that change the future.",
+    "date_label": "Dates",
+    "date_value": "June 2027",
+    "loc_label": "Venue",
+    "loc_value": "Algiers (TBA)",
+    "cta_title": "Join the Algiers Edition",
+    "cta_desc": "Don't miss the recruitment event of the year.",
+    "cta_btn": "Get Notified"
+  }
+}

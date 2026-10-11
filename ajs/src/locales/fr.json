@@ -1,0 +1,729 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "about": "À propos",
+    "programme": "Programme",
+    "sponsors": "Sponsors & Partenaires",
+    "exhibitors": "Exposants",
+    "contact": "Contact",
+    "exhibitorSpace": "Espace Exposant",
+    "visitorBadge": "OBTENIR MON BADGE",
+    "events": "Événements",
+    "events_agenda": "Les éditions 2027",
+    "events_agenda_desc": "Consultez le planning détaillé de toutes les sessions, conférences et ateliers.",
+    "events_agenda_link": "Consulter les éditions 2027",
+    "events_archives": "Archives",
+    "events_archives_desc": "Revivez nos événements passés et accédez aux ressources partagées.",
+    "events_archives_link": "Parcourir les archives",
+    "events_upcoming": "Prochains événements",
+    "events_upcoming_desc": "Découvrez nos prochains sommets, webinaires et rencontres professionnelles.",
+    "events_upcoming_link": "Voir tout",
+    "changeLanguage": "Changer de langue",
+    "visitors": "Visiteurs"
+  },
+  "hero": {
+    "title1": "ALGERIA JOB SUMMIT",
+    "title2": "ORAN 2027",
+    "subtitle": "Le Salon national de l’emploi, de la formation et de l’entrepreneuriat",
+    "ctaTitle": "Là où les talents rencontrent les entreprises qui construisent l’avenir",
+    "ctaDesc": "Trois jours pour promouvoir vos formations, recruter de nouveaux apprenants, développer des partenariats avec les entreprises et accompagner la montée en compétences des talents.",
+    "ctaBtn": "Obtenir mon badge visiteur",
+    "venueLabel": "Lieu du sommet",
+    "venueValue": "Centre des Conventions d’Oran — CCO",
+    "dateLabel": "Dates de l'événement",
+    "dateValue": "10, 11 et 12 janvier 2027",
+    "statusLabel": "Statut",
+    "statusValue": "Inscriptions ouvertes",
+    "badge": "21ᵉ édition • Oran 2027"
+  },
+  "about": {
+    "editions": "Éditions",
+    "editions_desc": "Éditions précédentes et futures",
+    "tag": "À propos",
+    "title": "Pourquoi votre entreprise doit être présente à AJS Oran 2027",
+    "subtitle": "Participer à AJS, c’est aller au-delà de la simple visibilité. C’est rencontrer vos futurs collaborateurs, présenter vos métiers, renforcer votre réputation et créer des relations professionnelles durables dans l’Ouest algérien.",
+    "feat1Title": "Affirmez votre présence",
+    "feat1Desc": "Présentez votre marque, vos métiers et vos projets devant une audience ciblée.",
+    "feat2Title": "Rencontrez vos futurs talents",
+    "feat2Desc": "Échangez directement avec des candidats motivés et identifiez les profils adaptés à vos besoins.",
+    "feat3Title": "Valorisez votre savoir-faire",
+    "feat3Desc": "Mettez en lumière vos innovations, vos solutions et culture d’entreprise.",
+    "feat4Title": "Développez votre réseau",
+    "feat4Desc": "Créez de nouvelles synergies avec les entreprises, écoles, institutions et entrepreneurs présents."
+  },
+  "buttons": {
+    "becomeSponsor": "Devenir Sponsor",
+    "becomeExhibitor": "Devenir Exposant"
+  },
+  "home": {
+    "contact": {
+      "form": {
+        "sending": "Envoi en cours...",
+        "success": "Message envoyé avec succès!",
+        "title": "Envoyez-nous un message",
+        "name": "Nom complet",
+        "name_ph": "Votre nom et prénom",
+        "email": "Email",
+        "email_ph": "votre@email.com",
+        "phone": "Téléphone",
+        "optional": "(Optionnel)",
+        "subject": "Sujet",
+        "subject_ph": "Sélectionnez un sujet",
+        "subject_opt1": "Inscription visiteur",
+        "subject_opt2": "Réservation d’un stand",
+        "subject_opt3": "Partenariat ou sponsoring",
+        "subject_opt4": "Accréditation média",
+        "subject_opt5": "Programme et conférences",
+        "subject_opt6": "Autre demande",
+        "msg": "Message",
+        "msg_ph": "Comment pouvons-nous vous aider ?",
+        "agree_1": "J'accepte la",
+        "agree_2": "politique de confidentialité",
+        "agree_3": "et le traitement de mes données.",
+        "submit": "Envoyer le message",
+        "privacy": "Vos données sont sécurisées et ne seront jamais partagées."
+      },
+      "tag": "Nous joindre directement",
+      "title_1": "PARLONS DE",
+      "title_2": "VOTRE PARTICIPATION",
+      "desc": "Badge visiteur, réservation de stand, partenariat ou information pratique : notre équipe est à votre écoute pour vous accompagner.",
+      "info": {
+        "tag": "Informations",
+        "title": "Informations de Contact",
+        "desc": "Notre équipe est disponible du dimanche au jeudi pour vous aider.",
+        "email": "Email",
+        "phone": "Téléphone",
+        "address": "Adresse du Bureau",
+        "address_value_1": "Adresse du bureau de l’organisateur : SARL Culture Communication,",
+        "address_value_2": "Résidence El Moustakbel Ain Allah, Delly Brahim, Alger",
+        "hours": "Heures de Bureau",
+        "days": "Dimanche — Jeudi",
+        "time": "8:00 — 17:00 (GMT+1)"
+      }
+    },
+    "countdown": {
+      "tag": "Compte à rebours",
+      "btn_sponsor": "Devenir Sponsor",
+      "btn_exhibitor": "Devenir Exposant",
+      "btn_visitor": "Badge Visiteur",
+      "title": "Oran se prépare à accueillir la 21ᵉ édition",
+      "days": "Jours",
+      "hours": "Heures",
+      "minutes": "Minutes",
+      "seconds": "Secondes"
+    },
+    "features": {
+      "tag": "UN ÉVÉNEMENT, DES OPPORTUNITÉS POUR TOUS",
+      "title_1": "Rencontrez aujourd’hui les acteurs",
+      "title_2": "qui feront avancer votre avenir demain",
+      "exhibitors_title": "Exposants",
+      "exhibitors_text": "Présentez votre entreprise, rencontrez des talents qualifiés et valorisez votre marque employeur auprès d’un public engagé. L’AJS vous offre un espace privilégié pour recruter, communiquer et développer de nouveaux partenariats.",
+      "exhibitors_btn": "Exposer à l’AJS",
+      "visitors_title": "Visiteurs",
+      "visitors_text": "Découvrez les entreprises qui recrutent, échangez directement avec les responsables RH et explorez des formations, des métiers et des parcours capables de faire évoluer votre avenir professionnel.",
+      "visitors_btn": "Obtenir mon badge gratuit",
+      "sponsors_title": "Sponsors & Partenaires",
+      "sponsors_text": "Associez votre marque à un événement national porteur de sens et affirmez votre engagement en faveur de l’emploi, de la jeunesse, de la formation et de l’entrepreneuriat.",
+      "sponsors_btn": "Devenir sponsors",
+      "media_title": "Médias",
+      "media_text": "Couvrez les mutations du marché du travail, donnez la parole aux décideurs et mettez en lumière les initiatives qui façonnent l’emploi et les compétences en Algérie.",
+      "media_btn": "Contact Presse"
+    },
+    "agenda_preview": {
+      "tag": "La 21ᵉ édition arrive à Oran",
+      "title_1": "La 21ᵉ édition",
+      "title_2": "arrive à Oran",
+      "desc": "Du 10 au 12 janvier 2027, le Centre de Conventions d’Oran devient le point de rencontre des entreprises, des talents, des établissements de formation et des acteurs de l’entrepreneuriat. Trois journées pour rencontrer, apprendre, recruter et entreprendre.",
+      "date_label": "Dates",
+      "date_value": "10–12 janvier 2027",
+      "location_label": "Lieu",
+      "location_value": "Centre de Conventions d’Oran — CCO",
+      "ready_title": "Votre prochaine opportunité commence ici",
+      "ready_desc": "Inscrivez-vous dès maintenant pour sécuriser votre place. Les places sont limitées !",
+      "btn_register": "Obtenir mon badge gratuit",
+      "btn_all": "Réserver un stand"
+    },
+    "gallery": {
+      "tag": "L’expérience en images",
+      "title_1": "L’expérience Algeria Job Summit",
+      "title_2": "en images",
+      "desc": "Revivez les rencontres, les échanges et les moments forts qui ont marqué les précédentes éditions de AJS.",
+      "item_image": "image",
+      "item_video": "vidéo"
+    },
+    "exhibitors": {
+      "btn": "Voir tous les exposants",
+      "tag": "Exposants Algeria Jobs",
+      "title_1": "ILS SERONT AU RENDEZ-VOUS",
+      "title_2": "À ORAN",
+      "desc": "Découvrez prochainement les entreprises, écoles, organismes et institutions qui participeront à AJS Oran 2027.",
+      "btn_all": "Découvrir les exposants"
+    },
+    "sponsors": {
+      "btn": "Devenir partenaire",
+      "tag": "Réseau Global AJS",
+      "title_1": "NOS SPONSORS &",
+      "title_2": "PARTENAIRES",
+      "desc": "Des organisations engagées aux côtés de AJS pour rapprocher les talents, les compétences et les opportunités.",
+      "btn_all": "Voir tous les sponsors"
+    },
+    "programme": {
+      "tag": "Programme",
+      "title_1": "Le Programme de",
+      "title_2": "L'Événement",
+      "desc": "Conférences, ateliers pratiques, rencontres RH, présentations métiers et espaces de networking rythmeront cette 21ᵉ édition. Le programme détaillé et les intervenants seront annoncés progressivement.",
+      "day1": {
+        "name": "Jour 1",
+        "date": "Dimanche 10 janvier 2027",
+        "events": [
+          {
+            "type": "Cérémonie",
+            "title": "Ouverture",
+            "desc": "Ouverture officielle, rencontres entreprises-talents et conférences sur l’évolution du marché du travail.",
+            "location": "CCO"
+          }
+        ]
+      },
+      "day2": {
+        "name": "Jour 2",
+        "date": "Lundi 11 janvier 2027",
+        "events": [
+          {
+            "type": "Atelier",
+            "title": "Ateliers & Formations",
+            "desc": "Ateliers carrière, recrutement, formation, entrepreneuriat et nouvelles compétences.",
+            "location": "CCO"
+          }
+        ]
+      },
+      "day3": {
+        "name": "Jour 3",
+        "date": "Mardi 12 janvier 2027",
+        "events": [
+          {
+            "type": "Networking",
+            "title": "Networking",
+            "desc": "Networking, rencontres professionnelles et clôture de l’édition.",
+            "location": "CCO"
+          }
+        ]
+      }
+    },
+    "connect_blocks": {
+      "scroll": "Faites défiler pour découvrir",
+      "tag": "Connecter • Apprendre • Grandir",
+      "block1": {
+        "eyebrow": "01. Réseautage",
+        "title": [
+          "CONNECTEZ-VOUS",
+          "AUX DÉCIDEURS"
+        ],
+        "hl": "LES LEADERS",
+        "subtitle": "Rencontrez les esprits brillants de l'industrie.",
+        "desc": "Échangez avec des dirigeants, des responsables RH, des experts et des entrepreneurs dans un environnement pensé pour favoriser des rencontres utiles et authentiques."
+      },
+      "block2": {
+        "eyebrow": "02. Connaissance",
+        "title": [
+          "APPRENEZ",
+          "AUPRÈS DES EXPERTS"
+        ],
+        "hl": "MEILLEURS",
+        "subtitle": "Acquérez des compétences qui transformeront votre carrière.",
+        "desc": "Participez à des conférences et ateliers pratiques pour mieux comprendre le marché du travail, renforcer vos compétences et préparer votre prochaine étape professionnelle."
+      },
+      "block3": {
+        "eyebrow": "03. Opportunités",
+        "title": [
+          "TRANSFORMEZ VOTRE POTENTIEL",
+          "EN OPPORTUNITÉ"
+        ],
+        "hl": "RÉUSSIR",
+        "subtitle": "Trouvez le rôle qui correspond à votre potentiel.",
+        "desc": "Présentez votre profil, découvrez les entreprises qui recrutent et créez les connexions capables de donner une nouvelle direction à votre parcours."
+      }
+    },
+    "patronage": {
+      "tag": "Soutien Officiel",
+      "title_1": "Partenaires institutionnels de l’édition 2027 — annonce prochainement",
+      "title_2": ""
+    },
+    "showcase": {
+      "slide2": {
+        "title": "Networking",
+        "lead": "Des opportunités uniques d'échanges",
+        "btn1": "Voir plus",
+        "btn2": "S'inscrire"
+      },
+      "slide3": {
+        "title": "Conférences",
+        "lead": "Apprenez des meilleurs experts",
+        "btn1": "Programme",
+        "btn2": "Intervenants"
+      },
+      "tag": "Galerie",
+      "title_1": "Découvrez",
+      "title_2": "L'Édition Précédente",
+      "desc": "Revivez les moments forts de notre dernière édition à travers ces images.",
+      "slide1": {
+        "title": "Exposition",
+        "lead": "Découvrez les dernières innovations de l'industrie",
+        "btn1": "Sponsors",
+        "btn2": "Exposants"
+      }
+    },
+    "testimonials": {
+      "tag": "Témoignages",
+      "title": "ILS ONT VÉCU L’EXPÉRIENCE AJS",
+      "desc": "Entreprises, visiteurs, écoles et partenaires racontent ce que Algeria Job Summit a apporté à leurs projets, leurs recrutements et leur réseau.",
+      "t1": {
+        "text": "Un événement exceptionnel qui nous a permis de recruter d'excellents talents.",
+        "role": "CEO"
+      },
+      "t2": {
+        "text": "L'organisation était parfaite, nous reviendrons l'année prochaine.",
+        "role": "DRH"
+      },
+      "t3": {
+        "text": "Une belle opportunité pour nos étudiants de rencontrer les entreprises.",
+        "role": "Professeur"
+      },
+      "t4": {
+        "text": "Le meilleur salon de l'emploi en Algérie sans aucun doute.",
+        "role": "Fondateur"
+      },
+      "t5": {
+        "text": "Nous avons noué des partenariats stratégiques très importants.",
+        "role": "Directeur Général"
+      },
+      "t6": {
+        "text": "Une couverture médiatique à la hauteur de l'événement.",
+        "role": "Journaliste"
+      }
+    },
+    "press": {
+      "tag": "Presse",
+      "title_1": "ALGERIA JOB SUMMIT DANS LES",
+      "title_2": "MÉDIAS",
+      "desc": "Retrouvez les reportages, interviews et publications consacrés aux éditions précédentes de Algeria Job Summit.",
+      "btn": "Lire l'article"
+    },
+    "faq": {
+      "tag": "FAQ",
+      "title_1": "Questions",
+      "title_2": "Fréquentes",
+      "desc": "Vous avez des questions ? Nous avons les réponses.",
+      "q1": {
+        "q": "L’inscription visiteur est-elle gratuite ?",
+        "a": "Oui. L’accès visiteur est gratuit sur inscription préalable. Votre badge personnel vous sera envoyé après validation du formulaire."
+      },
+      "q2": {
+        "q": "Où se déroulera l’édition Oran 2027 ?",
+        "a": "L’édition Oran se tiendra du 10 au 12 janvier 2027 au Centre des Conventions d’Oran — CCO."
+      },
+      "q3": {
+        "q": "Une édition est-elle également prévue à Alger ?",
+        "a": "Oui. Une édition de Algeria Job Summit est prévue à Alger en juin 2027. Les dates précises et le lieu seront annoncés prochainement."
+      },
+      "q4": {
+        "q": "Qui peut visiter le salon ?",
+        "a": "Le salon accueille les étudiants, jeunes diplômés, professionnels, demandeurs d’emploi, porteurs de projets, entrepreneurs et toute personne souhaitant développer son parcours professionnel."
+      },
+      "cta": {
+        "title": "Vous avez d'autres questions ?",
+        "desc": "Notre équipe est à votre disposition pour y répondre.",
+        "btn": "Contactez-nous"
+      },
+      "q5": {
+        "q": "Comment devenir exposant ?",
+        "a": "Complétez le formulaire exposant ou demandez le dossier commercial. Notre équipe vous contactera pour vous présenter les espaces et les formules disponibles."
+      },
+      "q6": {
+        "q": "Comment devenir partenaire ou sponsor ?",
+        "a": "Contactez notre équipe afin de recevoir le dossier de partenariat et de construire une formule adaptée à vos objectifs de visibilité et d’engagement."
+      },
+      "q7": {
+        "q": "Puis-je déposer mon CV ?",
+        "a": "Oui. Préparez un CV actualisé, en version numérique et imprimée, afin de le présenter directement aux entreprises participantes."
+      }
+    },
+    "map": {
+      "title": "Centre des Conventions d'Oran",
+      "address": "Route d'Ain El Turk, Oran, Algérie",
+      "btn": "Ouvrir dans Google Maps",
+      "tag": "Lieu de l'Événement"
+    }
+  },
+  "agenda_page": {
+    "title_1": "Notre",
+    "title_2": "Agenda",
+    "desc": "Découvrez nos prochains événements et préparez-vous à transformer votre avenir professionnel avec l'Algeria Job Summit.",
+    "tag": "Prochain Événement",
+    "event_oran_title": "Algeria Job Summit - Édition Oran",
+    "event_oran_desc": "Rejoignez-nous pour la prochaine édition majeure de l'Algeria Job Summit à Oran. Un carrefour incontournable pour les opportunités professionnelles, l'entrepreneuriat et l'innovation dans l'Ouest algérien.",
+    "event_oran_h1": "Plus de 50 exposants nationaux et internationaux",
+    "event_oran_h2": "Conférences exclusives sur l'avenir de l'emploi",
+    "event_oran_h3": "Ateliers de formation pratiques",
+    "event_oran_h4": "Sessions de networking B2B",
+    "program_title": "Au programme :",
+    "btn_register": "S'inscrire maintenant",
+    "btn_exhibit": "Devenir exposant",
+    "past_title": "Événements Précédents",
+    "status_done": "Terminé",
+    "btn_archive": "Explorer les galeries photos",
+    "lbl_date": "Date",
+    "lbl_time": "Heure",
+    "lbl_loc": "Lieu",
+    "event_oran_date": "10–12 janvier 2027",
+    "event_oran_time": "09:00 - 18:00",
+    "event_oran_loc": "Centre des Conventions d'Oran — CCO",
+    "event_past1_title": "Algeria Job Summit - Édition Alger",
+    "event_past1_date": "12 - 14 Mai 2024",
+    "event_past1_loc": "Alger, Algérie",
+    "event_past2_title": "AJS Tech & Innovation",
+    "event_past2_date": "Octobre 2023",
+    "event_past2_loc": "Oran, Algérie"
+  },
+  "archive_page": {
+    "title_1": "Nos",
+    "title_2": "Archives",
+    "desc": "Revivez les moments forts des éditions précédentes. Une rétrospective en images et en vidéos de l'énergie et des opportunités créées par l'Algeria Job Summit.",
+    "item_title": "Édition Précédente",
+    "item_subtitle": "Algeria Job Summit"
+  },
+  "footer": {
+    "desc": "Le rendez-vous national qui rapproche les talents, les entreprises, la formation et l’entrepreneuriat.",
+    "links": "Liens Rapides",
+    "about": "À propos",
+    "programme": "Programme",
+    "exhibitors": "Exposants",
+    "sponsors": "Sponsors & Partenaires",
+    "faq": "FAQ",
+    "legal": "Légal",
+    "legal_notice": "Mentions Légales",
+    "privacy": "Politique de Confidentialité",
+    "cgu": "CGU / CGV",
+    "sitemap": "Plan du site",
+    "contact": "Contact",
+    "rights": "© 2027 Algeria Job Summit. Tous droits réservés.",
+    "made_in": "Made with ❤️ in Algeria",
+    "editions_info": "Oran : 10–12 janvier 2027 · Centre des Conventions d’Oran | Alger : juin 2027 · Informations prochainement"
+  },
+  "docs_page": {
+    "filter_all": "Tous",
+    "doc1_title": "Programme Officiel 2027",
+    "doc1_date": "Mai 2027",
+    "doc1_desc": "Planning complet des 3 jours : conférences, ateliers, tables rondes et horaires détaillés.",
+    "cat_prog": "Programme",
+    "doc2_title": "Brochure de l'édition 2027",
+    "doc2_date": "Mai 2027",
+    "doc2_desc": "Présentation générale et offres de sponsoring pour les entreprises.",
+    "cat_comm": "Communication",
+    "doc3_title": "Guide des Exposants 2027",
+    "doc3_date": "Mai 2027",
+    "doc3_desc": "Tout ce que les entreprises exposantes doivent savoir : installation, badges, règlement.",
+    "cat_exh": "Exposants",
+    "doc4_title": "Formulaire d'inscription",
+    "doc4_date": "Avril 2027",
+    "doc4_desc": "Formulaire Word à compléter et à envoyer pour réserver votre espace exposant.",
+    "doc5_title": "Liste des Speakers 2027",
+    "doc5_date": "Mai 2027",
+    "doc5_desc": "Biographies et photos des 40+ conférenciers nationaux et internationaux attendus.",
+    "doc6_title": "Plan du Palais des Expositions",
+    "doc6_date": "Mai 2027",
+    "doc6_desc": "Carte interactive du Palais SAFEX : halls, stands, salles de conférence et accès.",
+    "cat_logistics": "Logistique",
+    "doc7_title": "Charte Graphique AJS",
+    "doc7_date": "Juil 2025",
+    "doc7_desc": "Logos, couleurs officielles, templates visuels pour les partenaires et médias.",
+    "doc8_title": "Rapport Annuel 2025",
+    "doc8_date": "Janv 2027",
+    "doc8_desc": "Bilan de l'édition précédente : chiffres clés, impact et témoignages.",
+    "cat_reports": "Rapports",
+    "doc9_title": "Tableau de Bord Partenaires",
+    "doc9_date": "Mai 2027",
+    "doc9_desc": "Données consolidées des partenaires confirmés, niveaux de sponsoring et avantages.",
+    "doc10_title": "Présentation Institutionnelle",
+    "doc10_date": "Avril 2027",
+    "doc10_desc": "Support de présentation pour les réunions officielles et démarches institutionnelles.",
+    "doc11_title": "FAQ Visiteurs 2027",
+    "doc11_date": "Mai 2027",
+    "doc11_desc": "Réponses aux questions les plus fréquentes : accès, parking, badges, programme.",
+    "doc12_title": "Kit Presse Média 2027",
+    "doc12_date": "Mai 2027",
+    "doc12_desc": "Dossier de presse, photos haute résolution, communiqués pour les journalistes.",
+    "tag": "Ressources officielles",
+    "title_1": "Documents à",
+    "title_2": "télécharger",
+    "desc": "Retrouvez tous les documents officiels de l'Algeria Job Summit, guides et informations pratiques.",
+    "stat_total": "Total Documents",
+    "stat_avail": "Disponibles",
+    "stat_update": "Mise à jour",
+    "search_placeholder": "Rechercher un document (ex: Programme, Guide)...",
+    "badge_popular": "Populaire",
+    "lbl_size": "Taille:",
+    "btn_download": "Télécharger",
+    "empty_title": "Aucun document trouvé",
+    "empty_desc": "Essayez d'utiliser d'autres mots-clés."
+  },
+  "exhibitors_page": {
+    "pack1_name": "Stand 9m²",
+    "pack1_price": "153 000 DZD HT",
+    "pack1_furn": "01 table, 03 chaises, signalétique frontale, moquette au sol, corbeille et prise électrique.",
+    "pack1_ben1": "Visibilité sur le site de l'événement",
+    "pack1_ben2": "Annonce de participation sur nos réseaux sociaux",
+    "pack1_ben3": "Mailing",
+    "pack2_name": "Stand 12m²",
+    "pack2_price": "204 000 DZD HT",
+    "pack3_name": "Stand 15m²",
+    "pack3_price": "225 000 DZD HT",
+    "pack4_name": "Stand 18m²",
+    "pack4_price": "306 000 DZD HT",
+    "pack4_furn": "02 tables, 06 chaises, signalétique frontale, moquette au sol, corbeille, prise électrique, et desk de réception.",
+    "pack4_ben1": "Visibilité sur le site de l'événement",
+    "pack5_name": "Stand NU",
+    "pack5_price": "15 000 DZD HT/m²",
+    "pack5_furn": "Espace livré brut, sans cloison, mobilier et moquette. Destiné aux exposants disposant de stand personnalisé.",
+    "pack6_name": "Zone Incubateurs",
+    "pack6_price": "125 000 DZD HT",
+    "pack6_furn": "Tarif spécial pour encourager l'écosystème startup.",
+    "pack6_ben1": "Chaque exposant peut inclure 1 à 2 start-up dans son espace",
+    "ben1_title": "Accès à un Large Vivier de Talents",
+    "ben1_desc": "Rencontrez face-à-face plus de 5 000 candidats qualifiés : ingénieurs, étudiants, techniciens, cadres en reconversion — tous motivés et prêts à postuler.",
+    "ben2_title": "Visibilité & Marque Employeur",
+    "ben2_desc": "Renforcez votre image auprès des futurs talents grâce à votre stand, votre présence dans le programme officiel et nos canaux digitaux partenaires.",
+    "ben3_title": "Networking B2B & Institutionnel",
+    "ben3_desc": "Rencontrez d'autres entreprises et institutions de votre secteur.",
+    "ben4_title": "Prise de Parole & Conférences",
+    "ben4_desc": "Positionnez votre entreprise comme un leader de l'innovation.",
+    "ben5_title": "Rapports & Données Candidats",
+    "ben5_desc": "Recevez un rapport post-événement détaillé : profils des candidats rencontrés, statistiques de visite et mesure de l'impact.",
+    "ben6_title": "Accompagnement Dédié",
+    "ben6_desc": "Un chargé de compte vous accompagne de la réservation à l'installation.",
+    "title_tag": "Devenez Exposant – Algeria Job Summit",
+    "title_1": "Exposez au",
+    "title_2": "Algeria Job Summit",
+    "desc": "Rencontrez des milliers de talents, renforcez votre marque employeur et développez votre réseau lors de l'événement incontournable de l'année.",
+    "benefits_title": "Pourquoi exposer au AJS ?",
+    "packs_title": "Formules Exposants",
+    "packs_desc": "Choisissez la taille et la configuration de stand adaptées aux besoins de votre entreprise.",
+    "badge_recommended": "Recommandé",
+    "lbl_furniture": "Mobilier inclus",
+    "lbl_benefits": "Avantages",
+    "btn_book": "Réserver ce stand",
+    "form_title": "Réservez votre stand",
+    "form_desc": "Remplissez le formulaire ci-dessous pour recevoir notre offre commerciale."
+  },
+  "register_exhibitor": {
+    "success_title": "Demande Envoyée !",
+    "success_msg": "Merci pour votre intérêt. Votre demande a été enregistrée avec succès. Notre équipe examinera votre dossier et vous contactera prochainement.",
+    "btn_home": "Retour à l'accueil",
+    "tab_exh": "Je suis un Exposant",
+    "tab_sponsor": "Je suis un Sponsor",
+    "sec1_title": "1. Informations de l'entreprise",
+    "lbl_company": "Raison sociale officielle *",
+    "lbl_sector": "Secteur d'activité *",
+    "lbl_address": "Adresse complète de l'entreprise *",
+    "lbl_wilaya": "Wilaya *",
+    "ph_wilaya": "Sélectionnez une wilaya",
+    "sec2_title": "2. Représentant & Contact",
+    "lbl_nom": "Nom du représentant *",
+    "lbl_prenom": "Prénom du représentant *",
+    "lbl_function": "Fonction *",
+    "ph_function": "Ex: DRH, CEO...",
+    "lbl_email": "Email *",
+    "lbl_phone": "Téléphone principal *",
+    "lbl_phone2": "Téléphone 2 (Optionnel)",
+    "lbl_fix": "Fixe (Optionnel)",
+    "lbl_fax": "Fax (Optionnel)",
+    "sec3_title": "3. Options & Logo",
+    "lbl_pack": "Choix du Pack *",
+    "lbl_message": "Message (Optionnel)",
+    "lbl_logo": "Logo de l'entreprise *",
+    "logo_btn": "Cliquez pour ajouter votre logo",
+    "logo_hint": "PNG, JPG jusqu'à 2MB",
+    "btn_submitting": "Envoi en cours...",
+    "btn_submit": "Envoyer la demande",
+    "form": {
+      "section1": "1. Responsable de la participation",
+      "denomination": "Raison sociale / Dénomination *",
+      "denomination_ph": "Ex: SARL Algeria Job Summit",
+      "adresse": "Adresse complète *",
+      "adresse_ph": "Ex: 12 Rue de l'Emploi, Oran",
+      "wilaya": "Wilaya *",
+      "wilaya_ph": "Sélectionnez votre wilaya",
+      "phone": "Téléphone *",
+      "email": "Email professionnel *",
+      "nom": "Nom *",
+      "prenom": "Prénom *",
+      "fonction": "Fonction *",
+      "section2": "2. Informations sur l'entreprise",
+      "secteur": "Secteur d'activité *",
+      "secteur_ph": "Ex: Informatique, BTP, Santé...",
+      "logo": "Logo de l'entreprise (optionnel)",
+      "logo_hint": "Cliquez ou glissez votre logo (JPG, PNG, max 3Mo)"
+    }
+  },
+  "register_visitor": {
+    "tag_free": "Entrée Gratuite & Ouverte à Tous",
+    "hero_title_1": "Espace",
+    "hero_title_2": "Visiteurs",
+    "hero_desc": "Obtenez votre badge gratuit et vivez une expérience unique : rencontrez les meilleurs recruteurs, assistez aux conférences et boostez votre carrière.",
+    "why_title": "Pourquoi participer au",
+    "why_desc": "Trois jours dédiés aux opportunités, aux rencontres professionnelles et à la formation continue.",
+    "benefits": [
+      {
+        "title": "Rencontres Directes",
+        "desc": "Rencontrez face-à-face les DRH et responsables recrutement de +80 entreprises."
+      },
+      {
+        "title": "Conférences Gratuites",
+        "desc": "Assistez à des sessions animées par des experts : IA, entrepreneuriat et tendances."
+      },
+      {
+        "title": "Networking",
+        "desc": "Construisez votre réseau, rencontrez des professionnels de votre secteur."
+      },
+      {
+        "title": "Coaching CV",
+        "desc": "Bénéficiez d'un retour personnalisé sur votre CV et préparez vos entretiens."
+      },
+      {
+        "title": "Espace Startup",
+        "desc": "Découvrez les startups innovantes et explorez les nouvelles tendances."
+      },
+      {
+        "title": "Attestations",
+        "desc": "Obtenez une attestation officielle pour valoriser votre démarche sur LinkedIn."
+      }
+    ],
+    "join_title": "Rejoignez l'aventure.",
+    "join_desc": "Créez votre badge numérique en quelques secondes. Il vous donnera accès à l'ensemble du salon, aux conférences et à l'espace networking.",
+    "join_bullets": [
+      "Accès 100% gratuit",
+      "Badge numérique instantané",
+      "Envoi automatique par email"
+    ],
+    "join_stats": "Rejoignez +10,000<br/>participants inscrits",
+    "form": {
+      "nom": "Nom *",
+      "nom_ph": "Votre nom",
+      "prenom": "Prénom *",
+      "prenom_ph": "Votre prénom",
+      "wilaya": "Wilaya *",
+      "wilaya_ph": "Sélectionnez votre wilaya",
+      "fonction": "Fonction *",
+      "fonction_ph": "Ex: Développeur...",
+      "secure": "Vos données sont sécurisées et strictement confidentielles",
+      "error": "Une erreur s'est produite lors de l'inscription."
+    },
+    "success": {
+      "title": "Félicitations !",
+      "subtitle": "Votre inscription est confirmée.",
+      "badge_ready": "Badge généré et prêt",
+      "dl_pdf": "Télécharger PDF",
+      "dl_img": "Télécharger Image",
+      "email_sent": "Un email avec votre badge vous a été envoyé.",
+      "btn_home": "Retour à la page d'accueil"
+    },
+    "btn_home": "Retour à l'accueil",
+    "lbl_email": "Adresse Email *",
+    "lbl_phone": "Téléphone *",
+    "btn_submitting": "Création en cours...",
+    "btn_submit": "Obtenir mon Badge Gratuit",
+    "success_title": "Inscription Réussie !",
+    "success_msg": "Votre badge visiteur a été généré avec succès. Vous recevrez très prochainement un email avec les détails de votre participation.",
+    "tag": "Espace Visiteur",
+    "title": "Demander mon Badge",
+    "desc": "Accédez gratuitement au sommet et rencontrez les meilleurs recruteurs en Algérie.",
+    "lbl_fullname": "Nom complet *",
+    "lbl_profession": "Profession / Études *",
+    "ph_profession": "Ex: Développeur Web, Étudiant en Master",
+    "lbl_experience": "Années d'expérience *",
+    "exp_student": "Étudiant",
+    "exp_junior": "0 à 2 ans (Junior)",
+    "exp_intermediate": "3 à 5 ans (Intermédiaire)",
+    "exp_senior": "Plus de 5 ans (Senior)"
+  },
+  "sponsors_page": {
+    "btn_become": "Devenir Sponsor",
+    "packs": [
+      {
+        "features": [
+          "12m² d'espace d'exposition",
+          "Logo sur tous les supports (Print & Web)",
+          "2 passages sur les écrans géants par jour",
+          "Accès VIP pour 4 personnes"
+        ],
+        "name": "Sponsor Gold",
+        "price": "1 785 000 DZD TTC"
+      },
+      {
+        "features": [
+          "9m² d'espace d'exposition",
+          "Logo sur le site web et bannières",
+          "1 passage sur les écrans géants",
+          "Accès VIP pour 2 personnes"
+        ],
+        "name": "Sponsor Silver",
+        "price": "952 000 DZD TTC"
+      },
+      {
+        "features": [
+          "6m² d'espace d'exposition",
+          "Logo sur le site web",
+          "Accès standard pour 2 personnes"
+        ],
+        "name": "Sponsor Bronze",
+        "price": "595 000 DZD TTC"
+      }
+    ],
+    "benefits": {
+      "0": {
+        "title": "Visibilité Maximale",
+        "desc": "Bénéficiez d'une visibilité maximale avant, pendant et après l'événement."
+      },
+      "1": {
+        "title": "Positionnement Leader",
+        "desc": "Affirmez votre leadership dans votre secteur et marquez votre engagement en faveur de l'emploi."
+      },
+      "2": {
+        "title": "Réseautage de Haut Niveau",
+        "desc": "Accédez en exclusivité aux espaces VIP et aux soirées de networking regroupant décideurs, officiels et chefs d'entreprise."
+      },
+      "3": {
+        "title": "Ciblage Précis",
+        "desc": "Atteignez directement votre cible grâce à nos outils de communication et nos bases de données qualifiées."
+      },
+      "4": {
+        "title": "Partenariat Stratégique",
+        "desc": "Développez des partenariats durables avec les principaux acteurs économiques et institutionnels."
+      },
+      "5": {
+        "title": "Retour sur Investissement",
+        "desc": "Générez des leads qualifiés et renforcez votre image de marque auprès d'une audience ciblée."
+      }
+    },
+    "tag": "Sponsoring & Partenariats – Algeria Job Summit",
+    "title_main": "Sponsoriser la 21ᵉ édition du <span class=\"text-transparent bg-clip-text bg-gradient-to-r from-secondary-500 to-primary-500\">Algeria Job Summit</span>",
+    "desc_main": "Associez votre image à l'événement de référence sur le marché de l'emploi en Algérie.",
+    "sec_benefits_title": "Pourquoi devenir Sponsor ?",
+    "sec_packs_title": "Formules Sponsoring",
+    "sec_packs_desc": "Choisissez la formule de partenariat qui maximisera votre retour sur investissement et votre visibilité institutionnelle.",
+    "recommended": "Recommandé",
+    "included_services": "Prestations incluses",
+    "sec_register_title": "Devenir Sponsor",
+    "sec_register_desc": "Remplissez le formulaire ci-dessous pour recevoir notre dossier de sponsoring."
+  },
+  "alger_banner": {
+    "badge": "Annonce Officielle",
+    "subtitle": "Des talents. Des rencontres. Des opportunités qui changent l'avenir.",
+    "date_label": "Dates",
+    "date_value": "Juin 2027",
+    "loc_label": "Lieu",
+    "loc_value": "Alger (annoncé prochainement)",
+    "cta_title": "Rejoignez l'édition Alger",
+    "cta_desc": "Ne manquez pas l'événement recrutement de l'année.",
+    "cta_btn": "Être informé(e)"
+  }
+}
