@@ -41,16 +41,15 @@ Thumbs.db
 # Loose media and non-app files
 *.mp4
 **/*.mp4
-!**/public/videos/promo-ajs-2027.mp4
-!**/public/assets/images/staf/++++ (2).mp4
-!**/public/assets/images/staf/++++ (3).mp4
-!**/public/images/WhatsApp Video 2026-10-04 at 09.38.34.mp4
+!**/videos/promo-ajs-2027.mp4
+!**/images/WhatsApp Video 2026-10-04 at 09.38.34.mp4
+!**/assets/images/**
+!**/assets/archive/**
 *.docx
 **/*.docx
 *.pdf
 **/*.pdf
 *.zip
 **/*.zip
-**/assets/archive/
 test_php_mail.php
 client_final/
