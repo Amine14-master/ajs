@@ -1,0 +1,388 @@
+"use client";
+
+import React, { useState, useEffect } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { motion } from "motion/react";
+import { useAuth } from "@/context/AuthContext";
+import { useLanguage } from "@/context/LanguageContext";
+import { rtdb } from "@/lib/firebase";
+import { ref, get } from "firebase/database";
+
+interface SchoolPartnerItem {
+  name: { fr: string; en: string; ar: string };
+  type: { fr: string; en: string; ar: string };
+  wilaya: { fr: string; en: string; ar: string };
+  logo?: string;
+}
+
+export default function EspaceEcoleLandingPage() {
+  const { user, role } = useAuth();
+  const { language, t, isRtl } = useLanguage();
+  const router = useRouter();
+  const [schools, setSchools] = useState<SchoolPartnerItem[]>([]);
+
+  // Default featured schools / institutes in 3 languages
+  const defaultSchools: SchoolPartnerItem[] = [
+    {
+      name: { fr: "INSIM Supérieur", en: "INSIM Higher Institute", ar: "معهد إنسيم العالي" },
+      type: { fr: "Institut Supérieur de Management", en: "Higher Management Institute", ar: "المعهد العالي للتسيير والإدارة" },
+      wilaya: { fr: "Alger & Oran", en: "Algiers & Oran", ar: "الجزائر ووهران" },
+      logo: "/assets/images/exposants/insim.jpeg",
+    },
+    {
+      name: { fr: "INPED Boumerdès", en: "INPED Boumerdes", ar: "المعهد الوطني للإنتاجية (INPED)" },
+      type: { fr: "Institut National de Productivité", en: "National Productivity Institute", ar: "المعهد الوطني للإنتاجية والتنمية" },
+      wilaya: { fr: "Boumerdès", en: "Boumerdes", ar: "بومرداس" },
+      logo: "/assets/images/exposants/inped.jpeg",
+    },
+    {
+      name: { fr: "KAMPUS Formation", en: "KAMPUS Training", ar: "كامبوس للتكوين المهني" },
+      type: { fr: "Centre de Formation Professionnelle", en: "Vocational Training Center", ar: "مركز التكوين المهني المعتمد" },
+      wilaya: { fr: "Alger", en: "Algiers", ar: "الجزائر العاصمة" },
+      logo: "/assets/images/exposants/kampus.jpeg",
+    },
+    {
+      name: { fr: "CETIC Algérie", en: "CETIC Algeria", ar: "سيتيك الجزائر للتكنولوجيا" },
+      type: { fr: "Technologies de l'Information", en: "Information Technology Institute", ar: "معهد تكنولوجيات الإعلام والاتصال" },
+      wilaya: { fr: "Alger", en: "Algiers", ar: "الجزائر العاصمة" },
+      logo: "/assets/images/exposants/cetic.jpeg",
+    },
+    {
+      name: { fr: "UVEDS Algérie", en: "UVEDS Algeria", ar: "أوفيدس التنمية المستدامة" },
+      type: { fr: "Développement Durable & RSE", en: "Sustainable Development & CSR", ar: "التنمية المستدامة والمسؤولية المجتمعية" },
+      wilaya: { fr: "National", en: "Nationwide", ar: "تغطية وطنية" },
+      logo: "/assets/images/exposants/uveds.jpeg",
+    },
+    {
+      name: { fr: "ESMB Business School", en: "ESMB Business School", ar: "المدرسة العليا لإدارة الأعمال (ESMB)" },
+      type: { fr: "Management & Finance", en: "Management & Finance School", ar: "تسيير الأعمال والمالية" },
+      wilaya: { fr: "Alger", en: "Algiers", ar: "الجزائر العاصمة" },
+      logo: "/assets/images/exposants/esmb.png",
+    },
+    {
+      name: { fr: "CTMC Formation", en: "CTMC Technical Center", ar: "مركز CTMC للمهن التقنية" },
+      type: { fr: "Métiers Techniques & BTP", en: "Technical Trades & Construction", ar: "المهن التقنية والأشغال العمومية" },
+      wilaya: { fr: "Blida", en: "Blida", ar: "البليدة" },
+      logo: "/assets/images/exposants/ctmc.jpeg",
+    },
+    {
+      name: { fr: "IMA Médical & Paramédical", en: "IMA Medical Institute", ar: "معهد IMA للعلوم الطبية والشبه طبية" },
+      type: { fr: "Sciences de la Santé", en: "Health & Paramedical Sciences", ar: "علوم الصحة والشبه طبي" },
+      wilaya: { fr: "Alger", en: "Algiers", ar: "الجزائر العاصمة" },
+      logo: "/assets/images/exposants/ima.jpeg",
+    },
+  ];
+
+  useEffect(() => {
+    const fetchSchools = async () => {
+      try {
+        const snap = await get(ref(rtdb, "training_centers"));
+        if (snap.exists()) {
+          const list: SchoolPartnerItem[] = [];
+          snap.forEach((child) => {
+            const val = child.val();
+            const schoolName = val.name || "Centre de Formation";
+            const schoolType = val.type || "Établissement Agréé";
+            const schoolLocation = val.location || "Algérie";
+            list.push({
+              name: { fr: schoolName, en: schoolName, ar: schoolName },
+              type: { fr: schoolType, en: schoolType, ar: schoolType },
+              wilaya: { fr: schoolLocation, en: schoolLocation, ar: schoolLocation },
+              logo: val.logo,
+            });
+          });
+          if (list.length > 0) {
+            setSchools([...list, ...defaultSchools]);
+            return;
+          }
+        }
+        setSchools(defaultSchools);
+      } catch {
+        setSchools(defaultSchools);
+      }
+    };
+
+    fetchSchools();
+  }, []);
+
+  const handleSchoolAction = () => {
+    if (!user) {
+      router.push("/auth/login?redirect=/dashboard/school");
+    } else if (role === "training_center" || role === "school" || role === "admin") {
+      router.push("/dashboard/school");
+    } else {
+      router.push("/dashboard/school");
+    }
+  };
+
+  const advantages = [
+    {
+      icon: "school",
+      title: t("schoolAdv1Title"),
+      desc: t("schoolAdv1Desc"),
+      badge: t("schoolAdv1Badge"),
+    },
+    {
+      icon: "handshake",
+      title: t("schoolAdv2Title"),
+      desc: t("schoolAdv2Desc"),
+      badge: t("schoolAdv2Badge"),
+    },
+    {
+      icon: "storefront",
+      title: t("schoolAdv3Title"),
+      desc: t("schoolAdv3Desc"),
+      badge: t("schoolAdv3Badge"),
+    },
+    {
+      icon: "how_to_reg",
+      title: t("schoolAdv4Title"),
+      desc: t("schoolAdv4Desc"),
+      badge: t("schoolAdv4Badge"),
+    },
+    {
+      icon: "verified",
+      title: t("schoolAdv5Title"),
+      desc: t("schoolAdv5Desc"),
+      badge: t("schoolAdv5Badge"),
+    },
+    {
+      icon: "insights",
+      title: t("schoolAdv6Title"),
+      desc: t("schoolAdv6Desc"),
+      badge: t("schoolAdv6Badge"),
+    },
+  ];
+
+  return (
+    <div className="min-h-screen bg-slate-50 flex flex-col" dir={isRtl ? "rtl" : "ltr"}>
+      {/* ── HERO BANNER (Official AJS Chart Theme: Royal Blue & Luminous White-Blue) ── */}
+      <section className="relative w-full bg-gradient-to-b from-[#f0f7fc] via-[#e0f5fc]/40 to-white text-slate-900 pt-16 pb-20 overflow-hidden border-b border-sky-100/70">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-1/4 left-1/3 w-[600px] h-[350px] bg-[#2196c8]/15 rounded-full blur-[140px]" />
+          <div className="absolute top-10 right-10 w-[450px] h-[450px] bg-[#14648e]/12 rounded-full blur-[130px]" />
+          <div className="absolute inset-0 bg-[radial-gradient(rgba(33,150,200,0.08)_1px,transparent_1px)] [background-size:24px_24px] opacity-70" />
+        </div>
+
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center flex flex-col items-center">
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 border border-sky-200/90 text-xs font-bold text-[#14648e] mb-6 backdrop-blur-md shadow-xs"
+          >
+            <span className="material-symbols-outlined text-sm text-[#2196c8]">school</span>
+            <span>{t("schoolHeroBadge")}</span>
+          </motion.div>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="font-outfit text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight max-w-4xl leading-[1.18] mb-6 text-slate-900"
+          >
+            <span className="bg-gradient-to-r from-[#14648e] via-[#2196c8] to-[#14648e] bg-clip-text text-transparent">
+              {t("schoolHeroTitle")}
+            </span>
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="text-base sm:text-lg text-slate-600 max-w-2xl mb-10 leading-relaxed font-normal"
+          >
+            {t("schoolHeroDesc")}
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+            className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto"
+          >
+            <button
+              onClick={handleSchoolAction}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-[#14648e] via-[#1b7fa8] to-[#2196c8] hover:from-[#0e4d70] hover:to-[#14648e] text-white font-extrabold text-sm sm:text-base py-4 px-8 rounded-full shadow-lg shadow-sky-900/20 hover:scale-[1.03] transition-all cursor-pointer"
+            >
+              <span className="material-symbols-outlined text-xl">school</span>
+              <span>{t("btnSchoolRegister")}</span>
+            </button>
+
+            <Link
+              href="/auth/register?role=training_center"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-slate-800 border border-slate-200/90 font-bold text-sm sm:text-base py-4 px-7 rounded-full shadow-xs hover:border-[#2196c8]/50 hover:text-[#14648e] transition-all"
+            >
+              <span className="material-symbols-outlined text-lg">local_library</span>
+              <span>{t("btnSchoolCreateAccount")}</span>
+            </Link>
+          </motion.div>
+
+          {/* Key Metrics Strip */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 mt-14 w-full max-w-4xl">
+            {[
+              { val: "120+", label: t("schoolStatPartners"), icon: "school" },
+              { val: "8 500+", label: t("schoolStatStudents"), icon: "group" },
+              { val: "480+", label: t("schoolStatCompanies"), icon: "business" },
+              { val: "95%", label: t("schoolStatRate"), icon: "verified" },
+            ].map((stat, i) => (
+              <div
+                key={i}
+                className="bg-white rounded-2xl p-4 sm:p-5 text-center flex flex-col items-center justify-center shadow-[0_10px_30px_rgba(33,150,200,0.06)] border border-sky-100"
+              >
+                <span className="font-outfit text-2xl sm:text-3xl font-extrabold text-[#14648e]">
+                  {stat.val}
+                </span>
+                <span className="text-xs text-slate-500 mt-1 font-semibold">{stat.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── ADVANTAGES SECTION ── */}
+      <section className="py-20 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-2xl mx-auto mb-16">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-50 border border-sky-200/80 text-[#14648e] text-xs font-bold tracking-wider uppercase mb-3">
+            <span>{t("schoolMissionsBadge")}</span>
+          </div>
+          <h2 className="font-outfit text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+            {t("schoolAdvTitle")}
+          </h2>
+          <p className="text-sm sm:text-base text-slate-600 mt-3 font-normal">
+            {t("schoolAdvSub")}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          {advantages.map((adv, idx) => (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: idx * 0.08 }}
+              whileHover={{ y: -6 }}
+              className="bg-white rounded-3xl p-7 border border-slate-200/90 shadow-xs hover:shadow-xl hover:border-[#2196c8]/50 transition-all duration-300 flex flex-col justify-between group"
+            >
+              <div>
+                <div className="flex items-center justify-between mb-5">
+                  <div className="w-13 h-13 rounded-2xl bg-gradient-to-br from-sky-50 to-[#e0f5fc] border border-sky-100 flex items-center justify-center text-[#14648e] group-hover:scale-110 transition-transform shadow-xs">
+                    <span className="material-symbols-outlined text-2xl">{adv.icon}</span>
+                  </div>
+                  <span className="text-[11px] font-bold text-[#14648e] uppercase tracking-wider bg-sky-50 border border-sky-200/70 px-3 py-1 rounded-full">
+                    {adv.badge}
+                  </span>
+                </div>
+                <h3 className="font-outfit font-extrabold text-lg text-slate-900 mb-2.5 group-hover:text-[#14648e] transition-colors">
+                  {adv.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-500 leading-relaxed font-normal">
+                  {adv.desc}
+                </p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* ── PARTNER SCHOOLS & INSTITUTES LOGOS ── */}
+      <section className="py-20 bg-white border-y border-slate-200/80">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-14">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-50 border border-sky-200/80 text-[#14648e] text-xs font-bold tracking-wider uppercase mb-3">
+              <span className="material-symbols-outlined text-sm text-[#2196c8]">school</span>
+              <span>{t("schoolPartnersBadge")}</span>
+            </div>
+            <h2 className="font-outfit text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+              {t("schoolPartnersTitle")}
+            </h2>
+            <p className="text-sm sm:text-base text-slate-500 mt-2 font-normal">
+              {t("schoolPartnersSub")}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+            {schools.map((sc, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.35, delay: idx * 0.04 }}
+                whileHover={{ y: -5, scale: 1.02 }}
+                className="bg-slate-50 hover:bg-white rounded-2xl p-5 border border-slate-200/80 hover:border-[#2196c8]/50 shadow-2xs hover:shadow-lg transition-all duration-300 flex flex-col items-center justify-center text-center group"
+              >
+                {sc.logo ? (
+                  <div className="w-full h-16 flex items-center justify-center mb-3">
+                    <img
+                      src={sc.logo}
+                      alt={sc.name[language] || sc.name.fr}
+                      className="max-h-full max-w-full object-contain filter group-hover:scale-105 transition-all duration-300"
+                      onError={(e) => {
+                        e.currentTarget.style.display = "none";
+                      }}
+                    />
+                  </div>
+                ) : (
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-sky-50 to-[#e0f5fc] border border-sky-200/70 flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
+                    <span className="material-symbols-outlined text-[#14648e] text-2xl">
+                      school
+                    </span>
+                  </div>
+                )}
+                <span className="font-outfit font-extrabold text-sm text-slate-900 group-hover:text-[#14648e] transition-colors line-clamp-1">
+                  {sc.name[language] || sc.name.fr}
+                </span>
+                <span className="text-[11px] text-slate-500 font-medium mt-1 line-clamp-1">
+                  {sc.type[language] || sc.type.fr}
+                </span>
+                <span className="text-[10px] text-[#14648e] font-bold bg-sky-50/90 border border-sky-200/70 px-2.5 py-0.5 rounded-md mt-2">
+                  {sc.wilaya[language] || sc.wilaya.fr}
+                </span>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── BOTTOM CTA BANNER (AJS Navy & Gold Gradient Theme) ── */}
+      <section className="py-24 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="bg-gradient-to-r from-[#0c3954] via-[#14648e] to-[#2196c8] rounded-3xl p-8 sm:p-12 text-white shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-8 border border-sky-300/20 relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-80 h-80 bg-sky-400/20 rounded-full blur-3xl pointer-events-none" />
+          <div className="max-w-2xl relative z-10 text-center lg:text-left">
+            <span className="text-amber-300 font-bold text-xs uppercase tracking-wider">
+              {t("schoolCtaTag")}
+            </span>
+            <h2 className="font-outfit text-2xl sm:text-4xl font-extrabold text-white mt-1 leading-tight">
+              {t("schoolCtaTitle")}
+            </h2>
+            <p className="text-sky-100 text-xs sm:text-sm mt-3 leading-relaxed">
+              {t("schoolCtaDesc")}
+            </p>
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto relative z-10">
+            <button
+              onClick={handleSchoolAction}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#E8961E] via-[#f58220] to-[#ea580c] hover:from-[#ea580c] hover:to-[#f58220] text-white font-extrabold text-sm py-3.5 px-7 rounded-full shadow-lg shadow-orange-950/25 transition-all hover:scale-[1.03] cursor-pointer"
+            >
+              <span className="material-symbols-outlined text-lg">add_circle</span>
+              <span>{t("btnPublishTraining")}</span>
+            </button>
+            <Link
+              href="/auth/register?role=training_center"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-bold text-sm py-3.5 px-6 rounded-full border border-white/20 transition-all"
+            >
+              <span>{t("schoolBtnCreateAccountShort")}</span>
+              <span className={`material-symbols-outlined text-base ${isRtl ? "rotate-180" : ""}`}>
+                arrow_forward
+              </span>
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

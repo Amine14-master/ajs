@@ -1,0 +1,10 @@
+export * from "./types";
+export { default as CandidateHeader } from "./CandidateHeader";
+export { default as CandidateSidebar } from "./CandidateSidebar";
+export { default as CandidateEditProfileModal } from "./CandidateEditProfileModal";
+export { default as CandidateOffersTab } from "./CandidateOffersTab";
+export { default as CandidateApplicationsTab } from "./CandidateApplicationsTab";
+export { default as CandidateNotificationsTab } from "./CandidateNotificationsTab";
+export { default as CandidateProfileTab } from "./CandidateProfileTab";
+export { CandidateTrainingsTab } from "./CandidateTrainingsTab";
+export { CandidateFormationDetailModal } from "./CandidateFormationDetailModal";

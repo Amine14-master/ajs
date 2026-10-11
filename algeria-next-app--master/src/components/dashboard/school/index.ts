@@ -1,0 +1,12 @@
+export * from "./types";
+export { default as SchoolHeader } from "./SchoolHeader";
+export { default as SchoolSidebar } from "./SchoolSidebar";
+export { default as SchoolOverviewTab } from "./SchoolOverviewTab";
+export { default as SchoolCoursesTab } from "./SchoolCoursesTab";
+export { default as SchoolRequestsTab } from "./SchoolRequestsTab";
+export { default as SchoolAdsTab } from "./SchoolAdsTab";
+export { default as SchoolProfileTab } from "./SchoolProfileTab";
+export { default as SchoolCourseModal } from "./SchoolCourseModal";
+export { default as SchoolAdModal } from "./SchoolAdModal";
+export { default as SchoolCandidateDetailsModal } from "./SchoolCandidateDetailsModal";
+export { default as SchoolCourseCandidatesModal } from "./SchoolCourseCandidatesModal";

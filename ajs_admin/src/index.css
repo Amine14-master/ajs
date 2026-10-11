@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-500: #0c58cb;
+  --color-primary-600: #0a47a3;
+  
+  --color-yellow-400: #facc15;
+  --color-yellow-500: #eab308;
+  --color-accent-orange: #ff6600;
+  --color-secondary-500: #ff6600;
+  --color-secondary-600: #e05300;
+  
+  --color-text-main: #0f172a; /* --ws3-text */
+  --color-text-muted: #475569; /* --ws3-text-muted */
+  
+  --color-border-subtle: rgba(0, 0, 0, 0.08); /* --ws3-border */
+  --color-bg-main: #f8fafc; /* --ws3-bg */
+  --color-bg-card: #ffffff;
+  
+  --font-sans: 'Inter', sans-serif;
+  
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-mesh-1: mesh-drift-1 20s ease-in-out infinite alternate;
+  --animate-mesh-2: mesh-drift-2 25s ease-in-out infinite alternate;
+  --animate-mesh-3: mesh-drift-3 22s ease-in-out infinite alternate;
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes mesh-drift-1 {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(10%, 10%) scale(1.1); }
+  }
+  @keyframes mesh-drift-2 {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-10%, 15%) scale(1.1); }
+  }
+  @keyframes mesh-drift-3 {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(15%, -10%) scale(1.2); }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-[var(--color-bg-main)] text-[var(--color-text-main)] antialiased overflow-x-hidden;
+  }
+}
+
+@utility glass {
+  @apply bg-white/80 backdrop-blur-xl border border-[var(--color-border-subtle)] shadow-xl;
+}
+
+@utility text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-500 to-yellow-500;
+}
+
+@utility bg-mesh {
+  position: relative;
+  overflow: hidden;
+}
+
+.bg-mesh::before, .bg-mesh::after, .bg-mesh-extra {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.bg-mesh::before {
+  background: radial-gradient(circle at 30% 30%, rgba(12, 88, 203, 0.08) 0%, transparent 40%);
+  animation: var(--animate-mesh-1);
+}
+
+.bg-mesh::after {
+  background: radial-gradient(circle at 70% 70%, rgba(234, 179, 8, 0.1) 0%, transparent 40%);
+  animation: var(--animate-mesh-2);
+}
+
+.bg-mesh-extra {
+  background: radial-gradient(circle at 50% 50%, rgba(12, 88, 203, 0.05) 0%, transparent 60%);
+  animation: var(--animate-mesh-3);
+}
+
+/* Antigravity Global Settings */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9; 
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1; 
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8; 
+}

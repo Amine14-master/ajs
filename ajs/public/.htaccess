@@ -1,0 +1,18 @@
+﻿<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Do NOT rewrite PDF files to index.html
+  RewriteRule \.pdf$ - [L,NC]
+
+  # If the request is for an existing file (PDF, images, JS, CSS, etc.), serve it directly
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^ - [L]
+
+  # If the request is for an existing directory, serve it directly
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Otherwise, fall back to index.html for SPA routing
+  RewriteRule ^ index.html [L]
+</IfModule>
