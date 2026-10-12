@@ -17,6 +17,34 @@ export default function SponsorsPage() {
     }
   };
 
+  const handleDownloadBook = async (e) => {
+    e.preventDefault();
+    const pdfUrl = '/Book_EVENT_Oran_2026.pdf';
+    const fileName = 'Book_EVENT_Oran_2026.pdf';
+    try {
+      const response = await fetch(pdfUrl);
+      if (!response.ok) throw new Error('File download failed');
+      const blob = await response.blob();
+      const blobUrl = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(blobUrl);
+    } catch {
+      const fallbackLink = document.createElement('a');
+      fallbackLink.href = pdfUrl;
+      fallbackLink.download = fileName;
+      fallbackLink.target = '_blank';
+      fallbackLink.rel = 'noopener noreferrer';
+      document.body.appendChild(fallbackLink);
+      fallbackLink.click();
+      document.body.removeChild(fallbackLink);
+    }
+  };
+
   const packs = [
     {
       id: 'Sponsor Gold',
@@ -172,9 +200,10 @@ export default function SponsorsPage() {
           <a 
             href="/Book_EVENT_Oran_2026.pdf" 
             download="Book_EVENT_Oran_2026.pdf" 
+            onClick={handleDownloadBook}
             target="_blank" 
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center text-center gap-2.5 sm:gap-3 bg-gradient-to-r from-secondary-500 to-secondary-600 hover:from-secondary-600 hover:to-secondary-500 text-white font-bold text-sm sm:text-base py-3.5 sm:py-4 px-5 sm:px-8 rounded-full transition-all duration-300 transform hover:scale-105 shadow-[0_10px_25px_rgba(249,115,22,0.35)] max-w-full"
+            className="inline-flex items-center justify-center text-center gap-2.5 sm:gap-3 bg-gradient-to-r from-secondary-500 to-secondary-600 hover:from-secondary-600 hover:to-secondary-500 text-white font-bold text-sm sm:text-base py-3.5 sm:py-4 px-5 sm:px-8 rounded-full transition-all duration-300 transform hover:scale-105 shadow-[0_10px_25px_rgba(249,115,22,0.35)] max-w-full cursor-pointer"
           >
             <Download className="w-5 h-5 shrink-0" />
             <span className="truncate sm:overflow-visible">Télécharger le Book de l'Événement</span>
