@@ -8,7 +8,17 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
-dist
+dist/*
+!dist/assets/
+dist/assets/*
+!dist/assets/images/
+!dist/assets/images/**
+!dist/assets/archive/
+!dist/assets/archive/**
+!dist/favicon.ico
+!dist/favicon.png
+!dist/favicon.svg
+!dist/index.html
 dist-ssr
 *.local
 

@@ -3,13 +3,18 @@ node_modules/
 **/node_modules/
 
 # Production build artifacts
-dist/
-**/dist/
-!ajs/dist/
-!ajs/dist/favicon.*
+dist/*
+**/dist/*
 !ajs/dist/assets/
+ajs/dist/assets/*
+!ajs/dist/assets/images/
 !ajs/dist/assets/images/**
+!ajs/dist/assets/archive/
 !ajs/dist/assets/archive/**
+!ajs/dist/favicon.ico
+!ajs/dist/favicon.png
+!ajs/dist/favicon.svg
+!ajs/dist/index.html
 .next/
 **/.next/
 out/

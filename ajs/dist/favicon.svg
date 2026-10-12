@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0c58cb" />
+      <stop offset="100%" stop-color="#062f70" />
+    </linearGradient>
+    <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff9e00" />
+      <stop offset="100%" stop-color="#eab308" />
+    </linearGradient>
+    <filter id="soft-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="128" height="128" rx="38" fill="url(#bg-grad)" />
+  <path d="M 20 64 L 108 64 M 64 20 L 64 108 M 32 32 L 96 96 M 32 96 L 96 32" stroke="#ffffff" stroke-width="1.5" opacity="0.08" stroke-dasharray="3 3" />
+  <rect x="3" y="3" width="122" height="122" rx="35" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.12" />
+
+  <text x="64" y="82" 
+        font-family="'Inter', 'Montserrat', 'Segoe UI', sans-serif" 
+        font-size="46" 
+        font-weight="900" 
+        text-anchor="middle" 
+        letter-spacing="0.5">
+    <tspan fill="#ffffff">A</tspan>
+    <tspan fill="url(#gold-grad)" filter="url(#soft-glow)">J</tspan>
+    <tspan fill="#ffffff">S</tspan>
+  </text>
+  
+  <circle cx="98" cy="42" r="4.5" fill="#eab308" filter="url(#soft-glow)" />
+</svg>

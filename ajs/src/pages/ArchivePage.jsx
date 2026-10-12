@@ -14,11 +14,11 @@ export default function ArchivePage() {
 
   const mediaItems = [
     { type: 'video', src: '/images/WhatsApp Video 2026-10-04 at 09.38.34.mp4' },
-    { type: 'video', src: '/assets/images/staf/++++ (2).mp4' },
-    { type: 'video', src: '/assets/images/staf/++++ (3).mp4' },
-    { type: 'image', src: '/assets/images/staf/IMG-20260327-WA0010++++ (1).jpg' },
-    { type: 'image', src: '/assets/images/staf/IMG-20260327-WA0010++++ (2).jpg' },
-    { type: 'image', src: '/assets/images/staf/IMG-20260327-WA0010++++ (3).jpg' },
+    { type: 'video', src: '/assets/images/staf/staff-video-2.mp4' },
+    { type: 'video', src: '/assets/images/staf/staff-video-3.mp4' },
+    { type: 'image', src: '/assets/images/staf/staff-photo-1.jpg' },
+    { type: 'image', src: '/assets/images/staf/staff-photo-2.jpg' },
+    { type: 'image', src: '/assets/images/staf/staff-photo-3.jpg' },
     { type: 'image', src: '/assets/images/staf/IMG_7596.JPG' },
     { type: 'image', src: '/assets/images/staf/IMG_7620.JPG' },
     { type: 'image', src: '/assets/images/staf/IMG_7627.JPG' },

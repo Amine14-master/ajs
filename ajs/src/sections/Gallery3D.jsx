@@ -10,7 +10,7 @@ const HIGHLIGHTS = [
   { id: 2, type: 'image', src: '/assets/images/staf/IMG_7596.JPG', title: 'Networking & Échanges', colSpan: 'col-span-1', rowSpan: 'row-span-1' },
   { id: 3, type: 'image', src: '/assets/images/staf/IMG_8254.JPG', title: 'Conférences & Ateliers', colSpan: 'col-span-1', rowSpan: 'row-span-1' },
   { id: 4, type: 'image', src: '/assets/images/staf/IMG_9723.JPG', title: 'Espace Exposition', colSpan: 'col-span-1 md:col-span-2', rowSpan: 'row-span-1' },
-  { id: 5, type: 'video', src: '/assets/images/staf/++++ (2).mp4', title: 'L\'ambiance AJS', colSpan: 'col-span-1 md:col-span-2', rowSpan: 'row-span-1' },
+  { id: 5, type: 'video', src: '/assets/images/staf/staff-video-2.mp4', title: 'L\'ambiance AJS', colSpan: 'col-span-1 md:col-span-2', rowSpan: 'row-span-1' },
   { id: 6, type: 'image', src: '/assets/images/staf/IMG_8318.JPG', title: 'Rencontres B2B', colSpan: 'col-span-1 md:col-span-2', rowSpan: 'row-span-1' }
 ];
 
