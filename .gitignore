@@ -5,6 +5,11 @@ node_modules/
 # Production build artifacts
 dist/
 **/dist/
+!ajs/dist/
+!ajs/dist/favicon.*
+!ajs/dist/assets/
+!ajs/dist/assets/images/**
+!ajs/dist/assets/archive/**
 .next/
 **/.next/
 out/
@@ -49,6 +54,7 @@ Thumbs.db
 **/*.docx
 *.pdf
 **/*.pdf
+!**/*Book_EVENT*.pdf
 *.zip
 **/*.zip
 test_php_mail.php

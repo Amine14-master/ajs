@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "site": "algeria-job-sumit-admin",
+    "site": "ajss-226ba",
     "public": "dist",
     "ignore": [
       "firebase.json",

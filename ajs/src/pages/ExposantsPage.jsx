@@ -239,7 +239,8 @@ export default function ExposantsPage() {
           className="flex justify-center"
         >
           <a 
-            href="/_Book_EVENT_Oran_2026.pdf" download 
+            href="/Book_EVENT_Oran_2026.pdf" 
+            download="Book_EVENT_Oran_2026.pdf" 
             target="_blank" 
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center text-center gap-2.5 sm:gap-3 bg-gradient-to-r from-primary-600 to-primary-500 hover:from-primary-700 hover:to-primary-600 text-white font-bold text-sm sm:text-base py-3.5 sm:py-4 px-5 sm:px-8 rounded-full transition-all duration-300 transform hover:scale-105 shadow-[0_10px_25px_rgba(33,150,200,0.3)] max-w-full"
