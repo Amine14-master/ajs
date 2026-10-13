@@ -485,9 +485,9 @@ export default function RegisterExhibitor({ defaultType = 'exhibitor', defaultPa
                     'Pack Signature': '684 000 DZD HT · 36m² · 03 tables + 09 chaises · Zone meeting / entretiens · 02 desks de réception · Signalétique & moquette · Corbeille + électrique · Visibilité web & réseaux · Accès conférences & ateliers.',
                     'Stand NU': '17 000 DZD HT / m² (Min. 18m²) · Espace livré brut · Sans cloisons ni mobilier ni moquette · Surface modulable · Visibilité web & réseaux · Accès conférences & ateliers.',
                     'Zone Incubateurs': '145 000 DZD HT · 1 à 2 startups ou projets · Table + chaises + signalétique frontale + prise électrique · Mise en avant zone innovation · Visibilité web & réseaux · Accès conférences & ateliers.',
-                    'Sponsor Gold': '1 785 000 DZD TTC · 36m² premium · 03 tables + 09 chaises + 02 desks de réception + 02 chauffeuses + table basse · 06 repas traiteur/jour · Logo charte média · Animation conférence + panel · Insertion catalogue + emplacement conférence.',
-                    'Sponsor Silver': '1 190 000 DZD TTC · 24m² premium · 03 tables + 09 chaises + 02 desks de réception · 04 repas traiteur/jour · Logo charte média · Animation conférence + panel · Insertion catalogue + emplacement conférence.',
-                    'Sponsor Bronze': '700 000 DZD TTC · 18m² stratégique · 02 tables + 06 chaises + 01 desk de réception · 04 repas traiteur/jour · Logo charte média · Visibilité média et réseaux · Insertion catalogue + emplacement conférence.'
+                    'Sponsor Gold': '1 785 000 DZD TTC · 36m² premium · 03 tables + 09 chaises + 02 desks de réception + 02 chauffeuses + table basse · Corbeille + source électrique · 06 repas traiteur/jour · Logo charte média · Animation conférence + panel · Insertion catalogue + emplacement conférence.',
+                    'Sponsor Silver': '1 190 000 DZD TTC · 24m² premium · 03 tables + 09 chaises + 02 desks de réception · Corbeille + source électrique · 04 repas traiteur/jour · Logo charte média · Animation conférence + panel · Insertion catalogue + emplacement conférence.',
+                    'Sponsor Bronze': '700 000 DZD TTC · 18m² stratégique · 02 tables + 06 chaises + 01 desk de réception · Corbeille + source électrique · 04 repas traiteur/jour · Logo charte média · Visibilité média et réseaux · Insertion catalogue + emplacement conférence.'
                   };
 
                   const isSelected = formData.pack === pack;

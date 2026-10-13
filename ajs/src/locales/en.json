@@ -650,32 +650,35 @@
     "packs": [
       {
         "features": [
-          "12m² exhibition space",
+          "36m² VIP exhibition space",
+          "Waste bin + electrical power outlet",
           "Logo on all materials (Print & Web)",
-          "2 broadcasts on giant screens daily",
-          "VIP access for 4 people"
+          "Conference & panel animation",
+          "VIP access & catering included"
         ],
         "name": "Gold Sponsor",
         "price": "1,785,000 DZD (Incl. VAT)"
       },
       {
         "features": [
-          "9m² exhibition space",
+          "24m² exhibition space",
+          "Waste bin + electrical power outlet",
           "Logo on the website and banners",
-          "1 broadcast on giant screens",
-          "VIP access for 2 people"
+          "Conference animation",
+          "VIP access & catering included"
         ],
         "name": "Silver Sponsor",
-        "price": "952,000 DZD (Incl. VAT)"
+        "price": "1,190,000 DZD (Incl. VAT)"
       },
       {
         "features": [
-          "6m² exhibition space",
+          "18m² exhibition space",
+          "Waste bin + electrical power outlet",
           "Logo on the website",
-          "Standard access for 2 people"
+          "Standard access & catering included"
         ],
         "name": "Bronze Sponsor",
-        "price": "595,000 DZD (Incl. VAT)"
+        "price": "700,000 DZD (Incl. VAT)"
       }
     ],
     "benefits": {

@@ -650,32 +650,35 @@
     "packs": [
       {
         "features": [
-          "12m² d'espace d'exposition",
+          "36m² d'espace d'exposition VIP",
+          "Corbeille + source électrique",
           "Logo sur tous les supports (Print & Web)",
-          "2 passages sur les écrans géants par jour",
-          "Accès VIP pour 4 personnes"
+          "Animation de conférence & panel",
+          "Accès VIP & repas traiteur inclus"
         ],
         "name": "Sponsor Gold",
         "price": "1 785 000 DZD TTC"
       },
       {
         "features": [
-          "9m² d'espace d'exposition",
+          "24m² d'espace d'exposition",
+          "Corbeille + source électrique",
           "Logo sur le site web et bannières",
-          "1 passage sur les écrans géants",
-          "Accès VIP pour 2 personnes"
+          "Animation de conférence",
+          "Accès VIP & repas traiteur inclus"
         ],
         "name": "Sponsor Silver",
-        "price": "952 000 DZD TTC"
+        "price": "1 190 000 DZD TTC"
       },
       {
         "features": [
-          "6m² d'espace d'exposition",
+          "18m² d'espace d'exposition",
+          "Corbeille + source électrique",
           "Logo sur le site web",
-          "Accès standard pour 2 personnes"
+          "Accès standard & repas traiteur inclus"
         ],
         "name": "Sponsor Bronze",
-        "price": "595 000 DZD TTC"
+        "price": "700 000 DZD TTC"
       }
     ],
     "benefits": {
