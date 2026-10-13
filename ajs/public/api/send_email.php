@@ -1,40 +1,100 @@
 <?php
-header('Access-Control-Allow-Origin: *');
-header('Access-Control-Allow-Headers: Content-Type');
-header('Content-Type: application/json');
+/**
+ * Script d'envoi d'email pour Algeria Job Summit (AJS)
+ * - Visiteur -> notification avec tous les détails envoyée à dcm.z.marketing@gmail.com
+ * - Exposant / Sponsor -> notification avec tous les détails envoyée à colloqueculturcom@gmail.com
+ * - Envoi automatique du badge officiel en pièce jointe au participant et à l'administrateur
+ */
 
+// Autoriser les requêtes cross-origin (CORS)
+header("Access-Control-Allow-Origin: *");
+header("Access-Control-Allow-Methods: POST, OPTIONS");
+header("Access-Control-Allow-Headers: Content-Type");
+header("Content-Type: application/json; charset=UTF-8");
+
+// Gérer la requête preflight OPTIONS
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     http_response_code(200);
-    exit();
+    exit;
 }
 
+// Vérifier que la méthode est bien POST
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
-    echo json_encode(['error' => 'Method Not Allowed']);
-    exit();
+    echo json_encode(["success" => false, "message" => "Méthode non autorisée"]);
+    exit;
 }
 
-$data = json_decode(file_get_contents('php://input'), true);
-if (!$data || empty($data['type']) || empty($data['email'])) {
+// Récupérer et décoder les données brutes
+$json = file_get_contents('php://input');
+$data = json_decode($json, true);
+
+if (!$data) {
     http_response_code(400);
-    echo json_encode(['error' => 'Invalid data']);
-    exit();
+    echo json_encode(["success" => false, "message" => "Données invalides ou manquantes"]);
+    exit;
 }
 
-$type = $data['type']; // 'visitor', 'exposant', 'sponsor'
-$email = $data['email'];
-$name = '';
-if (!empty($data['name'])) {
-    $name = trim($data['name']);
-} elseif (!empty($data['prenom']) || !empty($data['nom'])) {
-    $name = trim(($data['prenom'] ?? '') . ' ' . ($data['nom'] ?? ''));
+// Extraction et assainissement des champs
+$type = strtolower(trim($data['type'] ?? 'visitor'));
+$isVisitor = ($type === 'visitor');
+$isSponsor = ($type === 'sponsor');
+$isExposant = in_array($type, ['exhibitor', 'exposant']);
+
+// Attribution de l'email administrateur cible selon la demande
+// Visiteur -> dcm.z.marketing@gmail.com
+// Exposant ou Sponsor -> colloqueculturcom@gmail.com
+if ($isVisitor) {
+    $adminRecipient = 'dcm.z.marketing@gmail.com';
+    $typeLabel = 'Visiteur';
+} elseif ($isSponsor) {
+    $adminRecipient = 'colloqueculturcom@gmail.com';
+    $typeLabel = 'Sponsor';
+} else {
+    $adminRecipient = 'colloqueculturcom@gmail.com';
+    $typeLabel = 'Exposant';
+}
+
+$userEmail = filter_var($data['email'] ?? '', FILTER_SANITIZE_EMAIL);
+$id = htmlspecialchars(trim($data['id'] ?? 'AJS-' . strtoupper(substr(uniqid(), -6))));
+$nom = htmlspecialchars(trim($data['nom'] ?? ''));
+$prenom = htmlspecialchars(trim($data['prenom'] ?? ''));
+$name = trim($prenom . ' ' . $nom);
+if (empty($name) && !empty($data['name'])) {
+    $name = htmlspecialchars(trim($data['name']));
 }
 if (empty($name)) {
     $name = 'Participant';
 }
 
-// Find mail_config.php robustly
-$possible_config_paths = [
+$phone = htmlspecialchars(trim($data['phone'] ?? ''));
+$phone2 = htmlspecialchars(trim($data['telephone_2'] ?? ''));
+$fix = htmlspecialchars(trim($data['fix'] ?? ''));
+$fax = htmlspecialchars(trim($data['fax'] ?? ''));
+$wilaya = htmlspecialchars(trim($data['wilaya'] ?? ''));
+$fonction = htmlspecialchars(trim($data['fonction'] ?? ''));
+$company = htmlspecialchars(trim($data['company'] ?? $data['denomination'] ?? ''));
+$pack = htmlspecialchars(trim($data['pack'] ?? ''));
+$address = htmlspecialchars(trim($data['adress_exposant'] ?? ''));
+$sector = htmlspecialchars(trim($data['secteur_activite'] ?? ''));
+$userMessage = htmlspecialchars(trim($data['message'] ?? ''));
+$logo = htmlspecialchars(trim($data['logo'] ?? ''));
+$source = htmlspecialchars(trim($data['source'] ?? 'Site Web'));
+$dateInscription = date('d/m/Y à H:i:s');
+
+// Traitement de l'image du badge (Base64)
+$fileData = null;
+$filename = "Badge_AJS_" . preg_replace('/[^a-zA-Z0-9_-]/', '_', $nom . "_" . $prenom) . ".png";
+if (!empty($data['image_base64'])) {
+    $rawBase64 = $data['image_base64'];
+    if (strpos($rawBase64, ',') !== false) {
+        $rawBase64 = explode(',', $rawBase64)[1];
+    }
+    $fileData = base64_decode($rawBase64);
+}
+
+// Tentative de chargement de PHPMailer si disponible
+$possible_configs = [
     __DIR__ . '/../../assets/php/mail_config.php',
     __DIR__ . '/../assets/php/mail_config.php',
     __DIR__ . '/assets/php/mail_config.php',
@@ -42,140 +102,240 @@ $possible_config_paths = [
     $_SERVER['DOCUMENT_ROOT'] . '/client_final/assets/php/mail_config.php'
 ];
 
-$config_path = null;
-foreach ($possible_config_paths as $p) {
+$config_loaded = false;
+foreach ($possible_configs as $p) {
     if (file_exists($p)) {
-        $config_path = $p;
+        require_once $p;
+        $config_loaded = true;
         break;
     }
 }
 
-if (!$config_path) {
-    http_response_code(500);
-    echo json_encode(['error' => 'Configuration missing. Could not find mail_config.php']);
-    exit();
-}
-
-require_once $config_path;
-
-// Find PHPMailer robustly
 $phpmailer_paths = [
     __DIR__ . '/../../vendor/autoload.php',
     __DIR__ . '/../vendor/autoload.php',
-    __DIR__ . '/vendor/autoload.php',
     $_SERVER['DOCUMENT_ROOT'] . '/vendor/autoload.php',
-    dirname($config_path) . '/PHPMailer/src/Exception.php',
-    dirname($config_path) . '/PHPMailer-master/src/Exception.php',
-    dirname($config_path) . '/../PHPMailer/src/Exception.php',
+    $_SERVER['DOCUMENT_ROOT'] . '/assets/php/PHPMailer/src/Exception.php',
+    dirname(__DIR__) . '/assets/php/PHPMailer/src/Exception.php'
 ];
 
-$loaded = false;
-foreach ($phpmailer_paths as $path) {
-    if (file_exists($path)) {
-        require_once $path;
-        if (strpos($path, 'Exception.php') !== false) {
-            require_once dirname($path) . '/PHPMailer.php';
-            require_once dirname($path) . '/SMTP.php';
+$phpmailer_loaded = false;
+foreach ($phpmailer_paths as $p) {
+    if (file_exists($p)) {
+        require_once $p;
+        if (strpos($p, 'Exception.php') !== false) {
+            require_once dirname($p) . '/PHPMailer.php';
+            require_once dirname($p) . '/SMTP.php';
         }
-        $loaded = true;
+        $phpmailer_loaded = true;
         break;
     }
 }
 
-if (!$loaded) {
-    http_response_code(500);
-    echo json_encode(['error' => 'PHPMailer not found']);
-    exit();
+/**
+ * Fonction robuste pour envoyer un email avec PHPMailer ou mail() en fallback
+ */
+function send_ajs_mail($toEmail, $subject, $htmlContent, $fileData = null, $filename = 'badge.png') {
+    global $phpmailer_loaded, $config_loaded;
+
+    // 1. Essayer avec PHPMailer si disponible
+    if ($phpmailer_loaded && class_exists('PHPMailer\PHPMailer\PHPMailer')) {
+        try {
+            $mail = new \PHPMailer\PHPMailer\PHPMailer(true);
+            if ($config_loaded && function_exists('ajs_mail_configure_smtp')) {
+                ajs_mail_configure_smtp($mail);
+            }
+            if ($config_loaded && function_exists('ajs_mail_set_from_reply')) {
+                ajs_mail_set_from_reply($mail);
+            } else {
+                $mail->setFrom('contact@algeriajobsummit.com', 'Algeria Job Summit');
+                $mail->addReplyTo('contact@algeriajobsummit.com', 'Algeria Job Summit');
+            }
+
+            $mail->addAddress($toEmail);
+            $mail->isHTML(true);
+            $mail->CharSet = 'UTF-8';
+            $mail->Subject = $subject;
+            $mail->Body = $htmlContent;
+
+            if ($fileData) {
+                $mail->addStringAttachment($fileData, $filename, 'base64', 'image/png');
+            }
+
+            if ($mail->send()) {
+                return true;
+            }
+        } catch (\Exception $e) {
+            error_log("PHPMailer Error: " . $e->getMessage());
+        }
+    }
+
+    // 2. Fallback avec PHP standard mail() multipart
+    $boundary = md5(uniqid(time()));
+    $headers = "From: Algeria Job Summit <contact@algeriajobsummit.com>\r\n";
+    $headers .= "Reply-To: contact@algeriajobsummit.com\r\n";
+    $headers .= "MIME-Version: 1.0\r\n";
+    $headers .= "Content-Type: multipart/mixed; boundary=\"$boundary\"\r\n";
+
+    $message = "--$boundary\r\n";
+    $message .= "Content-Type: text/html; charset=UTF-8\r\n";
+    $message .= "Content-Transfer-Encoding: 8bit\r\n\r\n";
+    $message .= $htmlContent . "\r\n\r\n";
+
+    if ($fileData) {
+        $message .= "--$boundary\r\n";
+        $message .= "Content-Type: image/png; name=\"$filename\"\r\n";
+        $message .= "Content-Transfer-Encoding: base64\r\n";
+        $message .= "Content-Disposition: attachment; filename=\"$filename\"\r\n\r\n";
+        $message .= chunk_split(base64_encode($fileData)) . "\r\n";
+    }
+    $message .= "--$boundary--\r\n";
+
+    return @mail($toEmail, '=?UTF-8?B?' . base64_encode($subject) . '?=', $message, $headers);
 }
 
-use PHPMailer\PHPMailer\PHPMailer;
-use PHPMailer\PHPMailer\Exception;
+// -------------------------------------------------------------
+// CONSTRUCTION DE L'EMAIL POUR L'ADMINISTRATEUR (Détails complets)
+// -------------------------------------------------------------
+$adminSubject = "[Nouvelle Inscription " . strtoupper($typeLabel) . "] " . ($company ? "$company - " : "") . "$name ($id)";
 
-try {
-    $mail = new PHPMailer(true);
-    ajs_mail_configure_smtp($mail);
-    ajs_mail_set_from_reply($mail);
-    
-    // Send to the registered user
-    $mail->addAddress($email, $name);
-    
-    // Add BCC to admins based on type
-    $admins = ajs_registration_admin_recipients($type);
-    foreach ($admins as $adminEmail) {
-        $mail->addBCC($adminEmail);
-    }
-    
-    $imageBase64 = $data['image_base64'] ?? null;
-    
-    $mail->isHTML(true);
-    
-    if ($type === 'visitor') {
-        $mail->Subject = "Votre Badge - Algeria Job Summit";
-    } else {
-        $mail->Subject = "Votre Inscription - Algeria Job Summit";
-    }
+$accentColor = $isVisitor ? '#f97316' : ($isSponsor ? '#d97706' : '#059669');
+$typeBadgeBg = $isVisitor ? '#ffedd5' : ($isSponsor ? '#fef3c7' : '#d1fae5');
+$typeBadgeColor = $isVisitor ? '#c2410c' : ($isSponsor ? '#b45309' : '#047857');
 
-    $companyName = !empty($data['company']) ? $data['company'] : '';
-    $typeLabel = ucfirst($type);
-    if ($type === 'exposant' || $type === 'exhibitor') $typeLabel = 'Exposant';
-    if ($type === 'visitor') $typeLabel = 'Visiteur';
-    
-    $htmlBody = "
-    <div style='font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif; background-color: #f8fafc; padding: 40px 20px; text-align: center;'>
-        <div style='max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 20px; padding: 40px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); border: 1px solid #f1f5f9;'>
-            <h2 style='color: #0f172a; margin-top: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.5px;'>ALGERIA JOB SUMMIT</h2>
-            <div style='height: 4px; width: 60px; background: linear-gradient(90deg, #f97316, #0ea5e9); margin: 0 auto 30px; border-radius: 2px;'></div>
+$rowsHtml = "";
+$rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; width: 35%; border-bottom: 1px solid #f1f5f9;'>ID Inscription</td><td style='padding: 10px 14px; color: #0f172a; font-family: monospace; font-weight: bold; border-bottom: 1px solid #f1f5f9;'>$id</td></tr>";
+$rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Catégorie</td><td style='padding: 10px 14px; color: #0f172a; font-weight: bold; border-bottom: 1px solid #f1f5f9;'>$typeLabel</td></tr>";
+
+if (!empty($company)) {
+    $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Entreprise / Organisme</td><td style='padding: 10px 14px; color: #0f172a; font-weight: 700; border-bottom: 1px solid #f1f5f9;'>$company</td></tr>";
+}
+if (!empty($pack)) {
+    $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Formule / Pack</td><td style='padding: 10px 14px; color: #0f172a; font-weight: 700; border-bottom: 1px solid #f1f5f9;'><span style='background: #e0f2fe; color: #0369a1; padding: 4px 10px; border-radius: 6px; font-size: 13px;'>$pack</span></td></tr>";
+}
+
+$rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Nom & Prénom</td><td style='padding: 10px 14px; color: #0f172a; border-bottom: 1px solid #f1f5f9;'><strong>$nom</strong> $prenom</td></tr>";
+
+if (!empty($fonction)) {
+    $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Fonction / Poste</td><td style='padding: 10px 14px; color: #0f172a; border-bottom: 1px solid #f1f5f9;'>$fonction</td></tr>";
+}
+if (!empty($userEmail)) {
+    $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Email</td><td style='padding: 10px 14px; color: #0284c7; border-bottom: 1px solid #f1f5f9;'><a href='mailto:$userEmail' style='color: #0284c7; text-decoration: none;'>$userEmail</a></td></tr>";
+}
+if (!empty($phone)) {
+    $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Téléphone Principal</td><td style='padding: 10px 14px; color: #0f172a; border-bottom: 1px solid #f1f5f9;'><a href='tel:$phone' style='color: #0f172a; text-decoration: none;'>$phone</a></td></tr>";
+}
+if (!empty($phone2)) {
+    $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Téléphone Secondaire</td><td style='padding: 10px 14px; color: #0f172a; border-bottom: 1px solid #f1f5f9;'>$phone2</td></tr>";
+}
+if (!empty($fix)) {
+    $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Ligne Fixe</td><td style='padding: 10px 14px; color: #0f172a; border-bottom: 1px solid #f1f5f9;'>$fix</td></tr>";
+}
+if (!empty($fax)) {
+    $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Fax</td><td style='padding: 10px 14px; color: #0f172a; border-bottom: 1px solid #f1f5f9;'>$fax</td></tr>";
+}
+if (!empty($wilaya)) {
+    $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Wilaya</td><td style='padding: 10px 14px; color: #0f172a; border-bottom: 1px solid #f1f5f9;'>$wilaya</td></tr>";
+}
+if (!empty($address)) {
+    $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Adresse</td><td style='padding: 10px 14px; color: #0f172a; border-bottom: 1px solid #f1f5f9;'>$address</td></tr>";
+}
+if (!empty($sector)) {
+    $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Secteur d'Activité</td><td style='padding: 10px 14px; color: #0f172a; border-bottom: 1px solid #f1f5f9;'>$sector</td></tr>";
+}
+if (!empty($logo)) {
+    $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Logo</td><td style='padding: 10px 14px; color: #0f172a; border-bottom: 1px solid #f1f5f9;'><a href='$logo' target='_blank' style='color: #0284c7;'>Voir le logo hébergé</a></td></tr>";
+}
+if (!empty($userMessage)) {
+    $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Message / Remarque</td><td style='padding: 10px 14px; color: #334155; background: #f8fafc; border-bottom: 1px solid #f1f5f9;'>$userMessage</td></tr>";
+}
+$rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Source Inscription</td><td style='padding: 10px 14px; color: #64748b; border-bottom: 1px solid #f1f5f9;'>$source</td></tr>";
+$rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569;'>Date & Heure</td><td style='padding: 10px 14px; color: #64748b;'>$dateInscription</td></tr>";
+
+$adminHtmlBody = "
+<!DOCTYPE html>
+<html lang='fr'>
+<head><meta charset='UTF-8'></head>
+<body style='margin: 0; padding: 0; background-color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif;'>
+    <div style='max-width: 640px; margin: 30px auto; background: #ffffff; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border: 1px solid #e2e8f0;'>
+        <div style='background: linear-gradient(135deg, #093b59 0%, #16658a 100%); padding: 30px 24px; text-align: center;'>
+            <h1 style='color: #ffffff; margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.5px;'>ALGERIA JOB SUMMIT</h1>
+            <p style='color: #94a3b8; font-size: 13px; margin: 6px 0 0; text-transform: uppercase; letter-spacing: 1.5px;'>Notification d'inscription</p>
+        </div>
+        <div style='padding: 30px 24px;'>
+            <div style='display: inline-block; background: $typeBadgeBg; color: $typeBadgeColor; font-size: 12px; font-weight: 800; padding: 6px 14px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 20px;'>
+                Nouvelle inscription $typeLabel
+            </div>
+            <h2 style='color: #0f172a; margin: 0 0 10px; font-size: 20px; font-weight: 700;'>Détails complets du participant</h2>
+            <p style='color: #64748b; font-size: 14px; margin: 0 0 25px;'>Un nouvel utilisateur vient de finaliser son inscription sur la plateforme AJS.</p>
             
-            <h1 style='color: #1e293b; margin-bottom: 15px; font-size: 22px; font-weight: 700;'>Bonjour $name,</h1>
-            <p style='color: #475569; font-size: 16px; line-height: 1.6; margin-bottom: 30px;'>
-                Votre inscription en tant que <strong style='color: #0284c7;'>$typeLabel</strong>";
-    if ($companyName) {
-        $htmlBody .= " pour l'entreprise <strong>$companyName</strong>";
-    }
-    $htmlBody .= " au <em>Algeria Job Summit</em> a été confirmée avec succès.
-            </p>
-    ";
+            <table style='width: 100%; border-collapse: collapse; font-size: 14px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden;'>
+                $rowsHtml
+            </table>
 
-    if (!empty($imageBase64)) {
-        // Strip data URI scheme
-        $base64Data = preg_replace('#^data:image/\w+;base64,#i', '', $imageBase64);
-        $imgData = base64_decode($base64Data);
-        $mail->addStringEmbeddedImage($imgData, 'badge_image', 'badge.png', 'base64', 'image/png');
-        
-        $htmlBody .= "
-            <div style='margin: 40px 0; padding: 30px; background-color: #f1f5f9; border-radius: 16px; border: 1px dashed #cbd5e1;'>
-                <p style='color: #334155; font-weight: 800; font-size: 18px; margin-top: 0; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px;'>Voici votre badge officiel</p>
-                <img src='cid:badge_image' alt='Votre Badge' style='max-width: 100%; height: auto; border-radius: 16px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1); display: block; margin: 0 auto;' />
-                <p style='color: #64748b; font-size: 14px; margin-top: 25px; margin-bottom: 0;'>
-                    Veuillez présenter ce badge depuis votre téléphone ou l'imprimer lors de votre arrivée à l'événement.
+            <div style='margin-top: 30px; padding: 18px; background: #f8fafc; border-radius: 12px; border: 1px dashed #cbd5e1; text-align: center;'>
+                <p style='color: #475569; font-size: 13px; margin: 0;'>
+                    Le badge généré est joint à cet email en pièce jointe (PNG haute résolution).
                 </p>
             </div>
-        ";
-    } else {
-        $htmlBody .= "
-            <div style='margin: 40px 0; padding: 25px; background-color: #f0f9ff; border-radius: 12px; border: 1px solid #bae6fd;'>
-                <p style='color: #0369a1; font-weight: bold; margin: 0;'>Notre équipe examinera votre demande et vous contactera très prochainement.</p>
-            </div>
-        ";
-    }
+        </div>
+        <div style='background: #f8fafc; border-top: 1px solid #e2e8f0; padding: 20px; text-align: center; color: #94a3b8; font-size: 12px;'>
+            Algeria Job Summit — Plateforme Officielle<br>
+            Email automatique généré le $dateInscription
+        </div>
+    </div>
+</body>
+</html>";
 
-    $htmlBody .= "
-            <div style='border-top: 1px solid #e2e8f0; margin-top: 40px; padding-top: 30px;'>
-                <p style='color: #94a3b8; font-size: 13px; line-height: 1.5; margin: 0;'>
-                    Si vous avez des questions, n'hésitez pas à nous contacter.<br>
+// -------------------------------------------------------------
+// CONSTRUCTION DE L'EMAIL POUR LE PARTICIPANT (Confirmation + Badge)
+// -------------------------------------------------------------
+$userSubject = "Votre Badge Officiel - Algeria Job Summit 2027";
+$userHtmlBody = "
+<!DOCTYPE html>
+<html lang='fr'>
+<head><meta charset='UTF-8'></head>
+<body style='margin: 0; padding: 0; background-color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif;'>
+    <div style='max-width: 600px; margin: 30px auto; background: #ffffff; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.06); border: 1px solid #e2e8f0;'>
+        <div style='background: linear-gradient(135deg, #093b59 0%, #16658a 100%); padding: 35px 20px; text-align: center;'>
+            <h1 style='color: #ffffff; margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.5px;'>ALGERIA JOB SUMMIT</h1>
+            <p style='color: #e2e8f0; font-size: 13px; margin: 8px 0 0; text-transform: uppercase; letter-spacing: 1.5px;'>Confirmation d'inscription officielle</p>
+        </div>
+        <div style='padding: 35px 25px; text-align: center;'>
+            <h2 style='color: #0f172a; margin-top: 0; font-size: 22px; font-weight: 800;'>Bonjour $name,</h2>
+            <p style='color: #475569; font-size: 15px; line-height: 1.6; margin-bottom: 25px;'>
+                Votre inscription en tant que <strong style='color: #0284c7;'>$typeLabel</strong> " . ($company ? "pour <strong>$company</strong>" : "") . " a bien été enregistrée.
+            </p>
+            <div style='display: inline-block; background: #f1f5f9; padding: 12px 24px; border-radius: 12px; font-family: monospace; font-size: 16px; font-weight: 800; color: #0f172a; margin-bottom: 25px; border: 1px solid #e2e8f0;'>
+                Code d'accès : $id
+            </div>
+            <p style='color: #475569; font-size: 14px; line-height: 1.6;'>
+                Votre badge d'accès est joint à ce courriel en pièce jointe.<br>
+                Veuillez le conserver sur votre smartphone ou l'imprimer pour le présenter à l'accueil du salon.
+            </p>
+            <div style='margin-top: 35px; border-top: 1px solid #f1f5f9; padding-top: 25px;'>
+                <p style='color: #94a3b8; font-size: 13px; margin: 0;'>
+                    Pour toute information complémentaire, contactez-nous à <a href='mailto:contact@algeriajobsummit.com' style='color: #0284c7;'>contact@algeriajobsummit.com</a><br>
                     <strong>L'équipe Algeria Job Summit</strong>
                 </p>
             </div>
         </div>
     </div>
-    ";
-    
-    $mail->Body = $htmlBody;
-    $mail->AltBody = "Bonjour $name,\n\nVotre inscription en tant que $typeLabel au Algeria Job Summit a été confirmée avec succès.\n\nL'équipe Algeria Job Summit";
+</body>
+</html>";
 
-    $mail->send();
-    echo json_encode(['success' => true]);
-} catch (Exception $e) {
-    http_response_code(500);
-    echo json_encode(['error' => "Message could not be sent. Mailer Error: {$mail->ErrorInfo}"]);
+// Exécution des envois d'emails
+$adminSent = send_ajs_mail($adminRecipient, $adminSubject, $adminHtmlBody, $fileData, $filename);
+
+$userSent = false;
+if (!empty($userEmail)) {
+    $userSent = send_ajs_mail($userEmail, $userSubject, $userHtmlBody, $fileData, $filename);
 }
+
+echo json_encode([
+    "success" => true,
+    "admin_recipient" => $adminRecipient,
+    "admin_sent" => $adminSent,
+    "user_sent" => $userSent,
+    "type" => $type
+]);

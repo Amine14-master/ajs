@@ -96,8 +96,23 @@ export default function RegisterExhibitor({ defaultType = 'exhibitor', defaultPa
                 id: successData.id,
                 type: successData.type,
                 email: successData.email,
+                nom: successData.nom,
+                prenom: successData.prenom,
                 name: `${successData.prenom} ${successData.nom}`,
                 company: successData.denomination,
+                denomination: successData.denomination,
+                pack: successData.pack,
+                fonction: successData.fonction,
+                phone: successData.phone,
+                telephone_2: successData.telephone_2,
+                fix: successData.fix,
+                fax: successData.fax,
+                wilaya: successData.wilaya,
+                adress_exposant: successData.adress_exposant,
+                secteur_activite: successData.secteur_activite,
+                message: successData.message,
+                logo: successData.logo,
+                source: successData.source || 'Site Web',
                 image_base64: image
               })
             });
@@ -178,7 +193,17 @@ export default function RegisterExhibitor({ defaultType = 'exhibitor', defaultPa
         fonction: formData.fonction,
         denomination: formData.denomination,
         pack: formData.pack,
-        email: formData.email
+        email: formData.email,
+        phone: formData.phone,
+        telephone_2: formData.telephone_2,
+        fix: formData.fix,
+        fax: formData.fax,
+        wilaya: formData.wilaya,
+        adress_exposant: formData.adress_exposant,
+        secteur_activite: formData.secteur_activite,
+        message: formData.message,
+        logo: logoUrl,
+        source: source
       });
       setIsSuccess(true);
     } catch (error) {

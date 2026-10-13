@@ -100,10 +100,15 @@ export default function RegisterVisitor() {
                   'Content-Type': 'application/json'
                 },
                 body: JSON.stringify({
+                  id: successData.id,
                   type: 'visitor',
                   email: successData.email,
                   nom: successData.nom,
                   prenom: successData.prenom,
+                  phone: successData.phone,
+                  wilaya: successData.wilaya,
+                  fonction: successData.fonction,
+                  source: successData.source || 'Site Web',
                   image_base64: image
                 })
               });
@@ -199,8 +204,11 @@ export default function RegisterVisitor() {
         firebaseKey: newVisitorRef.key,
         nom: formData.nom,
         prenom: formData.prenom,
+        phone: formData.phone,
+        wilaya: formData.wilaya,
         fonction: formData.fonction,
-        email: validation.sanitized.email
+        email: validation.sanitized.email,
+        source: source
       });
       setIsSuccess(true);
     } catch (error) {
