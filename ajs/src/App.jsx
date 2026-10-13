@@ -1,8 +1,9 @@
-﻿import React, { Suspense, lazy } from 'react';
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import PopupModal from './components/PopupModal';
+import FloatingSocialBar from './components/FloatingSocialBar';
 
 import Home from './pages/Home';
 
@@ -89,6 +90,7 @@ function App() {
       <div className="min-h-screen bg-bg-main text-text-main flex flex-col font-sans selection:bg-primary-500/30 overflow-x-hidden w-full relative">
         <Navbar />
         <PopupModal />
+        <FloatingSocialBar />
         <main className="flex-1 min-h-[100vh]">
           <Suspense fallback={<PageLoader />}>
             <Routes>
