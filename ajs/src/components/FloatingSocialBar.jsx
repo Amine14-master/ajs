@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ThumbsUp, AtSign, Briefcase, Camera } from 'lucide-react';
+import { ThumbsUp, AtSign, Briefcase, Camera, MessageCircle } from 'lucide-react';
 
 const socialButtons = [
   {
@@ -43,12 +43,22 @@ const socialButtons = [
     hoverBorder: 'hover:border-sky-400',
     glowColor: 'bg-sky-500/15',
   },
+  {
+    id: 'whatsapp',
+    label: 'WhatsApp',
+    href: 'https://wa.me/21356003702',
+    icon: MessageCircle,
+    badge: 'WhatsApp',
+    color: 'text-emerald-600',
+    hoverBorder: 'hover:border-emerald-400',
+    glowColor: 'bg-emerald-500/15',
+  },
 ];
 
 export default function FloatingSocialBar() {
   return (
     <aside
-      aria-label="Réseaux sociaux"
+      aria-label="R\u00e9seaux sociaux"
       className="fixed bottom-6 right-4 sm:bottom-8 sm:right-6 z-40 flex flex-col items-end gap-2.5 sm:gap-3 pointer-events-auto"
     >
       {socialButtons.map((btn, index) => {
@@ -72,7 +82,7 @@ export default function FloatingSocialBar() {
               className="absolute right-full mr-3 px-3 py-1.5 rounded-xl bg-slate-900/90 backdrop-blur-md text-white text-xs font-bold tracking-wide shadow-xl whitespace-nowrap opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 pointer-events-none transition-all duration-200 border border-white/10 flex items-center gap-1.5 select-none"
             >
               <span>{btn.label}</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse" />
+              <span className={`w-1.5 h-1.5 rounded-full ${btn.id === 'whatsapp' ? 'bg-emerald-400' : 'bg-sky-400'} animate-pulse`} />
             </span>
 
             {/* Squircle Action Button */}

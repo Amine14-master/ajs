@@ -1,5 +1,5 @@
 import React from 'react';
-import { ThumbsUp, AtSign, Briefcase, Camera, Mail, Phone, MapPin, Calendar } from 'lucide-react';
+import { ThumbsUp, AtSign, Briefcase, Camera, Mail, Phone, MapPin, Calendar, MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
@@ -47,6 +47,9 @@ export default function Footer() {
               </a>
               <a href="https://www.instagram.com/algeriajobsummit?igsh=MTRzNjdmNmpuZ296Mg%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="w-10 h-10 rounded-xl bg-white border border-slate-200/80 shadow-xs flex items-center justify-center text-primary-600 hover:bg-primary-500 hover:border-primary-500 hover:text-white hover:shadow-md hover:scale-105 transition-all duration-300">
                 <Camera size={18} />
+              </a>
+              <a href="https://wa.me/21356003702" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="w-10 h-10 rounded-xl bg-white border border-slate-200/80 shadow-xs flex items-center justify-center text-emerald-600 hover:bg-emerald-500 hover:border-emerald-500 hover:text-white hover:shadow-md hover:scale-105 transition-all duration-300">
+                <MessageCircle size={18} />
               </a>
             </div>
           </div>
