@@ -37,7 +37,5 @@ db_dump.json
 .DS_Store
 *.suo
 *.ntvs*
-*.njsproj
-*.sln
-*.sw?
-
+*.zip
+.firebase/

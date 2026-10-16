@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 
 export default function SponsorsPage() {
   const { t } = useTranslation();
-  const [selectedPack, setSelectedPack] = React.useState('Sponsor Gold');
+  const [selectedPack, setSelectedPack] = React.useState('');
 
   const handleSelectPack = (packName) => {
     setSelectedPack(packName);

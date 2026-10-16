@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 
 export default function ExposantsPage() {
   const { t } = useTranslation();
-  const [selectedPack, setSelectedPack] = React.useState('Stand 9m²');
+  const [selectedPack, setSelectedPack] = React.useState('');
 
   const handleSelectPack = (packName) => {
     setSelectedPack(packName);

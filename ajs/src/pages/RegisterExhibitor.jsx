@@ -30,7 +30,7 @@ export default function RegisterExhibitor({ defaultType = 'exhibitor', defaultPa
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
     type: defaultType,
-    pack: defaultPack || (defaultType === 'sponsor' ? 'Sponsor Gold' : 'Pack Start'),
+    pack: defaultPack || '',
     denomination: '',
     adress_exposant: '',
     wilaya: '',
@@ -50,11 +50,12 @@ export default function RegisterExhibitor({ defaultType = 'exhibitor', defaultPa
     setFormData(prev => ({ 
       ...prev, 
       type: defaultType, 
-      pack: defaultPack || (defaultType === 'sponsor' ? 'Sponsor Gold' : 'Pack Start') 
+      pack: defaultPack || '' 
     }));
   }, [defaultType, defaultPack]);
 
   const [logoFile, setLogoFile] = useState(null);
+  const [packError, setPackError] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [successData, setSuccessData] = useState(null);
@@ -140,6 +141,18 @@ export default function RegisterExhibitor({ defaultType = 'exhibitor', defaultPa
       return;
     }
     rateLimiter.recordAttempt();
+
+    // Validate pack selection is required
+    if (!formData.pack || formData.pack.trim() === '') {
+      setPackError(true);
+      const packEl = document.getElementById('pack-selection-section');
+      if (packEl) {
+        packEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      return;
+    }
+    setPackError(false);
+
     setIsSubmitting(true);
     
     try {
@@ -414,14 +427,20 @@ export default function RegisterExhibitor({ defaultType = 'exhibitor', defaultPa
             <button 
               type="button"
               className={`flex-1 py-3.5 rounded-xl font-extrabold text-sm transition-all duration-300 ${formData.type === 'exhibitor' ? 'bg-gradient-to-r from-primary-600 via-primary-500 to-primary-600 text-white shadow-md shadow-primary-500/25' : 'text-slate-600 hover:text-slate-900 hover:bg-white/80'}`}
-              onClick={() => setFormData({...formData, type: 'exhibitor', pack: 'Pack Start'})}
+              onClick={() => {
+                setFormData(prev => ({...prev, type: 'exhibitor', pack: ''}));
+                setPackError(false);
+              }}
             >
               {t('register_exhibitor.tab_exh', 'Je suis un Exposant')}
             </button>
             <button 
               type="button"
               className={`flex-1 py-3.5 rounded-xl font-extrabold text-sm transition-all duration-300 ${formData.type === 'sponsor' ? 'bg-gradient-to-r from-amber-500 via-amber-600 to-amber-500 text-white shadow-md shadow-amber-500/25' : 'text-slate-600 hover:text-slate-900 hover:bg-white/80'}`}
-              onClick={() => setFormData({...formData, type: 'sponsor', pack: 'Sponsor Gold'})}
+              onClick={() => {
+                setFormData(prev => ({...prev, type: 'sponsor', pack: ''}));
+                setPackError(false);
+              }}
             >
               {t('register_exhibitor.tab_sponsor', 'Je suis un Sponsor')}
             </button>
@@ -487,15 +506,29 @@ export default function RegisterExhibitor({ defaultType = 'exhibitor', defaultPa
               <input type="text" placeholder='Ex: Informatique, BTP, Santé...' required value={formData.secteur_activite} onChange={e => setFormData({...formData, secteur_activite: e.target.value})} className="w-full bg-slate-50/80 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 font-medium focus:border-primary-500 focus:bg-white focus:ring-4 focus:ring-primary-500/15 hover:border-slate-300 hover:bg-white outline-none transition-all shadow-sm" />
             </div>
 
-            {/* Section 3: Type de Partenariat / Choix du Pack */}
-            <div className="md:col-span-12 mt-3">
-              <h3 className="text-xs md:text-sm font-black text-slate-900 uppercase tracking-wider border-b border-slate-200 pb-2 mb-1 flex items-center gap-2">
-                <span className="inline-flex items-center justify-center w-5 h-5 rounded bg-primary-100 text-primary-700 font-extrabold text-xs">3</span>
-                {formData.type === 'sponsor' ? 'Type de Partenariat' : 'Choix du Pack'}
-              </h3>
-            </div>
+            {/* Section 3: Type de Partenariat / Choix du Pack (OBLIGATOIRE) */}
+            <div id="pack-selection-section" className={`md:col-span-12 mt-3 p-4 sm:p-5 rounded-2xl transition-all duration-300 ${packError ? 'bg-red-50/90 border-2 border-red-500 ring-4 ring-red-500/20 shadow-lg' : 'bg-slate-50/50 border border-slate-200/60'}`}>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-2.5 mb-3">
+                <h3 className="text-xs md:text-sm font-black text-slate-900 uppercase tracking-wider flex items-center gap-2">
+                  <span className={`inline-flex items-center justify-center w-5 h-5 rounded font-extrabold text-xs transition-colors ${packError ? 'bg-red-500 text-white animate-bounce' : 'bg-primary-100 text-primary-700'}`}>3</span>
+                  {formData.type === 'sponsor' ? 'Type de Partenariat (Sponsoring)' : 'Choix du Pack Exposant'} <span className="text-red-500 font-black text-base leading-none">*</span>
+                </h3>
+                
+                {packError ? (
+                  <span className="text-xs font-black text-red-600 bg-red-100/90 px-3 py-1 rounded-full flex items-center gap-1.5 animate-pulse border border-red-300 shadow-xs">
+                    ⚠ Veuillez obligatoirement sélectionner un pack ci-dessous
+                  </span>
+                ) : formData.pack ? (
+                  <span className="text-xs font-black text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full flex items-center gap-1.5 border border-emerald-200 shadow-xs">
+                    ✓ Pack sélectionné : <span className="underline decoration-emerald-500 font-extrabold">{formData.pack}</span>
+                  </span>
+                ) : (
+                  <span className="text-xs font-bold text-amber-800 bg-amber-50 px-3 py-1 rounded-full flex items-center gap-1 border border-amber-200">
+                    Sélection obligatoire *
+                  </span>
+                )}
+              </div>
             
-            <div className="md:col-span-12">
               <div className={`grid gap-2 ${formData.type === 'sponsor'
                   ? 'grid-cols-1 sm:grid-cols-3'
                   : 'grid-cols-2 md:grid-cols-4 lg:grid-cols-8'
@@ -536,7 +569,17 @@ export default function RegisterExhibitor({ defaultType = 'exhibitor', defaultPa
 
                   return (
                     <label key={pack} className={`relative z-[1] group cursor-pointer px-3 py-3 rounded-xl border text-center font-extrabold text-xs transition-all duration-200 group-hover:z-[60] ${isSelected ? 'border-primary-500 bg-primary-50/90 text-primary-700 ring-2 ring-primary-500/20 scale-[1.02] shadow-sm z-[2]' : 'border-slate-200 bg-slate-50/80 text-slate-700 hover:border-primary-300 hover:bg-white hover:text-slate-900'}`}>
-                      <input type="radio" name="pack" value={pack} checked={isSelected} onChange={(e) => setFormData({...formData, pack: e.target.value})} className="hidden" />
+                      <input 
+                        type="radio" 
+                        name="pack" 
+                        value={pack} 
+                        checked={isSelected} 
+                        onChange={(e) => {
+                          setFormData({...formData, pack: e.target.value});
+                          setPackError(false);
+                        }} 
+                        className="hidden" 
+                      />
                       {pack}
 
                       <div

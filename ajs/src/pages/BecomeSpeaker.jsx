@@ -13,6 +13,7 @@ export default function BecomeSpeaker() {
     prenom: '',
     nom: '',
     email: '',
+    phone: '',
     organisation: '',
     poste: '',
     format: '',
@@ -55,7 +56,7 @@ export default function BecomeSpeaker() {
 
       setSuccess(true);
       setFormData({
-        prenom: '', nom: '', email: '', organisation: '', poste: '',
+        prenom: '', nom: '', email: '', phone: '', organisation: '', poste: '',
         format: '', thematique: '', titre: '', description: '',
         biographie: '', linkedin: '', consentement: false
       });
@@ -278,9 +279,13 @@ export default function BecomeSpeaker() {
                         <label className="text-xs font-bold text-slate-800">NOM <span className="text-red-500">*</span></label>
                         <input required type="text" name="nom" value={formData.nom} onChange={handleChange} placeholder="Ex: Benali" className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/80 text-slate-900 placeholder:text-slate-400 font-medium focus:bg-white focus:border-primary-500 focus:ring-4 focus:ring-primary-500/15 outline-none transition-all text-sm" />
                       </div>
-                      <div className="space-y-1 md:col-span-2">
+                      <div className="space-y-1">
                         <label className="text-xs font-bold text-slate-800">ADRESSE E-MAIL PROFESSIONNELLE <span className="text-red-500">*</span></label>
                         <input required type="email" name="email" value={formData.email} onChange={handleChange} placeholder="Ex: amina@organisation.dz" className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/80 text-slate-900 placeholder:text-slate-400 font-medium focus:bg-white focus:border-primary-500 focus:ring-4 focus:ring-primary-500/15 outline-none transition-all text-sm" />
+                      </div>
+                      <div className="space-y-1">
+                        <label className="text-xs font-bold text-slate-800">NUMÉRO DE TÉLÉPHONE <span className="text-red-500">*</span></label>
+                        <input required type="tel" name="phone" value={formData.phone} onChange={handleChange} placeholder="Ex: 0555 12 34 56" className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/80 text-slate-900 placeholder:text-slate-400 font-medium focus:bg-white focus:border-primary-500 focus:ring-4 focus:ring-primary-500/15 outline-none transition-all text-sm" />
                       </div>
                       <div className="space-y-1">
                         <label className="text-xs font-bold text-slate-800">ORGANISATION <span className="text-red-500">*</span></label>
