@@ -1,8 +1,10 @@
 export interface LiveJob {
   id: string;
   title: string;
+  companyId?: string;
   companyName?: string;
   company?: string;
+  logoUrl?: string;
   location: string;
   contractType?: string;
   type?: string;

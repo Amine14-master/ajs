@@ -24,9 +24,23 @@ export const AdminApprovalsTab: React.FC<AdminApprovalsTabProps> = ({
   onSetStatus,
   processing,
 }) => {
+  const [search, setSearch] = React.useState("");
+
+  const displayedRecruiters = React.useMemo(() => {
+    if (!search.trim()) return filteredRecruiters;
+    const q = search.toLowerCase();
+    return filteredRecruiters.filter((r) => {
+      const name = (r.companyName || "").toLowerCase();
+      const email = (r.email || "").toLowerCase();
+      const loc = (r.location || "").toLowerCase();
+      const sector = (r.sector || "").toLowerCase();
+      return name.includes(q) || email.includes(q) || loc.includes(q) || sector.includes(q);
+    });
+  }, [filteredRecruiters, search]);
+
   return (
     <div className="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm">
-      <div className="p-6 border-b border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="p-6 border-b border-slate-100 flex flex-col xl:flex-row items-start xl:items-center justify-between gap-4">
         <div>
           <h3 className="font-bold text-lg text-slate-900">
             Gestion des Entreprises & Approbations
@@ -36,57 +50,73 @@ export const AdminApprovalsTab: React.FC<AdminApprovalsTabProps> = ({
           </p>
         </div>
 
-        {/* Status Filter Tabs */}
-        <div className="flex items-center gap-1.5 bg-slate-100 p-1.5 rounded-xl border border-slate-200 flex-wrap">
-          <button
-            onClick={() => setRecruiterFilter("pending")}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
-              recruiterFilter === "pending"
-                ? "bg-[#3662e3] text-white shadow"
-                : "text-slate-600 hover:text-slate-900"
-            }`}
-          >
-            <span>En attente</span>
-            <span className="px-1.5 py-0.5 rounded-full bg-amber-500 text-white text-[10px]">
-              {allRecruiters.filter((r) => (r.status || "pending") === "pending").length}
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full xl:w-auto">
+          {/* Search Bar */}
+          <div className="relative flex-1 sm:w-56">
+            <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">
+              search
             </span>
-          </button>
-          <button
-            onClick={() => setRecruiterFilter("approved")}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-              recruiterFilter === "approved"
-                ? "bg-[#3662e3] text-white shadow"
-                : "text-slate-600 hover:text-slate-900"
-            }`}
-          >
-            Approuvés ({allRecruiters.filter((r) => r.status === "approved").length})
-          </button>
-          <button
-            onClick={() => setRecruiterFilter("rejected")}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-              recruiterFilter === "rejected"
-                ? "bg-[#3662e3] text-white shadow"
-                : "text-slate-600 hover:text-slate-900"
-            }`}
-          >
-            Refusés ({allRecruiters.filter((r) => r.status === "rejected").length})
-          </button>
-          <button
-            onClick={() => setRecruiterFilter("all")}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-              recruiterFilter === "all"
-                ? "bg-[#3662e3] text-white shadow"
-                : "text-slate-600 hover:text-slate-900"
-            }`}
-          >
-            Tous ({allRecruiters.length})
-          </button>
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Entreprise, email, wilaya..."
+              className="w-full pl-9 pr-4 py-1.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-[#3662e3]"
+            />
+          </div>
+
+          {/* Status Filter Tabs */}
+          <div className="flex items-center gap-1.5 bg-slate-100 p-1.5 rounded-xl border border-slate-200 flex-wrap">
+            <button
+              onClick={() => setRecruiterFilter("pending")}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
+                recruiterFilter === "pending"
+                  ? "bg-[#3662e3] text-white shadow"
+                  : "text-slate-600 hover:text-slate-900"
+              }`}
+            >
+              <span>En attente</span>
+              <span className="px-1.5 py-0.5 rounded-full bg-amber-500 text-white text-[10px]">
+                {allRecruiters.filter((r) => (r.status || "pending") === "pending").length}
+              </span>
+            </button>
+            <button
+              onClick={() => setRecruiterFilter("approved")}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                recruiterFilter === "approved"
+                  ? "bg-[#3662e3] text-white shadow"
+                  : "text-slate-600 hover:text-slate-900"
+              }`}
+            >
+              Approuvés ({allRecruiters.filter((r) => r.status === "approved").length})
+            </button>
+            <button
+              onClick={() => setRecruiterFilter("rejected")}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                recruiterFilter === "rejected"
+                  ? "bg-[#3662e3] text-white shadow"
+                  : "text-slate-600 hover:text-slate-900"
+              }`}
+            >
+              Refusés ({allRecruiters.filter((r) => r.status === "rejected").length})
+            </button>
+            <button
+              onClick={() => setRecruiterFilter("all")}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                recruiterFilter === "all"
+                  ? "bg-[#3662e3] text-white shadow"
+                  : "text-slate-600 hover:text-slate-900"
+              }`}
+            >
+              Tous ({allRecruiters.length})
+            </button>
+          </div>
         </div>
       </div>
 
-      {filteredRecruiters.length > 0 ? (
+      {displayedRecruiters.length > 0 ? (
         <div className="divide-y divide-slate-100">
-          {filteredRecruiters.map((recruiter) => {
+          {displayedRecruiters.map((recruiter) => {
             const status = recruiter.status || "pending";
             return (
               <div

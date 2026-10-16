@@ -28,27 +28,39 @@ export function JobDetailModal({
         {/* Header */}
         <div className="flex items-start justify-between gap-4 p-6 sm:px-8 pb-4 border-b border-slate-100 shrink-0 bg-white">
           <div className="flex items-center gap-4">
-            <div
-              className={`w-14 h-14 rounded-lg ${
-                job.logoBg || "bg-blue-600"
-              } text-white font-semibold flex items-center justify-center text-lg shadow-sm shrink-0`}
-            >
-              {(job.companyName || "ENT").substring(0, 3).toUpperCase()}
-            </div>
+            {job.logoUrl ? (
+              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white border border-slate-200/90 shadow-sm p-1.5 flex items-center justify-center shrink-0 overflow-hidden">
+                <img
+                  src={job.logoUrl}
+                  alt={job.companyName || "Entreprise"}
+                  className="w-full h-full object-contain rounded-xl"
+                />
+              </div>
+            ) : (
+              <div
+                className={`w-14 h-14 sm:w-16 sm:h-16 rounded-2xl ${
+                  job.logoBg || "bg-gradient-to-br from-[#14648e] to-[#2196c8]"
+                } text-white font-outfit font-black flex items-center justify-center text-lg shadow-sm shrink-0`}
+              >
+                {(job.companyName || "ENT").substring(0, 3).toUpperCase()}
+              </div>
+            )}
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="px-2.5 py-0.5 rounded bg-blue-50 text-blue-700 text-xs font-semibold border border-blue-100">
-                  {job.contractType}
+                <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-xs font-bold border border-blue-200/80">
+                  {job.contractType || "CDI"}
                 </span>
                 <span className="text-xs font-medium text-slate-500">
                   {timeAgo(job.createdAt)}
                 </span>
               </div>
-              <h3 className="font-semibold text-xl sm:text-2xl text-slate-900 mt-1.5">
+              <h3 className="font-outfit font-black text-xl sm:text-2xl text-slate-900 mt-1 capitalize">
                 {job.title}
               </h3>
-              <p className="text-xs font-semibold text-blue-600 mt-0.5">
-                {job.companyName || "Entreprise Algérienne"} • {job.location}
+              <p className="text-sm font-extrabold text-slate-800 mt-0.5 flex items-center gap-1.5 capitalize">
+                <span>{job.companyName || "Entreprise Partenaire"}</span>
+                <span className="material-symbols-outlined text-[15px] text-[#E8961E]">verified</span>
+                <span className="text-xs font-normal text-slate-400 capitalize">• {job.location || "Algérie"}</span>
               </p>
             </div>
           </div>

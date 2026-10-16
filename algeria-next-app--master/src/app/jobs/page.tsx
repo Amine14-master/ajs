@@ -39,16 +39,37 @@ function JobsPageContent() {
 
   useEffect(() => {
     const jobsRef = ref(rtdb, "jobs");
-    const unsub = onValue(jobsRef, (snap) => {
+    const compsRef = ref(rtdb, "company_profiles");
+
+    let rawJobs: Record<string, any> = {};
+    let rawComps: Record<string, any> = {};
+
+    const syncJobs = () => {
       const list: Job[] = [];
-      if (snap.exists()) {
-        snap.forEach((child) => {
-          list.push({ id: child.key!, ...child.val() });
+      for (const [id, val] of Object.entries(rawJobs)) {
+        const comp = val.companyId ? rawComps[val.companyId] : null;
+        const realName = comp?.companyName?.trim() || val.companyName?.trim() || "Entreprise Partenaire";
+        const realLogo = comp?.logoUrl || val.logoUrl || val.companyLogo || "";
+        list.push({
+          id,
+          ...val,
+          companyName: realName,
+          logoUrl: realLogo,
         });
       }
       list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       setJobs(list);
       setLoading(false);
+    };
+
+    const unsubJobs = onValue(jobsRef, (snap) => {
+      rawJobs = snap.exists() ? snap.val() : {};
+      syncJobs();
+    });
+
+    const unsubComps = onValue(compsRef, (snap) => {
+      rawComps = snap.exists() ? snap.val() : {};
+      syncJobs();
     });
 
     const adsRef = ref(rtdb, "training_advertisements");
@@ -75,7 +96,8 @@ function JobsPageContent() {
     }
 
     return () => {
-      unsub();
+      unsubJobs();
+      unsubComps();
       unsubAds();
     };
   }, [user, role]);

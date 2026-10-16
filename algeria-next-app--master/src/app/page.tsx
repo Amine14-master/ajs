@@ -28,15 +28,34 @@ export default function HomePage() {
 
   useEffect(() => {
     const jobsRef = ref(rtdb, "jobs");
-    const unsub = onValue(jobsRef, (snap) => {
+    const compsRef = ref(rtdb, "company_profiles");
+
+    let rawJobs: Record<string, any> = {};
+    let rawComps: Record<string, any> = {};
+
+    const syncLiveJobs = () => {
       const list: LiveJob[] = [];
-      if (snap.exists()) {
-        snap.forEach((child) => {
-          list.push({ id: child.key!, ...child.val() });
+      for (const [id, val] of Object.entries(rawJobs)) {
+        const comp = val.companyId ? rawComps[val.companyId] : null;
+        list.push({
+          id,
+          ...val,
+          companyName: comp?.companyName?.trim() || val.companyName?.trim() || "Entreprise Partenaire",
+          logoUrl: comp?.logoUrl || val.logoUrl || val.companyLogo || "",
         });
       }
       list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       setLiveJobs(list.slice(0, 6));
+    };
+
+    const unsub = onValue(jobsRef, (snap) => {
+      rawJobs = snap.exists() ? snap.val() : {};
+      syncLiveJobs();
+    });
+
+    const unsubComps = onValue(compsRef, (snap) => {
+      rawComps = snap.exists() ? snap.val() : {};
+      syncLiveJobs();
     });
 
     const adsRef = ref(rtdb, "training_advertisements");

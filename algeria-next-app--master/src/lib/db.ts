@@ -12,15 +12,35 @@ export interface CreateJobPayload {
   location: string;
   skills?: string[];
   salary?: string;
+  companyName?: string;
+  logoUrl?: string;
 }
 
 export async function createJob(payload: CreateJobPayload): Promise<string> {
   const newJobRef = push(ref(rtdb, "jobs"));
   const jobId = newJobRef.key!;
 
+  let compName = (payload.companyName || "").trim();
+  let logoUrl = (payload.logoUrl || "").trim();
+
+  if (!compName || !logoUrl) {
+    try {
+      const compSnap = await get(ref(rtdb, `company_profiles/${payload.companyId}`));
+      if (compSnap.exists()) {
+        const cVal = compSnap.val();
+        if (!compName && cVal?.companyName) compName = String(cVal.companyName).trim();
+        if (!logoUrl && cVal?.logoUrl) logoUrl = String(cVal.logoUrl).trim();
+      }
+    } catch {
+      // ignore fetch error
+    }
+  }
+
   const updates: Record<string, unknown> = {};
   updates[`/jobs/${jobId}`] = {
     ...payload,
+    companyName: compName || "Entreprise Partenaire",
+    logoUrl: logoUrl || "",
     createdAt: serverTimestamp(),
   };
   updates[`/company_jobs/${payload.companyId}/${jobId}`] = true;

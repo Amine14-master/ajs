@@ -170,14 +170,33 @@ export default function CandidateDashboard() {
     });
 
     const jobsRef = ref(rtdb, "jobs");
-    const unsubJobs = onValue(jobsRef, (snap) => {
+    const compsRef = ref(rtdb, "company_profiles");
+
+    let rawJobs: Record<string, any> = {};
+    let rawComps: Record<string, any> = {};
+
+    const syncJobs = () => {
       const list: JobOffer[] = [];
-      if (snap.exists()) {
-        snap.forEach((child) => {
-          list.push({ id: child.key!, ...child.val() });
+      for (const [id, val] of Object.entries(rawJobs)) {
+        const comp = val.companyId ? rawComps[val.companyId] : null;
+        list.push({
+          id,
+          ...val,
+          companyName: comp?.companyName?.trim() || val.companyName?.trim() || "Entreprise Partenaire",
+          logoUrl: comp?.logoUrl || val.logoUrl || val.companyLogo || "",
         });
       }
       setJobs(list);
+    };
+
+    const unsubJobs = onValue(jobsRef, (snap) => {
+      rawJobs = snap.exists() ? snap.val() : {};
+      syncJobs();
+    });
+
+    const unsubComps = onValue(compsRef, (snap) => {
+      rawComps = snap.exists() ? snap.val() : {};
+      syncJobs();
     });
 
     const invRef = ref(rtdb, "invitations");

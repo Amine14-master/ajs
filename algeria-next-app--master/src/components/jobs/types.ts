@@ -9,6 +9,8 @@ export interface Job {
   contractType: string;
   createdAt: number;
   companyName?: string;
+  logoUrl?: string;
+  companyLogo?: string;
   salary?: string;
   sector?: string;
   logoBg?: string;

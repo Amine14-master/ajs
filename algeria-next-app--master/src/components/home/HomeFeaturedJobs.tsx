@@ -117,16 +117,26 @@ export function HomeFeaturedJobs({ jobs }: HomeFeaturedJobsProps) {
               {/* Card Header */}
               <div className="flex items-start justify-between gap-4 mb-4">
                 <div className="flex items-center gap-3.5">
-                  <div className="w-13 h-13 rounded-2xl bg-gradient-to-br from-[#2196c8] to-[#14648e] text-white font-outfit font-black flex items-center justify-center text-base shadow-sm border border-white/20 shrink-0 group-hover:scale-105 transition-transform duration-300">
-                    {(job.companyName || job.company || "ENT").substring(0, 2).toUpperCase()}
-                  </div>
+                  {job.logoUrl ? (
+                    <div className="w-13 h-13 rounded-2xl bg-white border border-slate-200/90 shadow-sm p-1.5 flex items-center justify-center shrink-0 overflow-hidden group-hover:scale-105 transition-transform duration-300">
+                      <img
+                        src={job.logoUrl}
+                        alt={job.companyName || job.company || "Entreprise"}
+                        className="w-full h-full object-contain rounded-xl"
+                      />
+                    </div>
+                  ) : (
+                    <div className="w-13 h-13 rounded-2xl bg-gradient-to-br from-[#2196c8] to-[#14648e] text-white font-outfit font-black flex items-center justify-center text-base shadow-sm border border-white/20 shrink-0 group-hover:scale-105 transition-transform duration-300">
+                      {(job.companyName || job.company || "ENT").substring(0, 2).toUpperCase()}
+                    </div>
+                  )}
                   <div>
-                    <h3 className="font-outfit font-extrabold text-slate-900 group-hover:text-[#2196c8] transition-colors text-lg leading-snug">
+                    <h3 className="font-outfit font-black text-slate-900 group-hover:text-[#2196c8] transition-colors text-lg leading-snug capitalize">
                       {job.title}
                     </h3>
-                    <p className="text-xs font-semibold text-slate-500 mt-0.5 flex items-center gap-1">
+                    <p className="text-xs font-black text-slate-800 mt-0.5 flex items-center gap-1.5 capitalize">
                       <span>{job.companyName || job.company || "Entreprise Partenaire AJS"}</span>
-                      <span className="material-symbols-outlined text-[14px] text-blue-500 icon-fill">verified</span>
+                      <span className="material-symbols-outlined text-[15px] text-[#E8961E]">verified</span>
                     </p>
                   </div>
                 </div>

@@ -237,8 +237,19 @@ export default function SchoolCandidateDetailsModal({
             </div>
           )}
 
-          {/* Direct Action triggers: Call, Mail */}
+          {/* Direct Action triggers: Call, Mail, View CV */}
           <div className="pt-2 flex flex-wrap items-center gap-3">
+            {candInfo.cvUrl && (
+              <a
+                href={candInfo.cvUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 transition-colors shadow-sm"
+              >
+                <span className="material-symbols-outlined text-base">description</span>
+                <span>Consulter le CV</span>
+              </a>
+            )}
             {candInfo.phone && (
               <a
                 href={`tel:${candInfo.phone}`}

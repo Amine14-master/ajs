@@ -57,8 +57,10 @@ export default function Footer() {
           {/* Column 1: Brand & Contact Info (6 cols) */}
           <div className="lg:col-span-6 flex flex-col gap-6">
             <div>
-              <Link href="/" className="flex items-center gap-3 group mb-4">
-                <img src="/logo.png" alt="Algeria Job Summit" className="h-11 w-auto object-contain group-hover:scale-105 transition-transform duration-300" />
+              <Link href="/" className="inline-flex items-center gap-3 group mb-4">
+                <div className="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/70 shadow-sm flex items-center justify-center group-hover:bg-slate-800 transition-all">
+                  <img src="/logo.png" alt="Algeria Job Summit" className="h-9 w-auto object-contain group-hover:scale-105 transition-transform duration-300" />
+                </div>
               </Link>
 
               <p className="text-sm text-slate-600 leading-relaxed max-w-md font-normal">

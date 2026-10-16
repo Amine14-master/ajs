@@ -215,7 +215,7 @@ export default function RecruiterDashboard() {
         setCompany(data);
       } else {
         const init: CompanyProfile = {
-          companyName: "Entreprise Algérienne",
+          companyName: "",
           status: "pending",
           location: "Alger",
           description: "Société participant au Algeria Job Summit 2026.",
@@ -408,6 +408,17 @@ export default function RecruiterDashboard() {
         logoUrl: editLogoUrl,
         skills: editSkills,
       });
+
+      // Synchronize company name & real logo onto all active jobs posted by this company
+      if (jobs && jobs.length > 0) {
+        const syncUpdates: Record<string, unknown> = {};
+        for (const j of jobs) {
+          syncUpdates[`/jobs/${j.id}/companyName`] = editCompanyName.trim();
+          syncUpdates[`/jobs/${j.id}/logoUrl`] = editLogoUrl;
+        }
+        await update(ref(rtdb), syncUpdates);
+      }
+
       setShowEditModal(false);
       showToast("🎉 Profil entreprise et compétences enregistrés !");
     } catch {
@@ -467,6 +478,8 @@ export default function RecruiterDashboard() {
         contractType: newJob.contractType,
         location: newJob.location,
         skills: newJob.skills,
+        companyName: company?.companyName || "",
+        logoUrl: company?.logoUrl || "",
       });
       setNewJob({ title: "", description: "", contractType: "CDI", location: "Alger", skills: [] });
       setCustomSkillInput("");
@@ -713,6 +726,26 @@ export default function RecruiterDashboard() {
     } catch (err) {
       console.error(err);
       showToast("Erreur lors de la suppression de la candidature.");
+    }
+  };
+
+  const handleDeleteJob = async (jobId: string, jobTitle?: string) => {
+    if (!user) return;
+    if (
+      !window.confirm(
+        `Êtes-vous sûr de vouloir supprimer définitivement l'offre "${jobTitle || "sélectionnée"}" ?`
+      )
+    ) {
+      return;
+    }
+    try {
+      await remove(ref(rtdb, `jobs/${jobId}`));
+      await remove(ref(rtdb, `company_jobs/${user.uid}/${jobId}`));
+      setJobs((prev) => prev.filter((j) => j.id !== jobId));
+      showToast(`🗑️ Offre "${jobTitle || jobId}" supprimée avec succès.`);
+    } catch (err) {
+      console.error(err);
+      showToast("❌ Erreur lors de la suppression de l'offre.");
     }
   };
 
@@ -966,6 +999,7 @@ export default function RecruiterDashboard() {
               jobs={jobs}
               onOpenPostJobModal={handleOpenPostJobModal}
               onViewApplicants={handleViewApplicants}
+              onDeleteJob={handleDeleteJob}
             />
           )}
 

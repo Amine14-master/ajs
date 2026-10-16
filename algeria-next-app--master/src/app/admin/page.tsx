@@ -3,7 +3,7 @@
 import { useEffect, useState, useMemo } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { rtdb } from "@/lib/firebase";
-import { ref, onValue, get, remove } from "firebase/database";
+import { ref, onValue, get, remove, update } from "firebase/database";
 import {
   approveRecruiter,
   rejectRecruiter,
@@ -400,6 +400,21 @@ export default function AdminPortalPage() {
     }
   };
 
+  const handleToggleHighlightJob = async (jobId: string, currentHighlighted?: boolean, title?: string) => {
+    try {
+      await update(ref(rtdb, `jobs/${jobId}`), {
+        isHighlighted: !currentHighlighted,
+      });
+      showToast(
+        !currentHighlighted
+          ? `✨ Offre "${title || jobId}" mise en avant !`
+          : `Offre "${title || jobId}" retirée de la une.`
+      );
+    } catch {
+      showToast("❌ Erreur lors de la mise à jour de la mise en avant.");
+    }
+  };
+
   const showToast = (msg: string) => {
     setToastMessage(msg);
     setTimeout(() => setToastMessage(null), 3500);
@@ -704,7 +719,7 @@ export default function AdminPortalPage() {
           {activeTab === "jobs" && (
             <AdminJobsTab
               realJobs={realJobs}
-              onHighlightJob={(title) => showToast(`✨ Offre "${title || "Sélectionnée"}" mise en avant !`)}
+              onToggleHighlightJob={handleToggleHighlightJob}
               onDeleteJob={handleDeleteJob}
             />
           )}

@@ -7,12 +7,14 @@ interface RecruiterPostingsTabProps {
   jobs: JobPosting[];
   onOpenPostJobModal: () => void;
   onViewApplicants: (job: JobPosting) => void;
+  onDeleteJob?: (jobId: string, title?: string) => void;
 }
 
 export const RecruiterPostingsTab: React.FC<RecruiterPostingsTabProps> = ({
   jobs,
   onOpenPostJobModal,
   onViewApplicants,
+  onDeleteJob,
 }) => {
   return (
     <div className="space-y-6">
@@ -107,6 +109,16 @@ export const RecruiterPostingsTab: React.FC<RecruiterPostingsTabProps> = ({
                     <span>Gérer les candidats</span>
                     <span className="material-symbols-outlined text-sm">arrow_forward</span>
                   </button>
+
+                  {onDeleteJob && (
+                    <button
+                      onClick={() => onDeleteJob(job.id, job.title)}
+                      title="Supprimer cette offre"
+                      className="p-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 transition-all cursor-pointer hover:shadow-xs active:scale-95 flex items-center justify-center"
+                    >
+                      <span className="material-symbols-outlined text-base">delete</span>
+                    </button>
+                  )}
                 </div>
               </div>
             ))}

@@ -22,7 +22,7 @@ export default function CandidateChatbot({ profile }: { profile: ProfileContext 
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "assistant",
-      content: "Bonjour ! Je suis Coach Rakiza, votre assistant virtuel.\\nComment puis-je vous aider aujourd'hui pour décrocher votre job de rêve ?"
+      content: "Bonjour ! Je suis Coach Rakiza, votre assistant virtuel.\nComment puis-je vous aider aujourd'hui pour décrocher votre job de rêve ?"
     }
   ]);
   const [input, setInput] = useState("");

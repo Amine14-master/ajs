@@ -17,6 +17,7 @@ export interface AdminJob {
   sector?: string;
   skills?: string[];
   createdAt?: number;
+  isHighlighted?: boolean;
 }
 
 export interface AdminCandidate {

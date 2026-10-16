@@ -52,7 +52,7 @@ export default function Navbar() {
       <div className="max-w-[1360px] mx-auto px-3 sm:px-6 lg:px-8 flex justify-between items-center gap-2 sm:gap-4">
         {/* Brand Logo */}
         <Link href="/" className="flex items-center gap-2 sm:gap-3 group shrink-0">
-          <div className="px-2.5 py-1.5 rounded-xl bg-gradient-to-br from-white via-sky-50 to-[#e0f5fc] border border-sky-200/90 shadow-xs flex items-center justify-center shrink-0 group-hover:border-[#2196c8]/60 group-hover:shadow-[0_0_15px_rgba(33,150,200,0.25)] transition-all duration-300">
+          <div className="px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700/70 shadow-sm flex items-center justify-center shrink-0 group-hover:bg-slate-800 group-hover:border-[#2196c8]/60 group-hover:shadow-[0_0_15px_rgba(33,150,200,0.25)] transition-all duration-300">
             <img src="/logo.png" alt="Algeria Job Summit" className="h-7 sm:h-8 w-auto object-contain" />
           </div>
           <div className="hidden xl:flex flex-col">

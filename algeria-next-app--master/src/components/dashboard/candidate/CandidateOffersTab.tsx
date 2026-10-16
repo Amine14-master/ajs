@@ -232,10 +232,27 @@ export default function CandidateOffersTab({
                   <h3 className="font-black text-slate-900 text-lg sm:text-xl group-hover:text-blue-600 transition-colors leading-snug mb-1">
                     {job.title}
                   </h3>
-                  <p className="text-xs font-bold text-slate-500 mb-3 flex items-center gap-1.5">
-                    <span className="material-symbols-outlined text-sm text-[#ed952b]">business</span>
-                    <span>{job.companyName}</span>
-                  </p>
+                  <div className="flex items-center gap-2.5 mb-3">
+                    {job.logoUrl ? (
+                      <div className="w-10 h-10 rounded-xl bg-white border border-slate-200/90 shadow-2xs p-1 flex items-center justify-center shrink-0 overflow-hidden">
+                        <img
+                          src={job.logoUrl}
+                          alt={job.companyName || "Entreprise"}
+                          className="w-full h-full object-contain rounded-lg"
+                        />
+                      </div>
+                    ) : (
+                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white font-black flex items-center justify-center text-xs shadow-xs shrink-0">
+                        {(job.companyName || "ENT").substring(0, 2).toUpperCase()}
+                      </div>
+                    )}
+                    <div>
+                      <p className="text-xs font-black text-slate-800 flex items-center gap-1.5 capitalize">
+                        <span>{job.companyName || "Entreprise Partenaire"}</span>
+                        <span className="material-symbols-outlined text-[15px] text-[#E8961E]">verified</span>
+                      </p>
+                    </div>
+                  </div>
 
                   {/* JOB DESCRIPTION PREVIEW */}
                   <div className="text-xs text-slate-600 leading-relaxed mb-4 max-h-24 overflow-y-auto pr-2 whitespace-pre-wrap [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-thumb]:bg-slate-300 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-track]:bg-transparent">

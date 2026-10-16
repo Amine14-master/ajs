@@ -25,6 +25,7 @@ export interface JobOffer {
   requiredSkills?: string[];
   skills?: string[];
   logoBg?: string;
+  logoUrl?: string;
   createdAt?: number;
 }
 
