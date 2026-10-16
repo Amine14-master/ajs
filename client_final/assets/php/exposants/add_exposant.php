@@ -3,6 +3,7 @@ header('Content-Type: application/json');
 
 include_once '../config.php';
 require_once __DIR__ . '/../registration_schema.php';
+require_once dirname(__DIR__) . '/upload_security_helper.php';
 
 try {
 
@@ -101,49 +102,32 @@ try {
 
 
     /* ======================================================
-    LOGO UPLOAD
-====================================================== */
+    /* ======================================================
+        LOGO UPLOAD (SECURE)
+    ====================================================== */
+    $logo_path = null;
 
-$logo_path = null;
+    if (isset($_FILES['logo']) && $_FILES['logo']['error'] !== UPLOAD_ERR_NO_FILE) {
+        $uploadDir = __DIR__ . '/uploads/logos/';
+        $uploadResult = secure_validate_and_upload_file(
+            $_FILES['logo'],
+            $uploadDir,
+            ['jpg', 'jpeg', 'png', 'webp'],
+            ['image/jpeg', 'image/png', 'image/webp'],
+            3 * 1024 * 1024,
+            'logo_'
+        );
 
-if (isset($_FILES['logo']) && $_FILES['logo']['error'] === 0) {
+        if (!$uploadResult['success']) {
+            echo json_encode([
+                'response' => "false",
+                'message'  => $uploadResult['error']
+            ]);
+            exit;
+        }
 
-    $allowedTypes = ['image/jpeg','image/png','image/webp','image/jpg'];
-
-    if (!in_array($_FILES['logo']['type'], $allowedTypes)) {
-        echo json_encode([
-            'response' => "false",
-            'message'  => 'format_logo_invalide'
-        ]);
-        exit;
+        $logo_path = $uploadResult['filename'];
     }
-
-    // max 3MB
-    if ($_FILES['logo']['size'] > 3 * 1024 * 1024) {
-        echo json_encode([
-            'response' => "false",
-            'message'  => 'logo_trop_lourd'
-        ]);
-        exit;
-    }
-
-    $extension = pathinfo($_FILES['logo']['name'], PATHINFO_EXTENSION);
-
-    $newFileName = 'logo_' . uniqid() . '.' . $extension;
-
-    $uploadDir = "./uploads/logos/";
-    $destination = $uploadDir . $newFileName;
-
-    if (!move_uploaded_file($_FILES['logo']['tmp_name'], $destination)) {
-        echo json_encode([
-            'response' => "false",
-            'message'  => 'upload_failed'
-        ]);
-        exit;
-    }
-
-    $logo_path =  $newFileName;
-}
 
     $stmt = $bdd->prepare("
         INSERT INTO exposants (
@@ -207,9 +191,9 @@ if (isset($_FILES['logo']) && $_FILES['logo']['error'] === 0) {
     ]);
 
 } catch (Exception $e) {
-
+    error_log("Exposant add error: " . $e->getMessage());
     echo json_encode([
         'response' => "false",
-        'message'  => $e->getMessage()
+        'message'  => "Une erreur interne est survenue lors de l'inscription."
     ]);
-}
+}

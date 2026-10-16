@@ -26,8 +26,8 @@ function ajs_registration_admin_recipients(string $type = 'exposant'): array
 {
     $t = strtolower(trim($type));
 
-    // Exposant / Sponsor -> Received by colloqueculturcom
-    if (in_array($t, ['exposant', 'exposants', 'exhibitor', 'exhibitors', 'exhibiteur', 'exhibiteurs', 'sponsor', 'sponsors'], true)) {
+    // Exposant / Sponsor / Intervenant -> Received by colloqueculturcom
+    if (in_array($t, ['exposant', 'exposants', 'exhibitor', 'exhibitors', 'exhibiteur', 'exhibiteurs', 'sponsor', 'sponsors', 'speaker', 'speakers', 'intervenant', 'intervenants'], true)) {
         return [
             'colloqueculturcom@gmail.com'
         ];

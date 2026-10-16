@@ -9,6 +9,7 @@ import QRCode from "react-qr-code";
 import { toPng } from 'html-to-image';
 import { jsPDF } from "jspdf";
 import { validateVisitorForm, createRateLimiter } from '../utils/validation';
+import { sendRegistrationEmail } from '../utils/emailService';
 
 const WILAYAS = [
   "Adrar", "Chlef", "Laghouat", "Oum El Bouaghi", "Batna", "Béjaïa", "Biskra", "Béchar", "Blida", "Bouira",
@@ -90,33 +91,24 @@ export default function RegisterVisitor() {
             console.error("Error uploading to Cloudinary:", uploadErr);
           }
 
-          // 4. Send email via PHP Backend
+          // 4. Send email via resilient emailService (dcm.z.marketing@gmail.com + user)
           if (successData.email) {
             try {
-              const mailApiUrl = '/api/send_email.php';
-              const response = await fetch(mailApiUrl, {
-                method: 'POST',
-                headers: {
-                  'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                  id: successData.id,
-                  type: 'visitor',
-                  email: successData.email,
-                  nom: successData.nom,
-                  prenom: successData.prenom,
-                  phone: successData.phone,
-                  wilaya: successData.wilaya,
-                  fonction: successData.fonction,
-                  source: successData.source || 'Site Web',
-                  image_base64: image
-                })
+              const result = await sendRegistrationEmail({
+                id: successData.id,
+                type: 'visitor',
+                email: successData.email,
+                nom: successData.nom,
+                prenom: successData.prenom,
+                phone: successData.phone,
+                wilaya: successData.wilaya,
+                fonction: successData.fonction,
+                source: successData.source || 'Site Web',
+                image_base64: image
               });
-              
-              const result = await response.json();
-              console.log("Email sending result:", result);
+              console.log("Visitor email sending result:", result);
             } catch (emailErr) {
-              console.error("Error sending email to PHP backend:", emailErr);
+              console.error("Error sending visitor email:", emailErr);
             }
           }
 

@@ -1,0 +1,45 @@
+# Algeria Job Summit - Production Security & Routing Configuration
+
+# Disable Directory Browsing
+Options -Indexes
+
+# Block sensitive configuration, environment, and backup files
+<FilesMatch "(^#.*#|\.(bak|config|dist|fla|inc|ini|log|psd|sh|sql|sw[op]|lock|env.*|dump))$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Explicitly forbid direct access to sensitive local JSON dumps
+<FilesMatch "^(visitors|exhibitors|sponsors|test_payload|db_dump)\.json$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Security HTTP Headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# URL Rewriting for Single Page Application (SPA)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Allow direct access to PDFs, images, fonts, and static media
+    RewriteRule \.(pdf|png|jpe?g|webp|svg|ico|gif|woff2?|ttf|eot)$ - [L,NC]
+
+    # Allow API endpoints to process normally
+    RewriteRule ^api/ - [L]
+
+    # If request is an existing file or directory, serve directly
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Fall back to index.html for React Router
+    RewriteRule ^ index.html [L]
+</IfModule>

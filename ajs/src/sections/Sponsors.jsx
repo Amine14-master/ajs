@@ -7,6 +7,7 @@ import { Trophy, ArrowRight, Sparkles, Award } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { db } from '../firebase';
 import { ref, query, orderByChild, equalTo, get } from 'firebase/database';
+import { sanitizeUrl } from '../utils/sanitizeUrl';
 
 // Hardcoded sample sponsors
 const initialSponsors = [];
@@ -112,7 +113,7 @@ export default function Sponsors({ limit }) {
                   <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${tier.gradient} opacity-60 group-hover:opacity-100 transition-opacity duration-500`} />
                   
                   {sponsor.website ? (
-                    <a href={sponsor.website} target="_blank" rel="noopener noreferrer" className="w-full h-full flex items-center justify-center p-2">
+                    <a href={sanitizeUrl(sponsor.website)} target="_blank" rel="noopener noreferrer" className="w-full h-full flex items-center justify-center p-2">
                       {sponsor.logo ? (
                         <img loading="lazy" src={sponsor.logo} alt={sponsor.denomination || sponsor.companyName} className="max-h-[85%] max-w-[85%] object-contain group-hover:scale-110 transition-transform duration-500" />
                       ) : (

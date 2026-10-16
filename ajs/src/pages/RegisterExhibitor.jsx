@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { createRateLimiter } from '../utils/validation';
+import { sendRegistrationEmail } from '../utils/emailService';
 import { db } from '../firebase';
 import { ref as dbRef, push, set } from 'firebase/database';
 
@@ -87,38 +88,34 @@ export default function RegisterExhibitor({ defaultType = 'exhibitor', defaultPa
           const prefix = successData.type === 'sponsor' ? 'Badge_Sponsor_AJS' : 'Badge_Exposant_AJS';
           pdf.save(`${prefix}_${successData.nom}_${successData.prenom}.pdf`);
 
-          // Send email notification with badge
+          // Send email notification with badge (colloqueculturcom@gmail.com + user)
           try {
-            const mailApiUrl = '/api/send_email.php';
-            await fetch(mailApiUrl, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                id: successData.id,
-                type: successData.type,
-                email: successData.email,
-                nom: successData.nom,
-                prenom: successData.prenom,
-                name: `${successData.prenom} ${successData.nom}`,
-                company: successData.denomination,
-                denomination: successData.denomination,
-                pack: successData.pack,
-                fonction: successData.fonction,
-                phone: successData.phone,
-                telephone_2: successData.telephone_2,
-                fix: successData.fix,
-                fax: successData.fax,
-                wilaya: successData.wilaya,
-                adress_exposant: successData.adress_exposant,
-                secteur_activite: successData.secteur_activite,
-                message: successData.message,
-                logo: successData.logo,
-                source: successData.source || 'Site Web',
-                image_base64: image
-              })
+            const result = await sendRegistrationEmail({
+              id: successData.id,
+              type: successData.type,
+              email: successData.email,
+              nom: successData.nom,
+              prenom: successData.prenom,
+              name: `${successData.prenom} ${successData.nom}`,
+              company: successData.denomination,
+              denomination: successData.denomination,
+              pack: successData.pack,
+              fonction: successData.fonction,
+              phone: successData.phone,
+              telephone_2: successData.telephone_2,
+              fix: successData.fix,
+              fax: successData.fax,
+              wilaya: successData.wilaya,
+              adress_exposant: successData.adress_exposant,
+              secteur_activite: successData.secteur_activite,
+              message: successData.message,
+              logo: successData.logo,
+              source: successData.source || 'Site Web',
+              image_base64: image
             });
+            console.log("Exposant/Sponsor email sending result:", result);
           } catch (err) {
-            console.error('Failed to send email:', err);
+            console.error('Failed to send exposant/sponsor email:', err);
           }
         } catch (err) {
           console.error("Error generating badge:", err);

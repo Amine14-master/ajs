@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { sanitizeUrl } from '../utils/sanitizeUrl';
 
 export default function Button({ children, className = '', onClick, href, to, as: Component = 'button', variant = 'primary', ...props }) {
   
@@ -37,8 +38,9 @@ export default function Button({ children, className = '', onClick, href, to, as
   }
 
   if (href) {
+    const safeHref = sanitizeUrl(href);
     return (
-      <a href={href} className={`${baseClasses} ${variantClasses[variant] || variantClasses.primary} ${className}`} onClick={onClick} {...props}>
+      <a href={safeHref} className={`${baseClasses} ${variantClasses[variant] || variantClasses.primary} ${className}`} onClick={onClick} {...props}>
         {shimmerOverlay}
         <span className="relative z-10 flex items-center gap-3">{children}</span>
       </a>

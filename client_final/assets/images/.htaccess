@@ -1,0 +1,20 @@
+# Algeria Job Summit - Images Directory Security Configuration
+# Disallow execution of scripts inside images directory
+
+<FilesMatch "\.(php|phtml|php[0-9]|phps|phar|inc|cgi|pl|py|sh|bash|exe|bat|cmd|msi|js|jsp|asp|aspx)$">
+    Order Deny,Allow
+    Deny from all
+</FilesMatch>
+
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php8.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+
+Options -ExecCGI -Indexes
+RemoveHandler .php .phtml .php3 .php4 .php5 .php7 .php8 .phps .phar .inc

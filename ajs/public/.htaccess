@@ -1,18 +1,45 @@
-﻿<IfModule mod_rewrite.c>
-  RewriteEngine On
-  RewriteBase /
+# Algeria Job Summit - Production Security & Routing Configuration
 
-  # Do NOT rewrite PDF files to index.html
-  RewriteRule \.pdf$ - [L,NC]
+# Disable Directory Browsing
+Options -Indexes
 
-  # If the request is for an existing file (PDF, images, JS, CSS, etc.), serve it directly
-  RewriteCond %{REQUEST_FILENAME} -f
-  RewriteRule ^ - [L]
+# Block sensitive configuration, environment, and backup files
+<FilesMatch "(^#.*#|\.(bak|config|dist|fla|inc|ini|log|psd|sh|sql|sw[op]|lock|env.*|dump))$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
 
-  # If the request is for an existing directory, serve it directly
-  RewriteCond %{REQUEST_FILENAME} -d
-  RewriteRule ^ - [L]
+# Explicitly forbid direct access to sensitive local JSON dumps
+<FilesMatch "^(visitors|exhibitors|sponsors|test_payload|db_dump)\.json$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
 
-  # Otherwise, fall back to index.html for SPA routing
-  RewriteRule ^ index.html [L]
+# Security HTTP Headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# URL Rewriting for Single Page Application (SPA)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Allow direct access to PDFs, images, fonts, and static media
+    RewriteRule \.(pdf|png|jpe?g|webp|svg|ico|gif|woff2?|ttf|eot)$ - [L,NC]
+
+    # Allow API endpoints to process normally
+    RewriteRule ^api/ - [L]
+
+    # If request is an existing file or directory, serve directly
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Fall back to index.html for React Router
+    RewriteRule ^ index.html [L]
 </IfModule>

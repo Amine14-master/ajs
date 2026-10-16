@@ -7,6 +7,7 @@ import { Briefcase, ArrowRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { db } from '../firebase';
 import { ref, query, orderByChild, equalTo, get } from 'firebase/database';
+import { sanitizeUrl } from '../utils/sanitizeUrl';
 
 // Hardcoded sample exhibitors
 const initialExhibitors = [];
@@ -106,7 +107,7 @@ export default function Exhibitors({ limit }) {
                 <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-primary-500 to-accent-orange opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 
                 {ex.website ? (
-                  <a href={ex.website} target="_blank" rel="noopener noreferrer" className="w-full h-full flex items-center justify-center">
+                  <a href={sanitizeUrl(ex.website)} target="_blank" rel="noopener noreferrer" className="w-full h-full flex items-center justify-center">
                     {ex.logo ? (
                       <img loading="lazy" src={ex.logo} alt={ex.denomination || ex.companyName} className="max-h-full max-w-full object-contain group-hover:scale-110 transition-transform duration-500" />
                     ) : (

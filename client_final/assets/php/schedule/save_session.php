@@ -43,6 +43,7 @@ try {
         $id = intval($_POST['id']);
         $data[] = $id;
         $stmt = $bdd->prepare("
+            UPDATE schedule SET
             day_id=?, time=?, type=?, location=?, speaker_name=?,
             title_fr=?, title_en=?, title_ar=?,
             description_fr=?, description_en=?, description_ar=?,

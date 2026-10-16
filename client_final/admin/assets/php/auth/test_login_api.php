@@ -13,6 +13,15 @@ header('Content-Type: application/json; charset=utf-8');
 error_reporting(E_ALL);
 ini_set('display_errors', 0);
 
+// Security Check: Restrict to localhost or CLI
+$clientIp = $_SERVER['REMOTE_ADDR'] ?? '';
+$isLocal = in_array($clientIp, ['127.0.0.1', '::1'], true) || (php_sapi_name() === 'cli');
+if (!$isLocal) {
+    http_response_code(403);
+    echo json_encode(["status" => "error", "message" => "Accès refusé."]);
+    exit;
+}
+
 try {
     require_once dirname(__DIR__, 4) . '/assets/php/config.php';
     

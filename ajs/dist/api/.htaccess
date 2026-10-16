@@ -1,0 +1,8 @@
+# Disable directory browsing
+Options -Indexes
+
+# Restrict access to hidden files
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>

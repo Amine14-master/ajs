@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useTranslation } from 'react-i18next';
 import { Award, Sparkles } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { sanitizeUrl } from '../utils/sanitizeUrl';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -69,7 +70,7 @@ export default function Patronage() {
           {patrons.map((patron, idx) => (
             <div key={idx} className="patron-logo group relative">
               {patron.website ? (
-                <a href={patron.website} target="_blank" rel="noopener noreferrer" className="block">
+                <a href={sanitizeUrl(patron.website)} target="_blank" rel="noopener noreferrer" className="block">
                   <div className="relative w-64 md:w-80 h-44 flex items-center justify-center p-4 bg-white/70 backdrop-blur-xl rounded-3xl border border-white/50 shadow-[0_8px_32px_rgba(0,0,0,0.04)] transition-all duration-500 group-hover:shadow-[0_20px_60px_rgba(0,0,0,0.08)] group-hover:-translate-y-2">
                     {/* Gradient top accent */}
                     <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary-500 via-purple-500 to-primary-500 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-t-3xl" />

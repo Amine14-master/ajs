@@ -99,14 +99,18 @@ try {
     $_SESSION['admin_username'] = $admin['username'];
     $_SESSION['is_admin']       = true;
 
+    // ── Reset failed attempts on success ──
+    unset($_SESSION['login_attempts']);
+
     ob_end_clean();
     echo json_encode(['success' => true]);
 
 } catch (Throwable $e) {
     error_log('Admin login error: ' . $e->getMessage());
     if (ob_get_level()) ob_end_clean();
+    http_response_code(500);
     echo json_encode([
         'success' => false,
-        'message' => 'Erreur serveur: ' . $e->getMessage(),
+        'message' => 'Une erreur interne est survenue. Veuillez réessayer plus tard.',
     ]);
 }

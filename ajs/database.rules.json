@@ -10,6 +10,7 @@
     },
     "exhibitors": {
       ".read": true,
+      ".indexOn": ["status"],
       "$exhibitorId": {
         ".write": "auth != null || !data.exists()",
         ".validate": "newData.hasChildren(['denomination', 'email', 'phone'])"
@@ -17,6 +18,7 @@
     },
     "sponsors": {
       ".read": true,
+      ".indexOn": ["status"],
       "$sponsorId": {
         ".write": "auth != null || !data.exists()",
         ".validate": "newData.hasChildren(['denomination', 'email', 'phone'])"
@@ -34,6 +36,13 @@
       "$messageId": {
         ".write": "auth != null || (!data.exists() && newData.exists())",
         ".validate": "newData.hasChildren(['name', 'email', 'message'])"
+      }
+    },
+    "email_notifications": {
+      ".read": "auth != null",
+      "$notifId": {
+        ".write": "!data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['type', 'target_admin_email', 'timestamp'])"
       }
     },
     "programme": {

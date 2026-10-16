@@ -6,6 +6,7 @@ import { ref, push, serverTimestamp } from 'firebase/database';
 import { db as database } from '../firebase';
 import GlassCard from '../components/GlassCard';
 import { useTranslation } from 'react-i18next';
+import { sendRegistrationEmail } from '../utils/emailService';
 
 export default function BecomeSpeaker() {
   const { t } = useTranslation();
@@ -48,11 +49,37 @@ export default function BecomeSpeaker() {
       }
 
       const speakersRef = ref(database, 'speakers');
-      await push(speakersRef, {
+      const newSpeakerRef = await push(speakersRef, {
         ...formData,
         createdAt: serverTimestamp(),
         status: 'pending' // pending, accepted, rejected
       });
+
+      const uniqueId = `AJS-SPK-${newSpeakerRef.key.substring(1, 9).toUpperCase()}`;
+
+      // Envoi automatique de l'email de notification à colloqueculturcom@gmail.com
+      // et de confirmation au candidat
+      try {
+        await sendRegistrationEmail({
+          id: uniqueId,
+          type: 'intervenant',
+          email: formData.email,
+          nom: formData.nom,
+          prenom: formData.prenom,
+          phone: formData.phone,
+          organisation: formData.organisation,
+          poste: formData.poste,
+          format: formData.format,
+          thematique: formData.thematique,
+          titre: formData.titre,
+          description: formData.description,
+          biographie: formData.biographie,
+          linkedin: formData.linkedin,
+          source: sessionStorage.getItem('ajs_source') || 'Site Web'
+        });
+      } catch (emailErr) {
+        console.error('Erreur lors de l\'envoi de l\'email intervenant:', emailErr);
+      }
 
       setSuccess(true);
       setFormData({
