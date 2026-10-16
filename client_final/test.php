@@ -1,0 +1,1 @@
+<?php require 'assets/php/config.php'; $pdo = new PDO('mysql:host='.DB_SERVER.';dbname='.DB_NAME, DB_USER, DB_PASS); $stmt = $pdo->query('SELECT * FROM visitors LIMIT 2'); print_r($stmt->fetchAll(PDO::FETCH_ASSOC));

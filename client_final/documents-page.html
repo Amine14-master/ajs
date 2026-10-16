@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Documents à télécharger – Algeria Job Summit</title>
+
+  <!-- Google Fonts: Poppins (heading) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+  <!-- ═══════════════════════════════════════════════
+       DESIGN SYSTEM VARIABLES (from existing site)
+  ═══════════════════════════════════════════════ -->
+  <style>
+    /* ===================================
+       DESIGN SYSTEM & VARIABLES
+       =================================== */
+    :root {
+      --gradient-primary:   linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      --gradient-accent:    linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      --gradient-dark:      linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+
+      --color-primary:   #667eea;
+      --color-secondary: #764ba2;
+      --color-accent:    #00f2fe;
+      --color-neon:      #00ffff;
+
+      --bg-dark:        #0a0a0f;
+      --bg-darker:      #050508;
+      --bg-light:       #1a1a2e;
+      --bg-glass:       rgba(255, 255, 255, 0.05);
+      --bg-glass-hover: rgba(255, 255, 255, 0.10);
+
+      --text-light: #ffffff;
+      --text-gray:  #b0b0c8;
+      --text-muted: #6c6c8e;
+
+      --shadow-sm:   0 2px 10px rgba(0,0,0,0.1);
+      --shadow-md:   0 8px 30px rgba(0,0,0,0.2);
+      --shadow-lg:   0 20px 60px rgba(0,0,0,0.3);
+      --shadow-glow: 0 0 40px rgba(102,126,234,0.4);
+      --shadow-neon: 0 0 20px rgba(0,255,255,0.6);
+
+      --section-padding:    100px 0;
+      --container-padding:  0 15px;
+
+      --font-primary: 'Inter', 'Segoe UI', -apple-system, sans-serif;
+      --font-heading: 'Poppins', 'Inter', sans-serif;
+
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-xl: 32px;
+
+      --transition-fast: 0.2s ease;
+      --transition-base: 0.3s ease;
+      --transition-slow: 0.5s ease;
+    }
+
+    /* ===================================
+       BASE RESET & BODY
+       =================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-primary);
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Animated dark‑space background with grid lines */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 20% 10%, rgba(102,126,234,0.13) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 85%, rgba(118,75,162,0.10) 0%, transparent 60%),
+        repeating-linear-gradient(0deg,   transparent, transparent 60px, rgba(255,255,255,0.018) 60px, rgba(255,255,255,0.018) 61px),
+        repeating-linear-gradient(90deg,  transparent, transparent 60px, rgba(255,255,255,0.018) 60px, rgba(255,255,255,0.018) 61px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ===================================
+       SECTION WRAPPER
+       =================================== */
+    .docs-section {
+      position: relative;
+      z-index: 1;
+      padding: var(--section-padding);
+    }
+
+    /* ===================================
+       SECTION HEADER
+       =================================== */
+    .docs-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    /* Pill badge above title */
+    .docs-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: var(--bg-glass);
+      border: 1px solid rgba(102,126,234,0.35);
+      color: var(--color-accent);
+      font-family: var(--font-primary);
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .45rem 1.2rem;
+      border-radius: 50px;
+      margin-bottom: 1.4rem;
+      backdrop-filter: blur(8px);
+    }
+    .docs-badge span { /* dot */
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--color-neon);
+      box-shadow: var(--shadow-neon);
+      animation: neon-pulse 2s ease-in-out infinite;
+    }
+    @keyframes neon-pulse {
+      0%,100% { opacity: 1; box-shadow: var(--shadow-neon); }
+      50%      { opacity: .4; box-shadow: none; }
+    }
+
+    /* Main heading */
+    .docs-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--text-light);
+      margin-bottom: 1rem;
+    }
+    /* Gradient text on the accent word */
+    .docs-title .gradient-word {
+      background: var(--gradient-accent);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Subtitle */
+    .docs-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-gray);
+      max-width: 520px;
+      margin: 0 auto 2rem;
+      line-height: 1.7;
+    }
+
+    /* Decorative separator line */
+    .docs-separator {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 0 auto;
+      max-width: 240px;
+    }
+    .docs-separator::before,
+    .docs-separator::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(102,126,234,.5));
+    }
+    .docs-separator::after { background: linear-gradient(270deg, transparent, rgba(102,126,234,.5)); }
+    .docs-separator-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--gradient-primary);
+      box-shadow: var(--shadow-glow);
+    }
+
+    /* ===================================
+       FILTER TABS
+       =================================== */
+    .filter-bar {
+      display: flex;
+      gap: .6rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+    .filter-btn {
+      font-family: var(--font-primary);
+      font-size: .82rem;
+      font-weight: 600;
+      letter-spacing: .05em;
+      padding: .5rem 1.25rem;
+      border-radius: 50px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: var(--bg-glass);
+      color: var(--text-gray);
+      cursor: pointer;
+      transition: all var(--transition-base);
+      backdrop-filter: blur(8px);
+      outline: none;
+    }
+    .filter-btn:hover {
+      border-color: var(--color-primary);
+      color: var(--text-light);
+      background: rgba(102,126,234,.12);
+    }
+    .filter-btn.active {
+      background: var(--gradient-primary);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: var(--shadow-glow);
+    }
+
+    /* ===================================
+       STATS ROW
+       =================================== */
+    .docs-stats {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      margin-bottom: 3.5rem;
+      flex-wrap: wrap;
+    }
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: .55rem;
+      color: var(--text-gray);
+      font-size: .85rem;
+    }
+    .stat-icon {
+      width: 32px; height: 32px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-glass);
+      border: 1px solid rgba(255,255,255,.08);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .9rem;
+    }
+    .stat-value { font-weight: 700; color: var(--text-light); }
+
+    /* ===================================
+       DOCUMENTS GRID
+       =================================== */
+    #docs-grid {
+      /* CSS Grid instead of Bootstrap columns for tighter control */
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    /* ===================================
+       DOCUMENT CARD
+       =================================== */
+    .doc-card {
+      background: var(--bg-glass);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 1.6rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      box-shadow: var(--shadow-md);
+      backdrop-filter: blur(12px);
+      transition:
+        transform var(--transition-base),
+        border-color var(--transition-base),
+        box-shadow var(--transition-base),
+        background var(--transition-base);
+      position: relative;
+      overflow: hidden;
+      /* Staggered entrance animation */
+      opacity: 0;
+      transform: translateY(24px);
+      animation: card-in .5s ease forwards;
+    }
+
+    /* Entrance stagger is set inline via JS */
+    @keyframes card-in {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Shimmer line at top on hover */
+    .doc-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--gradient-accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition-base);
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+
+    /* Subtle glow blob in the card bg */
+    .doc-card::after {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 140px; height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(102,126,234,0.08) 0%, transparent 70%);
+      transition: opacity var(--transition-slow);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .doc-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(102,126,234,0.4);
+      background: var(--bg-glass-hover);
+      box-shadow: var(--shadow-lg), var(--shadow-glow);
+    }
+    .doc-card:hover::before { transform: scaleX(1); }
+    .doc-card:hover::after  { opacity: 1; }
+
+    /* ── Card Top Row: Icon + Type Badge ── */
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    /* File type icon container */
+    .file-icon-wrap {
+      width: 54px; height: 54px;
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      position: relative;
+      flex-shrink: 0;
+      transition: transform var(--transition-base), box-shadow var(--transition-base);
+    }
+    .doc-card:hover .file-icon-wrap { transform: scale(1.08); }
+
+    /* Icon colours per type */
+    .file-icon-wrap.pdf   { background: rgba(239,68,68,.15);  border: 1px solid rgba(239,68,68,.3);  box-shadow: 0 0 20px rgba(239,68,68,.1); }
+    .file-icon-wrap.docx  { background: rgba(59,130,246,.15); border: 1px solid rgba(59,130,246,.3); box-shadow: 0 0 20px rgba(59,130,246,.1); }
+    .file-icon-wrap.xlsx  { background: rgba(34,197,94,.15);  border: 1px solid rgba(34,197,94,.3);  box-shadow: 0 0 20px rgba(34,197,94,.1); }
+    .file-icon-wrap.pptx  { background: rgba(249,115,22,.15); border: 1px solid rgba(249,115,22,.3); box-shadow: 0 0 20px rgba(249,115,22,.1); }
+    .file-icon-wrap.zip   { background: rgba(168,85,247,.15); border: 1px solid rgba(168,85,247,.3); box-shadow: 0 0 20px rgba(168,85,247,.1); }
+    .file-icon-wrap.img   { background: rgba(236,72,153,.15); border: 1px solid rgba(236,72,153,.3); box-shadow: 0 0 20px rgba(236,72,153,.1); }
+    .file-icon-wrap.default { background: var(--bg-glass); border: 1px solid rgba(255,255,255,.1); }
+
+    /* Type badge */
+    .type-badge {
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: .3rem .7rem;
+      border-radius: 50px;
+    }
+    .badge-pdf   { background: rgba(239,68,68,.18);  color: #f87171; border: 1px solid rgba(239,68,68,.3); }
+    .badge-docx  { background: rgba(59,130,246,.18); color: #60a5fa; border: 1px solid rgba(59,130,246,.3); }
+    .badge-xlsx  { background: rgba(34,197,94,.18);  color: #4ade80; border: 1px solid rgba(34,197,94,.3); }
+    .badge-pptx  { background: rgba(249,115,22,.18); color: #fb923c; border: 1px solid rgba(249,115,22,.3); }
+    .badge-zip   { background: rgba(168,85,247,.18); color: #c084fc; border: 1px solid rgba(168,85,247,.3); }
+    .badge-img   { background: rgba(236,72,153,.18); color: #f472b6; border: 1px solid rgba(236,72,153,.3); }
+    .badge-default { background: var(--bg-glass); color: var(--text-gray); border: 1px solid rgba(255,255,255,.1); }
+
+    /* ── Card Body: Title + Description ── */
+    .card-body-content { flex: 1; }
+
+    .card-title {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-light);
+      line-height: 1.35;
+      margin-bottom: .45rem;
+      transition: color var(--transition-fast);
+    }
+    .doc-card:hover .card-title { color: var(--color-accent); }
+
+    .card-description {
+      font-size: .82rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* ── Card Footer: Meta + Download Button ── */
+    .card-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255,255,255,.06);
+    }
+
+    .card-meta {
+      display: flex;
+      flex-direction: column;
+      gap: .2rem;
+    }
+    .meta-size {
+      font-size: .78rem;
+      color: var(--text-muted);
+    }
+    .meta-size span { color: var(--text-gray); font-weight: 600; }
+
+    .meta-date {
+      font-size: .72rem;
+      color: var(--text-muted);
+    }
+
+    /* ── Download Button ── */
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      font-family: var(--font-primary);
+      font-size: .82rem;
+      font-weight: 600;
+      padding: .55rem 1.15rem;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      background: var(--gradient-primary);
+      color: #fff;
+      box-shadow: var(--shadow-sm);
+      transition:
+        box-shadow var(--transition-base),
+        transform var(--transition-fast),
+        filter var(--transition-base);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .dl-btn:hover {
+      box-shadow: var(--shadow-glow), var(--shadow-neon);
+      filter: brightness(1.15);
+      transform: scale(1.04);
+      color: #fff;
+    }
+    .dl-btn:active { transform: scale(.97); }
+
+    /* Animated arrow icon inside button */
+    .dl-btn .dl-arrow {
+      display: inline-flex;
+      transition: transform var(--transition-fast);
+    }
+    .dl-btn:hover .dl-arrow { transform: translateY(2px); }
+
+    /* ===================================
+       EMPTY STATE
+       =================================== */
+    .docs-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 5rem 1rem;
+      color: var(--text-muted);
+    }
+    .docs-empty .empty-icon { font-size: 3rem; margin-bottom: 1rem; opacity: .4; }
+    .docs-empty p { font-size: .95rem; }
+
+    /* ===================================
+       SEARCH BAR
+       =================================== */
+    .docs-search-wrap {
+      max-width: 480px;
+      margin: 0 auto 2.5rem;
+      position: relative;
+    }
+    .docs-search {
+      width: 100%;
+      background: var(--bg-glass);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 50px;
+      padding: .75rem 1.25rem .75rem 3rem;
+      color: var(--text-light);
+      font-family: var(--font-primary);
+      font-size: .9rem;
+      outline: none;
+      transition: border-color var(--transition-base), box-shadow var(--transition-base);
+      backdrop-filter: blur(8px);
+    }
+    .docs-search::placeholder { color: var(--text-muted); }
+    .docs-search:focus {
+      border-color: var(--color-primary);
+      box-shadow: var(--shadow-glow);
+    }
+    .search-icon {
+      position: absolute;
+      left: 1.1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      font-size: 1rem;
+    }
+
+    /* ===================================
+       RESPONSIVE TWEAKS
+       =================================== */
+    @media (max-width: 768px) {
+      .docs-section { padding: 60px 0; }
+      #docs-grid { grid-template-columns: 1fr; gap: 1rem; }
+      .docs-title { font-size: 2rem; }
+      .docs-stats { gap: 1rem; }
+    }
+    @media (max-width: 480px) {
+      .doc-card { padding: 1.35rem 1.2rem 1.2rem; }
+      .card-footer-row { flex-direction: column; align-items: flex-start; }
+      .dl-btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     DOCUMENTS SECTION
+     Drop this entire <section> into any existing page
+════════════════════════════════════════════════ -->
+<section class="docs-section" id="documents">
+  <div class="container">
+
+    <!-- ── Section Header ── -->
+    <div class="docs-header">
+      <!-- <img src="assets/images/logo.png" /> -->
+      <br> <br> <br>
+      <div class="docs-badge">
+        <span></span>
+        Ressources officielles
+      </div>
+
+      <h2 class="docs-title">
+        Documents à <span class="gradient-word">télécharger</span>
+      </h2>
+
+      <p class="docs-subtitle">
+        Retrouvez tous les documents officiels d'Algeria Job Summit 2025 : 
+        programme, brochure, guide des exposants et bien plus.
+      </p>
+
+      <div class="docs-separator">
+        <div class="docs-separator-dot"></div>
+      </div>
+    </div>
+
+    <!-- ── Live Stats ── -->
+    <div class="docs-stats" id="docs-stats">
+      <!-- Populated by jQuery -->
+    </div>
+
+    <!-- ── Search Bar ── -->
+    <div class="docs-search-wrap">
+      <span class="search-icon">🔍</span>
+      <input
+        type="text"
+        id="docs-search"
+        class="docs-search"
+        placeholder="Rechercher un document…"
+        autocomplete="off"
+      />
+    </div>
+
+    <!-- ── Filter Tabs ── -->
+    <div class="filter-bar" id="filter-bar">
+      <!-- Populated by jQuery -->
+    </div>
+
+    <!-- ── Documents Grid ── -->
+    <div id="docs-grid">
+      <!-- Cards injected by jQuery -->
+    </div>
+
+  </div>
+</section>
+<!-- END DOCUMENTS SECTION -->
+
+
+<!-- ═══════════════════════════════════════════════
+     DEPENDENCIES
+════════════════════════════════════════════════ -->
+<!-- Bootstrap 5 JS (optional, only if needed elsewhere) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- jQuery 3 -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<!-- ═══════════════════════════════════════════════
+     DOCUMENTS DATA + RENDER ENGINE
+     ─────────────────────────────────────────────
+     HOW TO ADD A NEW DOCUMENT:
+     1. Copy any existing object in the `documents` array below.
+     2. Set `title`, `filename`, `type`, `size`, `date`, `description`,
+        and optionally `category` and `featured`.
+     3. Place the actual file in /uploads/documents/
+     4. Done — the card appears automatically.
+════════════════════════════════════════════════ -->
+<script>
+$(function () {
+
+  /* =====================================================
+     1. DOCUMENTS DATA ARRAY
+     ─────────────────────────────────────────────────
+     Fields:
+       title       – Display name (required)
+       filename    – Actual file in /uploads/documents/ (required)
+       type        – 'pdf' | 'docx' | 'xlsx' | 'pptx' | 'zip' | 'img'
+       size        – Human-readable size string (optional)
+       date        – Upload / updated date string (optional)
+       description – Short description shown on the card (optional)
+       category    – Used by the filter tabs (optional, default: 'Tous')
+       featured    – Highlight the card with a special style (optional bool)
+  ===================================================== */
+  var documents = [
+    {
+      title:       "Programme Officiel 2025",
+      filename:    "programme-algeria-job-summit-2025.pdf",
+      type:        "pdf",
+      size:        "3.2 MB",
+      date:        "Sept 2025",
+      description: "Planning complet des 3 jours : conférences, ateliers, tables rondes et horaires détaillés.",
+      category:    "Programme",
+      featured:    true
+    },
+    {
+      title:       "Brochure de l'Événement",
+      filename:    "brochure-algeria-job-summit.pdf",
+      type:        "pdf",
+      size:        "8.7 MB",
+      date:        "Août 2025",
+      description: "Présentation générale de l'événement, chiffres clés, sponsors et objectifs.",
+      category:    "Communication",
+      featured:    false
+    },
+    {
+      title:       "Guide des Exposants",
+      filename:    "guide-exposants-2025.pdf",
+      type:        "pdf",
+      size:        "1.8 MB",
+      date:        "Sept 2025",
+      description: "Tout ce que les entreprises exposantes doivent savoir : installation, badges, règlement.",
+      category:    "Exposants",
+      featured:    false
+    },
+    {
+      title:       "Formulaire d'Inscription Exposant",
+      filename:    "formulaire-inscription-exposant.docx",
+      type:        "docx",
+      size:        "450 KB",
+      date:        "Août 2025",
+      description: "Formulaire Word à compléter et à envoyer pour réserver votre espace exposant.",
+      category:    "Exposants",
+      featured:    false
+    },
+    {
+      title:       "Liste des Speakers",
+      filename:    "speakers-algeria-job-summit-2025.pdf",
+      type:        "pdf",
+      size:        "2.1 MB",
+      date:        "Sept 2025",
+      description: "Biographies et photos des 40+ conférenciers nationaux et internationaux attendus.",
+      category:    "Programme",
+      featured:    false
+    },
+    {
+      title:       "Plan du Palais des Expositions",
+      filename:    "plan-safex-2025.pdf",
+      type:        "pdf",
+      size:        "1.2 MB",
+      date:        "Sept 2025",
+      description: "Carte interactive du Palais SAFEX : halls, stands, salles de conférence et accès.",
+      category:    "Logistique",
+      featured:    false
+    },
+    {
+      title:       "Charte Graphique AJS",
+      filename:    "charte-graphique-ajs.zip",
+      type:        "zip",
+      size:        "24.5 MB",
+      date:        "Juil 2025",
+      description: "Logos, couleurs officielles, templates visuels pour les partenaires et médias.",
+      category:    "Communication",
+      featured:    false
+    },
+    {
+      title:       "Rapport Annuel 2024",
+      filename:    "rapport-annuel-2024.pdf",
+      type:        "pdf",
+      size:        "5.4 MB",
+      date:        "Janv 2025",
+      description: "Bilan de l'édition précédente : chiffres de fréquentation, retombées et témoignages.",
+      category:    "Rapports",
+      featured:    false
+    },
+    {
+      title:       "Tableau de Bord Partenaires",
+      filename:    "tableau-partenaires-2025.xlsx",
+      type:        "xlsx",
+      size:        "890 KB",
+      date:        "Sept 2025",
+      description: "Données consolidées des partenaires confirmés, niveaux de sponsoring et avantages.",
+      category:    "Exposants",
+      featured:    false
+    },
+    {
+      title:       "Présentation Institutionnelle",
+      filename:    "presentation-institutionnelle-ajs.pptx",
+      type:        "pptx",
+      size:        "12.3 MB",
+      date:        "Août 2025",
+      description: "Support de présentation pour les réunions officielles et démarches institutionnelles.",
+      category:    "Communication",
+      featured:    false
+    },
+    {
+      title:       "FAQ Visiteurs",
+      filename:    "faq-visiteurs-2025.pdf",
+      type:        "pdf",
+      size:        "680 KB",
+      date:        "Sept 2025",
+      description: "Réponses aux questions les plus fréquentes : accès, parking, badges, programme.",
+      category:    "Logistique",
+      featured:    false
+    },
+    {
+      title:       "Kit Presse Média",
+      filename:    "kit-presse-ajs-2025.zip",
+      type:        "zip",
+      size:        "18.2 MB",
+      date:        "Sept 2025",
+      description: "Dossier de presse, photos haute résolution, communiqués pour les journalistes.",
+      category:    "Communication",
+      featured:    false
+    }
+  ];
+
+  /* =====================================================
+     2. CONFIGURATION & ICON MAPS
+  ===================================================== */
+
+  /* Base path to your documents folder */
+  var BASE_PATH = '/uploads/documents/';
+
+  /* Emoji icons per file type */
+  var TYPE_ICONS = {
+    pdf:     '📄',
+    docx:    '📝',
+    xlsx:    '📊',
+    pptx:    '📑',
+    zip:     '🗜️',
+    img:     '🖼️',
+    default: '📁'
+  };
+
+  /* =====================================================
+     3. STATE
+  ===================================================== */
+  var activeFilter = 'Tous';
+  var searchQuery  = '';
+
+  /* =====================================================
+     4. BUILD FILTER TABS
+     Extracts unique categories from the data array,
+     prepends "Tous", then renders filter buttons.
+  ===================================================== */
+  function buildFilters() {
+    // Collect unique categories
+    var cats = ['Tous'];
+    $.each(documents, function (_, doc) {
+      var cat = doc.category || 'Autres';
+      if (cats.indexOf(cat) === -1) cats.push(cat);
+    });
+
+    var $bar = $('#filter-bar').empty();
+
+    $.each(cats, function (_, cat) {
+      var $btn = $('<button>')
+        .addClass('filter-btn' + (cat === 'Tous' ? ' active' : ''))
+        .attr('data-cat', cat)
+        .text(cat);
+      $bar.append($btn);
+    });
+
+    // Click handler
+    $bar.on('click', '.filter-btn', function () {
+      activeFilter = $(this).data('cat');
+      $bar.find('.filter-btn').removeClass('active');
+      $(this).addClass('active');
+      renderGrid();
+    });
+  }
+
+  /* =====================================================
+     5. BUILD STATS ROW
+     Shows total count, PDF count, and latest update.
+  ===================================================== */
+  function buildStats() {
+    var totalDocs = documents.length;
+    var pdfCount  = documents.filter(function (d) { return d.type === 'pdf'; }).length;
+    var totalSize = documents.filter(function (d) { return d.size; }).length;
+
+    $('#docs-stats').html(
+      '<div class="stat-item"><div class="stat-icon">📁</div>' +
+      '<span><span class="stat-value">' + totalDocs + '</span> documents</span></div>' +
+
+      '<div class="stat-item"><div class="stat-icon">📄</div>' +
+      '<span><span class="stat-value">' + pdfCount + '</span> PDFs</span></div>' +
+
+      '<div class="stat-item"><div class="stat-icon">🗓️</div>' +
+      '<span>Mis à jour <span class="stat-value">Sept 2025</span></span></div>'
+    );
+  }
+
+  /* =====================================================
+     6. BUILD A SINGLE CARD
+     Returns a jQuery element for one document.
+  ===================================================== */
+  function buildCard(doc, index) {
+    var type        = (doc.type || 'default').toLowerCase();
+    var icon        = TYPE_ICONS[type] || TYPE_ICONS.default;
+    var filePath    = BASE_PATH + doc.filename;
+    var typeLabel   = type.toUpperCase();
+
+    // Card wrapper
+    var $card = $('<div>')
+      .addClass('doc-card')
+      .css('animation-delay', (index * 80) + 'ms');
+
+    // Featured highlight
+    if (doc.featured) {
+      $card.css('border-color', 'rgba(102,126,234,0.35)');
+    }
+
+    // ── Top row: icon + badge ──
+    var $top = $('<div>').addClass('card-top');
+
+    var $iconWrap = $('<div>')
+      .addClass('file-icon-wrap ' + type)
+      .text(icon);
+
+    var $badge = $('<span>')
+      .addClass('type-badge badge-' + type)
+      .text(typeLabel);
+
+    $top.append($iconWrap, $badge);
+
+    // ── Body: title + description ──
+    var $body = $('<div>').addClass('card-body-content');
+    var $title = $('<h3>').addClass('card-title').text(doc.title);
+    $body.append($title);
+
+    if (doc.description) {
+      $body.append($('<p>').addClass('card-description').text(doc.description));
+    }
+
+    // ── Footer: meta + download button ──
+    var $footer = $('<div>').addClass('card-footer-row');
+
+    // Meta (size + date)
+    var $meta = $('<div>').addClass('card-meta');
+    if (doc.size) {
+      $meta.append(
+        $('<div>').addClass('meta-size').html('Taille&nbsp;: <span>' + doc.size + '</span>')
+      );
+    }
+    if (doc.date) {
+      $meta.append($('<div>').addClass('meta-date').text('Ajouté : ' + doc.date));
+    }
+
+    // Download anchor
+    var $btn = $('<a>')
+      .addClass('dl-btn')
+      .attr({ href: filePath, download: doc.filename, target: '_blank', rel: 'noopener' })
+      .html(
+        '<span class="dl-arrow">⬇</span> Télécharger'
+      );
+
+    $footer.append($meta, $btn);
+
+    // Assemble card
+    $card.append($top, $body, $footer);
+    return $card;
+  }
+
+  /* =====================================================
+     7. RENDER GRID
+     Filters documents by active category + search query,
+     then renders matching cards (with stagger animation).
+  ===================================================== */
+  function renderGrid() {
+    var $grid = $('#docs-grid').empty();
+    var query = searchQuery.toLowerCase().trim();
+
+    // Filter the data
+    var filtered = documents.filter(function (doc) {
+      var matchCat    = (activeFilter === 'Tous') || (doc.category === activeFilter);
+      var matchSearch = !query ||
+        doc.title.toLowerCase().indexOf(query) !== -1 ||
+        (doc.description || '').toLowerCase().indexOf(query) !== -1 ||
+        (doc.type || '').toLowerCase().indexOf(query) !== -1;
+      return matchCat && matchSearch;
+    });
+
+    // Empty state
+    if (filtered.length === 0) {
+      $grid.append(
+        $('<div>').addClass('docs-empty').html(
+          '<div class="empty-icon">🔍</div>' +
+          '<p>Aucun document trouvé pour <strong>"' + $('<span>').text(searchQuery).html() + '"</strong></p>'
+        )
+      );
+      return;
+    }
+
+    // Featured cards first
+    filtered.sort(function (a, b) {
+      return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
+    });
+
+    // Render each card with stagger index
+    $.each(filtered, function (i, doc) {
+      $grid.append(buildCard(doc, i));
+    });
+  }
+
+  /* =====================================================
+     8. SEARCH HANDLER
+     Debounced input → re-renders grid.
+  ===================================================== */
+  var searchTimer;
+  $('#docs-search').on('input', function () {
+    clearTimeout(searchTimer);
+    var val = $(this).val();
+    searchTimer = setTimeout(function () {
+      searchQuery = val;
+      renderGrid();
+    }, 200);
+  });
+
+  /* =====================================================
+     9. BOOT
+  ===================================================== */
+  buildStats();
+  buildFilters();
+  renderGrid();
+
+}); // end $(function)
+</script>
+
+</body>
+</html>

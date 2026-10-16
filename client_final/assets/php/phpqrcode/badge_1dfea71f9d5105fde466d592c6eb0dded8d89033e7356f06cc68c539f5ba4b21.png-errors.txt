@@ -1,0 +1,1662 @@
+2026-04-07 01:56:50: <br />
+<b>Deprecated</b>:  Implicit conversion from float 0.07692307692307693 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 0.15384615384615385 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 0.23076923076923078 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 0.3076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 0.38461538461538464 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 0.46153846153846156 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 0.5384615384615384 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 0.6153846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 0.6923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 0.7692307692307693 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 0.8461538461538461 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 0.9230769230769231 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 1.0769230769230769 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 1.1538461538461537 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 1.2307692307692308 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 1.3076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 1.3846153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 1.4615384615384615 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 1.5384615384615385 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 1.6153846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 1.6923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 1.7692307692307692 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 1.8461538461538463 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 1.9230769230769231 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 2.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 2.1538461538461537 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 2.230769230769231 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 2.3076923076923075 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 2.3846153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 2.4615384615384617 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 2.5384615384615383 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 2.6153846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 2.6923076923076925 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 2.769230769230769 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 2.8461538461538463 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 2.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 3.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 3.1538461538461537 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 3.230769230769231 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 3.3076923076923075 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 3.3846153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 3.4615384615384617 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 3.5384615384615383 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 3.6153846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 3.6923076923076925 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 3.769230769230769 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 3.8461538461538463 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 3.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 4.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 4.153846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 4.230769230769231 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 4.3076923076923075 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 4.384615384615385 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 4.461538461538462 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 4.538461538461538 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 4.615384615384615 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 4.6923076923076925 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 4.769230769230769 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 4.846153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 4.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 5.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 5.153846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 5.230769230769231 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 5.3076923076923075 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 5.384615384615385 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 5.461538461538462 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 5.538461538461538 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 5.615384615384615 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 5.6923076923076925 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 5.769230769230769 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 5.846153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 5.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 6.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 6.153846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 6.230769230769231 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 6.3076923076923075 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 6.384615384615385 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 6.461538461538462 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 6.538461538461538 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 6.615384615384615 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 6.6923076923076925 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 6.769230769230769 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 6.846153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 6.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 7.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 7.153846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 7.230769230769231 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 7.3076923076923075 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 7.384615384615385 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 7.461538461538462 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 7.538461538461538 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 7.615384615384615 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 7.6923076923076925 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 7.769230769230769 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 7.846153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 7.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 8.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 8.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 8.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 8.307692307692308 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 8.384615384615385 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 8.461538461538462 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 8.538461538461538 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 8.615384615384615 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 8.692307692307692 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 8.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 8.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 8.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 9.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 9.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 9.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 9.307692307692308 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 9.384615384615385 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 9.461538461538462 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 9.538461538461538 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 9.615384615384615 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 9.692307692307692 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 9.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 9.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 9.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 10.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 10.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 10.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 10.307692307692308 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 10.384615384615385 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 10.461538461538462 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 10.538461538461538 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 10.615384615384615 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 10.692307692307692 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 10.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 10.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 10.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 11.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 11.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 11.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 11.307692307692308 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 11.384615384615385 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 11.461538461538462 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 11.538461538461538 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 11.615384615384615 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 11.692307692307692 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 11.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 11.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 11.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 12.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 12.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 12.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 12.307692307692308 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 12.384615384615385 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 12.461538461538462 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 12.538461538461538 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 12.615384615384615 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 12.692307692307692 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 12.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 12.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 12.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 13.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 13.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 13.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 13.307692307692308 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 13.384615384615385 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 13.461538461538462 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 13.538461538461538 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 13.615384615384615 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 13.692307692307692 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 13.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 13.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 13.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 14.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 14.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 14.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 14.307692307692308 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 14.384615384615385 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 14.461538461538462 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 14.538461538461538 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 14.615384615384615 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 14.692307692307692 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 14.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 14.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 14.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 15.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 15.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 15.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 15.307692307692308 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 15.384615384615385 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 15.461538461538462 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 15.538461538461538 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 15.615384615384615 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 15.692307692307692 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 15.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 15.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 15.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 16.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 16.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 16.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 16.307692307692307 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 16.384615384615383 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 16.46153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 16.53846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 16.615384615384617 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 16.692307692307693 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 16.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 16.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 16.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 17.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 17.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 17.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 17.307692307692307 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 17.384615384615383 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 17.46153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 17.53846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 17.615384615384617 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 17.692307692307693 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 17.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 17.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 17.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 18.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 18.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 18.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 18.307692307692307 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 18.384615384615383 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 18.46153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 18.53846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 18.615384615384617 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 18.692307692307693 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 18.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 18.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 18.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 19.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 19.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 19.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 19.307692307692307 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 19.384615384615383 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 19.46153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 19.53846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 19.615384615384617 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 19.692307692307693 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 19.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 19.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 19.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 20.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 20.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 20.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 20.307692307692307 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 20.384615384615383 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 20.46153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 20.53846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 20.615384615384617 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 20.692307692307693 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 20.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 20.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 20.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 21.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 21.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 21.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 21.307692307692307 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 21.384615384615383 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 21.46153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 21.53846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 21.615384615384617 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 21.692307692307693 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 21.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 21.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 21.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 22.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 22.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 22.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 22.307692307692307 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 22.384615384615383 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 22.46153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 22.53846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 22.615384615384617 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 22.692307692307693 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 22.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 22.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 22.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 23.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 23.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 23.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 23.307692307692307 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 23.384615384615383 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 23.46153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 23.53846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 23.615384615384617 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 23.692307692307693 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 23.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 23.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 23.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 24.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 24.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 24.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 24.307692307692307 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 24.384615384615383 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 24.46153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 24.53846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 24.615384615384617 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 24.692307692307693 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 24.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 24.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 24.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 25.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 25.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 25.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 25.307692307692307 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 25.384615384615383 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 25.46153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 25.53846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 25.615384615384617 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 25.692307692307693 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 25.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 25.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 25.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 26.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 26.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 26.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 26.307692307692307 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 26.384615384615383 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 26.46153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 26.53846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 26.615384615384617 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 26.692307692307693 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 26.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 26.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 26.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 27.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 27.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 27.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 27.307692307692307 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 27.384615384615383 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 27.46153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 27.53846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 27.615384615384617 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 27.692307692307693 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 27.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 27.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 27.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 28.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 28.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 28.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 28.307692307692307 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 28.384615384615383 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 28.46153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 28.53846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 28.615384615384617 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 28.692307692307693 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 28.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 28.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 28.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 29.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 29.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 29.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 29.307692307692307 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 29.384615384615383 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 29.46153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 29.53846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 29.615384615384617 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 29.692307692307693 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 29.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 29.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 29.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 30.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 30.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 30.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 30.307692307692307 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 30.384615384615383 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 30.46153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 30.53846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 30.615384615384617 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 30.692307692307693 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 30.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 30.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 30.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 31.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 31.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 31.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 31.307692307692307 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 31.384615384615383 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 31.46153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 31.53846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 31.615384615384617 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 31.692307692307693 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 31.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 31.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 31.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 32.07692307692308 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 32.15384615384615 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 32.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 32.30769230769231 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 32.38461538461539 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 32.46153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 32.53846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 32.61538461538461 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 32.69230769230769 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 32.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 32.84615384615385 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 32.92307692307692 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 33.07692307692308 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 33.15384615384615 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 33.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 33.30769230769231 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 33.38461538461539 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 33.46153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 33.53846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 33.61538461538461 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 33.69230769230769 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 33.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 33.84615384615385 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 33.92307692307692 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 34.07692307692308 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 34.15384615384615 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 34.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 34.30769230769231 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 34.38461538461539 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 34.46153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 34.53846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 34.61538461538461 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 34.69230769230769 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 34.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 34.84615384615385 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 34.92307692307692 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 35.07692307692308 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 35.15384615384615 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 35.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 35.30769230769231 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 35.38461538461539 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 35.46153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 35.53846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 35.61538461538461 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 35.69230769230769 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 35.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 35.84615384615385 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 35.92307692307692 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 36.07692307692308 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 36.15384615384615 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 36.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 36.30769230769231 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 36.38461538461539 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 36.46153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 36.53846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 36.61538461538461 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 36.69230769230769 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 36.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 36.84615384615385 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 36.92307692307692 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 37.07692307692308 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 37.15384615384615 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 37.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 37.30769230769231 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 37.38461538461539 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 37.46153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 37.53846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 37.61538461538461 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 37.69230769230769 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 37.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 37.84615384615385 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 37.92307692307692 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 38.07692307692308 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 38.15384615384615 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 38.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 38.30769230769231 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 38.38461538461539 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 38.46153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 38.53846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 38.61538461538461 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 38.69230769230769 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 38.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 38.84615384615385 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 38.92307692307692 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 39.07692307692308 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 39.15384615384615 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 39.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 39.30769230769231 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 39.38461538461539 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 39.46153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 39.53846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 39.61538461538461 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 39.69230769230769 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 39.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 39.84615384615385 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 39.92307692307692 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 40.07692307692308 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 40.15384615384615 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 40.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 40.30769230769231 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 40.38461538461539 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 40.46153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 40.53846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 40.61538461538461 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 40.69230769230769 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 40.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 40.84615384615385 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 40.92307692307692 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 41.07692307692308 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 41.15384615384615 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 41.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 41.30769230769231 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 41.38461538461539 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 41.46153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 41.53846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 41.61538461538461 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 41.69230769230769 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 41.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 41.84615384615385 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 41.92307692307692 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 42.07692307692308 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 42.15384615384615 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 42.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 42.30769230769231 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 42.38461538461539 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 42.46153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 42.53846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 42.61538461538461 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 42.69230769230769 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 42.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 42.84615384615385 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 42.92307692307692 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 43.07692307692308 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 43.15384615384615 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 43.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>140</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 0.07692307692307693 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 0.15384615384615385 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 0.23076923076923078 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 0.3076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 0.38461538461538464 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 0.46153846153846156 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 0.5384615384615384 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 0.6153846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 0.6923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 0.7692307692307693 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 0.8461538461538461 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 0.9230769230769231 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 1.0769230769230769 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 1.1538461538461537 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 1.2307692307692308 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 1.3076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 1.3846153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 1.4615384615384615 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 1.5384615384615385 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 1.6153846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 1.6923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 1.7692307692307692 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 1.8461538461538463 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 1.9230769230769231 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 2.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 2.1538461538461537 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 2.230769230769231 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 2.3076923076923075 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 2.3846153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 2.4615384615384617 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 2.5384615384615383 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 2.6153846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 2.6923076923076925 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 2.769230769230769 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 2.8461538461538463 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 2.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 3.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 3.1538461538461537 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 3.230769230769231 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 3.3076923076923075 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 3.3846153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 3.4615384615384617 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 3.5384615384615383 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 3.6153846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 3.6923076923076925 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 3.769230769230769 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 3.8461538461538463 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 3.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 4.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 4.153846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 4.230769230769231 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 4.3076923076923075 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 4.384615384615385 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 4.461538461538462 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 4.538461538461538 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 4.615384615384615 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 4.6923076923076925 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 4.769230769230769 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 4.846153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 4.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 5.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 5.153846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 5.230769230769231 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 5.3076923076923075 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 5.384615384615385 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 5.461538461538462 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 5.538461538461538 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 5.615384615384615 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 5.6923076923076925 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 5.769230769230769 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 5.846153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 5.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 6.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 6.153846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 6.230769230769231 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 6.3076923076923075 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 6.384615384615385 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 6.461538461538462 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 6.538461538461538 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 6.615384615384615 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 6.6923076923076925 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 6.769230769230769 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 6.846153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 6.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 7.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 7.153846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 7.230769230769231 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 7.3076923076923075 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 7.384615384615385 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 7.461538461538462 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 7.538461538461538 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 7.615384615384615 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 7.6923076923076925 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 7.769230769230769 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 7.846153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 7.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 8.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 8.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 8.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 8.307692307692308 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 8.384615384615385 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 8.461538461538462 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 8.538461538461538 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 8.615384615384615 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 8.692307692307692 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 8.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 8.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 8.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 9.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 9.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 9.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 9.307692307692308 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 9.384615384615385 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 9.461538461538462 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 9.538461538461538 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 9.615384615384615 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 9.692307692307692 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 9.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 9.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 9.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 10.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 10.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 10.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 10.307692307692308 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 10.384615384615385 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 10.461538461538462 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 10.538461538461538 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 10.615384615384615 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 10.692307692307692 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 10.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 10.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 10.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 11.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 11.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 11.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 11.307692307692308 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 11.384615384615385 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 11.461538461538462 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 11.538461538461538 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 11.615384615384615 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 11.692307692307692 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 11.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 11.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 11.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 12.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 12.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 12.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 12.307692307692308 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 12.384615384615385 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 12.461538461538462 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 12.538461538461538 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 12.615384615384615 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 12.692307692307692 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 12.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 12.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 12.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 13.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 13.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 13.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 13.307692307692308 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 13.384615384615385 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 13.461538461538462 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 13.538461538461538 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 13.615384615384615 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 13.692307692307692 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 13.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 13.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 13.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 14.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 14.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 14.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 14.307692307692308 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 14.384615384615385 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 14.461538461538462 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 14.538461538461538 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 14.615384615384615 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 14.692307692307692 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 14.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 14.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 14.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 15.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 15.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 15.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 15.307692307692308 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 15.384615384615385 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 15.461538461538462 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 15.538461538461538 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 15.615384615384615 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 15.692307692307692 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 15.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 15.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 15.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 16.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 16.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 16.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 16.307692307692307 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 16.384615384615383 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 16.46153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 16.53846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 16.615384615384617 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 16.692307692307693 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 16.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 16.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 16.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 17.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 17.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 17.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 17.307692307692307 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 17.384615384615383 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 17.46153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 17.53846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 17.615384615384617 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 17.692307692307693 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 17.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 17.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 17.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 18.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 18.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 18.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 18.307692307692307 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 18.384615384615383 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 18.46153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 18.53846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 18.615384615384617 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 18.692307692307693 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 18.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 18.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 18.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 19.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 19.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 19.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 19.307692307692307 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 19.384615384615383 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 19.46153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 19.53846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 19.615384615384617 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 19.692307692307693 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 19.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 19.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 19.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 20.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 20.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 20.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 20.307692307692307 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 20.384615384615383 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 20.46153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 20.53846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 20.615384615384617 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 20.692307692307693 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 20.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 20.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 20.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 21.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 21.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 21.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 21.307692307692307 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 21.384615384615383 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 21.46153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 21.53846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 21.615384615384617 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 21.692307692307693 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 21.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 21.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 21.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 22.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 22.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 22.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 22.307692307692307 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 22.384615384615383 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 22.46153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 22.53846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 22.615384615384617 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 22.692307692307693 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 22.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 22.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 22.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 23.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 23.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 23.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 23.307692307692307 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 23.384615384615383 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 23.46153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 23.53846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 23.615384615384617 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 23.692307692307693 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 23.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 23.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 23.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 24.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 24.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 24.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 24.307692307692307 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 24.384615384615383 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 24.46153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 24.53846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 24.615384615384617 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 24.692307692307693 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 24.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 24.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 24.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 25.076923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 25.153846153846153 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 25.23076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 25.307692307692307 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 25.384615384615383 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 25.46153846153846 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 25.53846153846154 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 25.615384615384617 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 25.692307692307693 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 25.76923076923077 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 25.846153846153847 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />
+<br />
+<b>Deprecated</b>:  Implicit conversion from float 25.923076923076923 to int loses precision in <b>/home/sc1xsoi4010/public_html/client_final/assets/php/phpqrcode/qrencode.php</b> on line <b>144</b><br />

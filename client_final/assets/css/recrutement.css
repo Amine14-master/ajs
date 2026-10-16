@@ -1,0 +1,249 @@
+/* recruitment.css - Modern Design System */
+
+.recruitment-hero {
+    padding: 160px 0 60px;
+    background: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 20px;
+    background: rgba(33, 64, 154, 0.08);
+    border: 1px solid rgba(33, 64, 154, 0.15);
+    border-radius: 100px;
+    color: #21409a;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.filter-section {
+    padding-bottom: 60px;
+    background: #fff;
+}
+
+.search-box-modern {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 8px 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+    max-width: 800px;
+    margin: 0 auto;
+    transition: all 0.3s ease;
+}
+
+.search-box-modern:focus-within {
+    border-color: #21409a;
+    box-shadow: 0 10px 30px rgba(33,64,154,0.1);
+}
+
+.search-box-modern i {
+    padding: 0 15px;
+    color: #64748b;
+    font-size: 1.2rem;
+}
+
+.search-box-modern input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 12px 0;
+    font-size: 1rem;
+    color: #1e293b;
+}
+
+.btn-search-main {
+    background: #21409a;
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 30px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-search-main:hover {
+    background: #1a337a;
+    transform: translateY(-2px);
+}
+
+.sector-chip {
+    padding: 8px 20px;
+    background: #f1f5f9;
+    color: #64748b;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.sector-chip:hover {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+
+.sector-chip.active {
+    background: #21409a;
+    color: #fff;
+    border-color: #21409a;
+}
+
+/* Job Cards */
+.jobs-section {
+    padding-bottom: 100px;
+    background: #f8fafc;
+}
+
+.job-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 2rem;
+    height: 100%;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.job-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    border-color: #cbd5e1;
+}
+
+.featured-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: #fff9eb;
+    color: #b45309;
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border: 1px solid #fde68a;
+}
+
+.company-logo {
+    width: 60px;
+    height: 60px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: #fff;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.job-meta h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 0.5rem;
+}
+
+.company-name {
+    color: #21409a;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.job-tags {
+    margin: 1.5rem 0;
+    display: flex;
+    gap: 10px;
+}
+
+.job-tag {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.job-description {
+    color: #64748b;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    flex: 1;
+}
+
+.job-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1.5rem;
+    border-top: 1px solid #f1f5f9;
+}
+
+.job-salary {
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.btn-apply {
+    background: #21409a;
+    color: #fff;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-apply:hover {
+    background: #ed952b;
+    color: #fff;
+}
+
+/* Animations matching index.php */
+[data-reveal] {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+[data-reveal].revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Modal Styling */
+.glass-morphism {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+}
+
+.apply-job-info {
+    background: #f8fafc !important;
+}
+
+.cv-upload-box {
+    border: 2px dashed #e2e8f0;
+    border-radius: 16px;
+    padding: 2.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.cv-upload-box:hover {
+    border-color: #21409a;
+    background: rgba(33,64,154,0.02);
+}
