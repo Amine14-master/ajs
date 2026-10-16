@@ -2,40 +2,121 @@
   "rules": {
     "visitors": {
       ".read": "auth != null",
-      ".indexOn": ["email"],
+      ".indexOn": ["email", "createdAt"],
       "$visitorId": {
         ".write": "auth != null || !data.exists() || (!data.child('badgeUrl').exists() && newData.hasChild('badgeUrl'))",
-        ".validate": "newData.hasChildren(['nom', 'prenom', 'email', 'phone', 'wilaya', 'fonction'])"
+        ".validate": "newData.hasChildren(['nom', 'prenom', 'email', 'phone', 'wilaya', 'fonction'])",
+        "nom": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100 && (!data.exists() || data.val() === newData.val() || auth != null)"
+        },
+        "prenom": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100 && (!data.exists() || data.val() === newData.val() || auth != null)"
+        },
+        "email": {
+          ".validate": "newData.isString() && newData.val().length <= 150 && newData.val().contains('@') && (!data.exists() || data.val() === newData.val() || auth != null)"
+        },
+        "phone": {
+          ".validate": "newData.isString() && newData.val().length >= 6 && newData.val().length <= 30"
+        },
+        "wilaya": {
+          ".validate": "newData.isString() && newData.val().length <= 100"
+        },
+        "fonction": {
+          ".validate": "newData.isString() && newData.val().length <= 150"
+        },
+        "badgeUrl": {
+          ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 500)"
+        }
       }
     },
     "exhibitors": {
       ".read": true,
       ".indexOn": ["status"],
       "$exhibitorId": {
-        ".write": "auth != null || !data.exists()",
-        ".validate": "newData.hasChildren(['denomination', 'email', 'phone'])"
+        ".write": "auth != null || (!data.exists() && newData.exists())",
+        ".validate": "newData.hasChildren(['denomination', 'email', 'phone'])",
+        "status": {
+          ".validate": "newData.val() === 'pending' || auth != null"
+        },
+        "denomination": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 200"
+        },
+        "email": {
+          ".validate": "newData.isString() && newData.val().length <= 150 && newData.val().contains('@')"
+        },
+        "phone": {
+          ".validate": "newData.isString() && newData.val().length >= 6 && newData.val().length <= 30"
+        },
+        "logo": {
+          ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 500)"
+        },
+        "pack": {
+          ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 100)"
+        }
       }
     },
     "sponsors": {
       ".read": true,
       ".indexOn": ["status"],
       "$sponsorId": {
-        ".write": "auth != null || !data.exists()",
-        ".validate": "newData.hasChildren(['denomination', 'email', 'phone'])"
+        ".write": "auth != null || (!data.exists() && newData.exists())",
+        ".validate": "newData.hasChildren(['denomination', 'email', 'phone'])",
+        "status": {
+          ".validate": "newData.val() === 'pending' || auth != null"
+        },
+        "denomination": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 200"
+        },
+        "email": {
+          ".validate": "newData.isString() && newData.val().length <= 150 && newData.val().contains('@')"
+        },
+        "phone": {
+          ".validate": "newData.isString() && newData.val().length >= 6 && newData.val().length <= 30"
+        },
+        "logo": {
+          ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 500)"
+        },
+        "pack": {
+          ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 100)"
+        }
       }
     },
     "speakers": {
       ".read": "auth != null",
       "$speakerId": {
-        ".write": "auth != null || !data.exists()",
-        ".validate": "newData.hasChildren(['nom', 'prenom', 'email'])"
+        ".write": "auth != null || (!data.exists() && newData.exists())",
+        ".validate": "newData.hasChildren(['nom', 'prenom', 'email'])",
+        "status": {
+          ".validate": "newData.val() === 'pending' || auth != null"
+        },
+        "nom": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100"
+        },
+        "prenom": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100"
+        },
+        "email": {
+          ".validate": "newData.isString() && newData.val().length <= 150 && newData.val().contains('@')"
+        },
+        "phone": {
+          ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 30)"
+        }
       }
     },
     "messages": {
       ".read": "auth != null",
       "$messageId": {
         ".write": "auth != null || (!data.exists() && newData.exists())",
-        ".validate": "newData.hasChildren(['name', 'email', 'message'])"
+        ".validate": "newData.hasChildren(['name', 'email', 'message'])",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100"
+        },
+        "email": {
+          ".validate": "newData.isString() && newData.val().length <= 150 && newData.val().contains('@')"
+        },
+        "message": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 5000"
+        }
       }
     },
     "email_notifications": {
@@ -56,6 +137,11 @@
     "settings": {
       ".read": true,
       ".write": "auth != null"
+    },
+    "$other": {
+      ".read": false,
+      ".write": false,
+      ".validate": false
     }
   }
 }
