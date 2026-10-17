@@ -16,29 +16,37 @@ export default function Patronage() {
   const sectionRef = useRef(null);
 
   useGSAP(() => {
-    gsap.from('.patron-logo', {
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: 'top 80%',
-      },
-      y: 40,
-      opacity: 0,
-      scale: 0.9,
-      filter: 'blur(6px)',
-      duration: 1,
-      stagger: 0.3,
-      ease: 'power3.out'
-    });
+    if (!sectionRef.current) return;
+
+    const logoElements = sectionRef.current.querySelectorAll('.patron-logo');
+    if (logoElements && logoElements.length > 0) {
+      gsap.from(logoElements, {
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 80%',
+        },
+        y: 40,
+        opacity: 0,
+        scale: 0.9,
+        filter: 'blur(6px)',
+        duration: 1,
+        stagger: 0.3,
+        ease: 'power3.out'
+      });
+    }
     
-    gsap.from('.patronage-line', {
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: 'top 80%',
-      },
-      width: 0,
-      duration: 1.5,
-      ease: 'power3.inOut'
-    });
+    const lineElement = sectionRef.current.querySelector('.patronage-line');
+    if (lineElement) {
+      gsap.from(lineElement, {
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 80%',
+        },
+        width: 0,
+        duration: 1.5,
+        ease: 'power3.inOut'
+      });
+    }
   }, { scope: sectionRef });
 
   return (

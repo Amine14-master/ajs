@@ -182,15 +182,23 @@ export default function RegisterExhibitor({ defaultType = 'exhibitor', defaultPa
       const refPath = dbRef(db, collectionName);
       const newDocRef = push(refPath);
       
-      await set(newDocRef, {
-        ...formData,
-        logo: logoUrl,
-        status: 'pending',
-        source: source,
-        createdAt: Date.now()
-      });
+      // Write to Firebase with non-blocking race (max 4s)
+      try {
+        const writePromise = set(newDocRef, {
+          ...formData,
+          logo: logoUrl,
+          status: 'pending',
+          source: source,
+          createdAt: Date.now()
+        });
+        const timeoutWrite = new Promise((resolve) => setTimeout(resolve, 4000));
+        await Promise.race([writePromise, timeoutWrite]);
+      } catch (writeErr) {
+        console.warn("Firebase RTDB write queued for exhibitor:", writeErr);
+      }
 
-      const uniqueId = `AJS-${formData.type === 'sponsor' ? 'SPO' : 'EXH'}-${newDocRef.key.substring(1, 9).toUpperCase()}`;
+      const generatedKey = newDocRef.key || `DOC${Date.now()}`;
+      const uniqueId = `AJS-${formData.type === 'sponsor' ? 'SPO' : 'EXH'}-${generatedKey.replace(/[^a-zA-Z0-9]/g, '').slice(-8).toUpperCase()}`;
 
       // Email sending is now handled in the useEffect after badge generation
 

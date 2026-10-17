@@ -54,113 +54,135 @@ export default function ConnectBlocks() {
       const isRight = blocks[i].alignRight;
       
       // Content slides in from alternating sides
-      gsap.from(sec.querySelector('.content-wrapper'), {
-        scrollTrigger: {
-          trigger: sec,
-          start: 'top 60%',
-        },
-        x: isRight ? 120 : -120,
-        opacity: 0,
-        duration: 1.2,
-        ease: 'power3.out'
-      });
+      const contentWrapper = sec.querySelector('.content-wrapper');
+      if (contentWrapper) {
+        gsap.from(contentWrapper, {
+          scrollTrigger: {
+            trigger: sec,
+            start: 'top 60%',
+          },
+          x: isRight ? 120 : -120,
+          opacity: 0,
+          duration: 1.2,
+          ease: 'power3.out'
+        });
+      }
 
       // Accent line grows
-      gsap.from(sec.querySelector('.accent-bar'), {
-        scrollTrigger: {
-          trigger: sec,
-          start: 'top 65%',
-        },
-        scaleY: 0,
-        duration: 1,
-        ease: 'power3.out'
-      });
+      const accentBar = sec.querySelector('.accent-bar');
+      if (accentBar) {
+        gsap.from(accentBar, {
+          scrollTrigger: {
+            trigger: sec,
+            start: 'top 65%',
+          },
+          scaleY: 0,
+          duration: 1,
+          ease: 'power3.out'
+        });
+      }
 
       // Eyebrow fades in from opposite side
-      gsap.from(sec.querySelector('.eyebrow-text'), {
-        scrollTrigger: {
-          trigger: sec,
-          start: 'top 70%',
-        },
-        x: isRight ? -30 : 30,
-        opacity: 0,
-        duration: 0.8,
-        ease: 'power3.out'
-      });
+      const eyebrowText = sec.querySelector('.eyebrow-text');
+      if (eyebrowText) {
+        gsap.from(eyebrowText, {
+          scrollTrigger: {
+            trigger: sec,
+            start: 'top 70%',
+          },
+          x: isRight ? -30 : 30,
+          opacity: 0,
+          duration: 0.8,
+          ease: 'power3.out'
+        });
+      }
 
       // Title words stagger in
       const titleWords = sec.querySelectorAll('.title-word');
-      gsap.from(titleWords, {
-        scrollTrigger: {
-          trigger: sec,
-          start: 'top 60%',
-        },
-        y: 50,
-        opacity: 0,
-        filter: 'blur(6px)',
-        duration: 0.9,
-        stagger: 0.12,
-        ease: 'power3.out'
-      });
+      if (titleWords && titleWords.length > 0) {
+        gsap.from(titleWords, {
+          scrollTrigger: {
+            trigger: sec,
+            start: 'top 60%',
+          },
+          y: 50,
+          opacity: 0,
+          filter: 'blur(6px)',
+          duration: 0.9,
+          stagger: 0.12,
+          ease: 'power3.out'
+        });
+      }
 
       // Highlight word shimmers in
-      gsap.from(sec.querySelector('.hl-word'), {
-        scrollTrigger: {
-          trigger: sec,
-          start: 'top 55%',
-        },
-        scale: 0.7,
-        opacity: 0,
-        filter: 'blur(12px)',
-        duration: 1.2,
-        ease: 'power3.out',
-        delay: 0.3
-      });
+      const hlWord = sec.querySelector('.hl-word');
+      if (hlWord) {
+        gsap.from(hlWord, {
+          scrollTrigger: {
+            trigger: sec,
+            start: 'top 55%',
+          },
+          scale: 0.7,
+          opacity: 0,
+          filter: 'blur(12px)',
+          duration: 1.2,
+          ease: 'power3.out',
+          delay: 0.3
+        });
+      }
 
       // Description paragraphs slide up
       const descs = sec.querySelectorAll('.desc-text');
-      gsap.from(descs, {
-        scrollTrigger: {
-          trigger: sec,
-          start: 'top 50%',
-        },
-        y: 30,
-        opacity: 0,
-        filter: 'blur(4px)',
-        duration: 0.8,
-        stagger: 0.15,
-        ease: 'power3.out',
-        delay: 0.4
-      });
-      
-      // Ghost number floats up
-      gsap.from(sec.querySelector('.ghost-number'), {
-        scrollTrigger: {
-          trigger: sec,
-          start: 'top 80%',
-        },
-        y: 100,
-        opacity: 0,
-        scale: 0.7,
-        duration: 1.8,
-        ease: 'power2.out'
-      });
-
-      // Background image parallax + zoom
-      gsap.fromTo(sec.querySelector('.parallax-img'), 
-        { scale: 1.2, y: 40 },
-        {
+      if (descs && descs.length > 0) {
+        gsap.from(descs, {
           scrollTrigger: {
             trigger: sec,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 1.2
+            start: 'top 50%',
           },
-          scale: 1.05,
-          y: -40,
-          ease: 'none'
-        }
-      );
+          y: 30,
+          opacity: 0,
+          filter: 'blur(4px)',
+          duration: 0.8,
+          stagger: 0.15,
+          ease: 'power3.out',
+          delay: 0.4
+        });
+      }
+      
+      // Ghost number floats up
+      const ghostNumber = sec.querySelector('.ghost-number');
+      if (ghostNumber) {
+        gsap.from(ghostNumber, {
+          scrollTrigger: {
+            trigger: sec,
+            start: 'top 80%',
+          },
+          y: 100,
+          opacity: 0,
+          scale: 0.7,
+          duration: 1.8,
+          ease: 'power2.out'
+        });
+      }
+
+      // Background image parallax + zoom
+      const parallaxImg = sec.querySelector('.parallax-img');
+      if (parallaxImg) {
+        gsap.fromTo(parallaxImg, 
+          { scale: 1.2, y: 40 },
+          {
+            scrollTrigger: {
+              trigger: sec,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 1.2
+            },
+            scale: 1.05,
+            y: -40,
+            ease: 'none'
+          }
+        );
+      }
     });
   }, { scope: containerRef });
 

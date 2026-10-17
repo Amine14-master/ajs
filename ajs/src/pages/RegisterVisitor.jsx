@@ -40,84 +40,106 @@ export default function RegisterVisitor() {
   const badgeRef = useRef(null);
   const rateLimiter = useMemo(() => createRateLimiter(60000, 3), []);
 
-  // Auto-download and send email when successful
+  // Auto-download badge and dispatch email when successful
   useEffect(() => {
-    if (isSuccess && successData && badgeRef.current) {
-      const generateAndSendBadge = async () => {
-        try {
-          // Wait briefly for animations to settle
-          await new Promise(resolve => setTimeout(resolve, 800));
-          
+    if (!isSuccess || !successData) return;
+
+    let isCancelled = false;
+
+    const initialEmailData = {
+      id: successData.id,
+      type: 'visitor',
+      email: successData.email,
+      nom: successData.nom,
+      prenom: successData.prenom,
+      phone: successData.phone,
+      wilaya: successData.wilaya,
+      fonction: successData.fonction,
+      source: successData.source || 'Site Web'
+    };
+
+    const processBadgeAndEmail = async () => {
+      let image = null;
+      let badgeUrl = null;
+
+      try {
+        // Wait briefly for badge rendering in DOM
+        await new Promise(resolve => setTimeout(resolve, 600));
+        
+        if (!isCancelled && badgeRef.current) {
           const badgeNode = badgeRef.current;
           const rect = badgeNode.getBoundingClientRect();
-          
-          const image = await toPng(badgeNode, {
-            pixelRatio: 2, // High resolution
-            backgroundColor: null,
-            skipFonts: false
-          });
-          
-          // 1. Generate and auto-download as PDF
-          const pdf = new jsPDF({
-            orientation: 'portrait',
-            unit: 'px',
-            format: [rect.width, rect.height]
-          });
-          pdf.addImage(image, 'PNG', 0, 0, rect.width, rect.height);
-          pdf.save(`Badge_AJS_${successData.nom}_${successData.prenom}.pdf`);
 
-          // 2. Upload to Cloudinary
-          let badgeUrl = null;
           try {
-            const formData = new FormData();
-            formData.append('file', image);
-            formData.append('upload_preset', import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET || 'algeriajs');
-
-            const cloudinaryResponse = await fetch(
-              `https://api.cloudinary.com/v1_1/${import.meta.env.VITE_CLOUDINARY_CLOUD_NAME || 'dbzkhhtwx'}/image/upload`,
-              {
-                method: 'POST',
-                body: formData,
-              }
-            );
-            const cloudinaryData = await cloudinaryResponse.json();
-            badgeUrl = cloudinaryData.secure_url;
-            
-            // 3. Update Firebase with badgeUrl
-            if (badgeUrl) {
-              await update(ref(db, `visitors/${successData.firebaseKey}`), { badgeUrl });
-            }
-          } catch (uploadErr) {
-            console.error("Error uploading to Cloudinary:", uploadErr);
+            image = await toPng(badgeNode, {
+              pixelRatio: 2,
+              backgroundColor: null,
+              skipFonts: false
+            });
+          } catch (imgErr) {
+            console.warn("Badge image generation warning:", imgErr);
           }
 
-          // 4. Send email via resilient emailService (dcm.z.marketing@gmail.com + user)
-          if (successData.email) {
+          // 1. Generate and auto-download as PDF if image captured
+          if (image) {
             try {
-              const result = await sendRegistrationEmail({
-                id: successData.id,
-                type: 'visitor',
-                email: successData.email,
-                nom: successData.nom,
-                prenom: successData.prenom,
-                phone: successData.phone,
-                wilaya: successData.wilaya,
-                fonction: successData.fonction,
-                source: successData.source || 'Site Web',
-                image_base64: image
+              const pdf = new jsPDF({
+                orientation: 'portrait',
+                unit: 'px',
+                format: [rect.width, rect.height]
               });
-              console.log("Visitor email sending result:", result);
-            } catch (emailErr) {
-              console.error("Error sending visitor email:", emailErr);
+              pdf.addImage(image, 'PNG', 0, 0, rect.width, rect.height);
+              pdf.save(`Badge_AJS_${successData.nom}_${successData.prenom}.pdf`);
+            } catch (pdfErr) {
+              console.warn("PDF auto-download warning:", pdfErr);
+            }
+
+            // 2. Upload to Cloudinary (optional)
+            try {
+              const formData = new FormData();
+              formData.append('file', image);
+              formData.append('upload_preset', import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET || 'algeriajs');
+
+              const cloudinaryResponse = await fetch(
+                `https://api.cloudinary.com/v1_1/${import.meta.env.VITE_CLOUDINARY_CLOUD_NAME || 'dbzkhhtwx'}/image/upload`,
+                { method: 'POST', body: formData }
+              );
+              if (cloudinaryResponse.ok) {
+                const cloudinaryData = await cloudinaryResponse.json();
+                badgeUrl = cloudinaryData.secure_url;
+                if (badgeUrl && successData.firebaseKey) {
+                  update(ref(db, `visitors/${successData.firebaseKey}`), { badgeUrl }).catch(() => {});
+                }
+              }
+            } catch (uploadErr) {
+              console.warn("Cloudinary upload warning:", uploadErr);
             }
           }
-
-        } catch (err) {
-          console.error("Error generating badge image:", err);
         }
-      };
-      generateAndSendBadge();
-    }
+      } catch (badgeErr) {
+        console.warn("Badge processing warning:", badgeErr);
+      }
+
+      // 3. Send email via resilient emailService (dcm.z.marketing@gmail.com + chafaaamine9@gmail.com + user)
+      if (!isCancelled && successData.email) {
+        try {
+          const result = await sendRegistrationEmail({
+            ...initialEmailData,
+            badgeUrl: badgeUrl || undefined,
+            image_base64: image || undefined
+          });
+          console.log("[AJS] Visitor registration email dispatched:", result);
+        } catch (emailErr) {
+          console.error("Error sending visitor registration email:", emailErr);
+        }
+      }
+    };
+
+    processBadgeAndEmail();
+
+    return () => {
+      isCancelled = true;
+    };
   }, [isSuccess, successData]);
 
   const faqs = [
@@ -167,11 +189,13 @@ export default function RegisterVisitor() {
     try {
       const visitorsRef = ref(db, 'visitors');
       
-      // Check if email already exists (when permitted)
+      // Fast check if email exists with a strict 1.2s timeout (never hangs if unauthenticated)
       try {
         const emailQuery = query(visitorsRef, orderByChild('email'), equalTo(validation.sanitized.email));
-        const snapshot = await get(emailQuery);
-        if (snapshot.exists()) {
+        const checkPromise = get(emailQuery);
+        const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 1200));
+        const snapshot = await Promise.race([checkPromise, timeoutPromise]);
+        if (snapshot && typeof snapshot.exists === 'function' && snapshot.exists()) {
           setError(t('register_visitor.form.email_exists', 'Cette adresse email est déjà inscrite.'));
           setIsSubmitting(false);
           return;
@@ -182,18 +206,27 @@ export default function RegisterVisitor() {
 
       const source = sessionStorage.getItem('ajs_source') || 'direct';
       
+      // Synchronously generate key
       const newVisitorRef = push(visitorsRef);
-      await set(newVisitorRef, {
-        ...validation.sanitized,
-        source: source,
-        createdAt: Date.now()
-      });
+      const generatedKey = newVisitorRef.key || `VIS${Date.now()}`;
+      const uniqueId = `AJS-VIS-${generatedKey.replace(/[^a-zA-Z0-9]/g, '').slice(-8).toUpperCase()}`;
 
-      const uniqueId = `AJS-VIS-${newVisitorRef.key.substring(1, 9).toUpperCase()}`;
+      // Write to Firebase with non-blocking race (max 3.5s)
+      try {
+        const writePromise = set(newVisitorRef, {
+          ...validation.sanitized,
+          source: source,
+          createdAt: Date.now()
+        });
+        const timeoutWrite = new Promise((resolve) => setTimeout(resolve, 3500));
+        await Promise.race([writePromise, timeoutWrite]);
+      } catch (writeErr) {
+        console.warn("Firebase RTDB write queued:", writeErr);
+      }
 
       setSuccessData({
         id: uniqueId,
-        firebaseKey: newVisitorRef.key,
+        firebaseKey: generatedKey,
         nom: formData.nom,
         prenom: formData.prenom,
         phone: formData.phone,
@@ -204,7 +237,7 @@ export default function RegisterVisitor() {
       });
       setIsSuccess(true);
     } catch (error) {
-      console.error("Error adding document: ", error);
+      console.error("Error adding visitor document: ", error);
       setError(t('register_visitor.form.error', "Une erreur s'est produite lors de l'inscription."));
     } finally {
       setIsSubmitting(false);

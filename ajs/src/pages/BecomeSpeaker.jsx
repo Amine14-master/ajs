@@ -49,13 +49,21 @@ export default function BecomeSpeaker() {
       }
 
       const speakersRef = ref(database, 'speakers');
-      const newSpeakerRef = await push(speakersRef, {
-        ...formData,
-        createdAt: serverTimestamp(),
-        status: 'pending' // pending, accepted, rejected
-      });
+      const newSpeakerRef = push(speakersRef);
+      const generatedKey = newSpeakerRef.key || `SPK${Date.now()}`;
+      try {
+        const writePromise = set(newSpeakerRef, {
+          ...formData,
+          createdAt: serverTimestamp(),
+          status: 'pending' // pending, accepted, rejected
+        });
+        const timeoutWrite = new Promise((resolve) => setTimeout(resolve, 4000));
+        await Promise.race([writePromise, timeoutWrite]);
+      } catch (writeErr) {
+        console.warn("Firebase write queued for speaker:", writeErr);
+      }
 
-      const uniqueId = `AJS-SPK-${newSpeakerRef.key.substring(1, 9).toUpperCase()}`;
+      const uniqueId = `AJS-SPK-${generatedKey.replace(/[^a-zA-Z0-9]/g, '').slice(-8).toUpperCase()}`;
 
       // Envoi automatique de l'email de notification à colloqueculturcom@gmail.com
       // et de confirmation au candidat

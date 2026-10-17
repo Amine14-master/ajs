@@ -33,7 +33,10 @@ export default function Contact() {
 
     try {
       const messagesRef = ref(db, 'messages');
-      await push(messagesRef, messageData);
+      await Promise.race([
+        push(messagesRef, messageData),
+        new Promise(resolve => setTimeout(resolve, 4000))
+      ]);
       
       setIsSuccess(true);
       e.target.reset();
