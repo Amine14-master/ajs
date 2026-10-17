@@ -1,5 +1,6 @@
 import React, { Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import PopupModal from './components/PopupModal';
@@ -108,6 +109,7 @@ function App() {
           </Suspense>
         </main>
         <Footer />
+        <Analytics />
       </div>
     </Router>
   );
