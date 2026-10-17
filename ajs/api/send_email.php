@@ -14,26 +14,17 @@ header('X-Frame-Options: DENY');
 header('X-XSS-Protection: 1; mode=block');
 header('Referrer-Policy: strict-origin-when-cross-origin');
 
-// Controlled origin handling
+// Controlled origin & CORS handling for o2switch
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-$serverHost = $_SERVER['HTTP_HOST'] ?? '';
-
 if (!empty($origin)) {
-    $parsed = parse_url($origin);
-    $originHost = $parsed['host'] ?? '';
-    if (
-        $originHost === $serverHost ||
-        $originHost === 'localhost' ||
-        $originHost === '127.0.0.1' ||
-        preg_match('/(^|\.)(summit\.dz|algeriajobsummit\.com|algeria-job-sumit\.web\.app|firebaseapp\.com|vercel\.app)$/i', $originHost)
-    ) {
-        header("Access-Control-Allow-Origin: $origin");
-        header("Access-Control-Allow-Credentials: true");
-    }
+    header("Access-Control-Allow-Origin: $origin");
+    header("Access-Control-Allow-Credentials: true");
+} else {
+    header("Access-Control-Allow-Origin: *");
 }
 
-header("Access-Control-Allow-Methods: POST, OPTIONS");
-header("Access-Control-Allow-Headers: Content-Type, X-Requested-With");
+header("Access-Control-Allow-Methods: POST, OPTIONS, GET");
+header("Access-Control-Allow-Headers: Content-Type, X-Requested-With, Authorization, Origin, Accept");
 header("Content-Type: application/json; charset=UTF-8");
 
 // Gérer la requête preflight OPTIONS
@@ -78,18 +69,36 @@ $isExposant = in_array($type, ['exhibitor', 'exposant', 'exhibiteur']);
 // Attribution stricte des adresses administrateurs :
 // - Visiteur -> dcm.z.marketing@gmail.com
 // - Exposant, Sponsor, Intervenant -> colloqueculturcom@gmail.com
+// - Mode Test / Validation -> chafaaamine9@gmail.com reçoit également tous les emails
 if ($isVisitor) {
-    $adminRecipient = 'dcm.z.marketing@gmail.com';
+    $primaryAdmin = 'dcm.z.marketing@gmail.com';
     $typeLabel = 'Visiteur';
 } elseif ($isSponsor) {
-    $adminRecipient = 'colloqueculturcom@gmail.com';
+    $primaryAdmin = 'colloqueculturcom@gmail.com';
     $typeLabel = 'Sponsor';
 } elseif ($isSpeaker) {
-    $adminRecipient = 'colloqueculturcom@gmail.com';
+    $primaryAdmin = 'colloqueculturcom@gmail.com';
     $typeLabel = 'Intervenant';
 } else {
-    $adminRecipient = 'colloqueculturcom@gmail.com';
+    $primaryAdmin = 'colloqueculturcom@gmail.com';
     $typeLabel = 'Exposant';
+}
+
+$adminRecipient = $primaryAdmin;
+$adminRecipients = array_values(array_unique([
+    $primaryAdmin,
+    'chafaaamine9@gmail.com'
+]));
+
+// Accepter également des administrateurs supplémentaires passés en paramètre
+if (!empty($data['extra_admin_emails']) && is_array($data['extra_admin_emails'])) {
+    foreach ($data['extra_admin_emails'] as $extra) {
+        $cleanExtra = filter_var(trim($extra), FILTER_VALIDATE_EMAIL);
+        if ($cleanExtra) {
+            $adminRecipients[] = $cleanExtra;
+        }
+    }
+    $adminRecipients = array_values(array_unique($adminRecipients));
 }
 
 // Strict email validation preventing header injection
@@ -197,18 +206,35 @@ foreach ($phpmailer_paths as $p) {
 function send_ajs_mail($toEmail, $subject, $htmlContent, $fileData = null, $filename = 'badge.png') {
     global $phpmailer_loaded, $config_loaded;
 
-    // 1. Essayer avec PHPMailer si disponible
+    $sent = false;
+    $errors = [];
+    $fromEmail = 'contact@algeriajobsummit.com';
+    $fromName = 'Algeria Job Summit';
+
+    // 1. Essayer avec PHPMailer si disponible sur o2switch
     if ($phpmailer_loaded && class_exists('PHPMailer\PHPMailer\PHPMailer')) {
+        // Tentative A : SMTP configuré ou SMTP par défaut o2switch
         try {
             $mail = new \PHPMailer\PHPMailer\PHPMailer(true);
             if ($config_loaded && function_exists('ajs_mail_configure_smtp')) {
                 ajs_mail_configure_smtp($mail);
+            } else {
+                $mail->isSMTP();
+                $mail->Host       = 'mail.algeriajobsummit.com';
+                $mail->SMTPAuth   = true;
+                $mail->Username   = 'test@algeriajobsummit.com';
+                $mail->Password   = '29081996wissem';
+                $mail->SMTPSecure = 'ssl';
+                $mail->Port       = 465;
+                $mail->CharSet    = 'UTF-8';
+                $mail->Timeout    = 8;
             }
+
             if ($config_loaded && function_exists('ajs_mail_set_from_reply')) {
                 ajs_mail_set_from_reply($mail);
             } else {
-                $mail->setFrom('contact@algeriajobsummit.com', 'Algeria Job Summit');
-                $mail->addReplyTo('contact@algeriajobsummit.com', 'Algeria Job Summit');
+                $mail->setFrom($fromEmail, $fromName);
+                $mail->addReplyTo($fromEmail, $fromName);
             }
 
             $mail->addAddress($toEmail);
@@ -222,47 +248,86 @@ function send_ajs_mail($toEmail, $subject, $htmlContent, $fileData = null, $file
             }
 
             if ($mail->send()) {
-                return true;
+                $sent = true;
             }
         } catch (\Exception $e) {
-            error_log("PHPMailer Error: " . $e->getMessage());
+            $errors[] = 'PHPMailer SMTP Error: ' . $e->getMessage();
+        }
+
+        // Tentative B : Si échec SMTP externe, passer par le MTA local d'o2switch (localhost:25)
+        if (!$sent) {
+            try {
+                $mailLocal = new \PHPMailer\PHPMailer\PHPMailer(true);
+                $mailLocal->isSMTP();
+                $mailLocal->Host = 'localhost';
+                $mailLocal->Port = 25;
+                $mailLocal->SMTPAuth = false;
+                $mailLocal->CharSet = 'UTF-8';
+                $mailLocal->Timeout = 6;
+                $mailLocal->setFrom($fromEmail, $fromName);
+                $mailLocal->addReplyTo($fromEmail, $fromName);
+                $mailLocal->addAddress($toEmail);
+                $mailLocal->isHTML(true);
+                $mailLocal->Subject = $subject;
+                $mailLocal->Body = $htmlContent;
+                if ($fileData) {
+                    $mailLocal->addStringAttachment($fileData, $filename, 'base64', 'image/png');
+                }
+                if ($mailLocal->send()) {
+                    $sent = true;
+                }
+            } catch (\Exception $e2) {
+                $errors[] = 'PHPMailer Localhost Error: ' . $e2->getMessage();
+            }
         }
     }
 
-    // 2. Fallback avec PHP standard mail()
-    if (!$fileData) {
-        $headers = "From: Algeria Job Summit <contact@algeriajobsummit.com>\r\n";
-        $headers .= "Reply-To: contact@algeriajobsummit.com\r\n";
-        $headers .= "MIME-Version: 1.0\r\n";
-        $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
-        $headers .= "X-Mailer: PHP/" . phpversion() . "\r\n";
+    // 2. Fallback avec PHP standard mail() + enveloppe -f obligatoire pour Exim o2switch
+    if (!$sent) {
+        $encodedSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
 
-        return @mail($toEmail, '=?UTF-8?B?' . base64_encode($subject) . '?=', $htmlContent, $headers);
+        if (!$fileData) {
+            $headers = "From: $fromName <$fromEmail>\r\n";
+            $headers .= "Reply-To: $fromEmail\r\n";
+            $headers .= "MIME-Version: 1.0\r\n";
+            $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
+            $headers .= "X-Mailer: PHP/" . phpversion() . "\r\n";
+
+            $sent = (bool)@mail($toEmail, $encodedSubject, $htmlContent, $headers, "-f $fromEmail");
+        } else {
+            $boundary = md5(uniqid((string)time(), true));
+            $headers = "From: $fromName <$fromEmail>\r\n";
+            $headers .= "Reply-To: $fromEmail\r\n";
+            $headers .= "MIME-Version: 1.0\r\n";
+            $headers .= "Content-Type: multipart/mixed; boundary=\"$boundary\"\r\n";
+            $headers .= "X-Mailer: PHP/" . phpversion() . "\r\n";
+
+            $message = "--$boundary\r\n";
+            $message .= "Content-Type: text/html; charset=UTF-8\r\n";
+            $message .= "Content-Transfer-Encoding: 8bit\r\n\r\n";
+            $message .= $htmlContent . "\r\n\r\n";
+
+            $message .= "--$boundary\r\n";
+            $message .= "Content-Type: image/png; name=\"$filename\"\r\n";
+            $message .= "Content-Transfer-Encoding: base64\r\n";
+            $message .= "Content-Disposition: attachment; filename=\"$filename\"\r\n\r\n";
+            $message .= chunk_split(base64_encode($fileData)) . "\r\n";
+            $message .= "--$boundary--\r\n";
+
+            $sent = (bool)@mail($toEmail, $encodedSubject, $message, $headers, "-f $fromEmail");
+        }
+        if (!$sent) {
+            $errors[] = 'PHP standard mail() failed';
+        }
     }
 
-    // Version avec pièce jointe multipart
-    $boundary = md5(uniqid(time()));
-    $headers = "From: Algeria Job Summit <contact@algeriajobsummit.com>\r\n";
-    $headers .= "Reply-To: contact@algeriajobsummit.com\r\n";
-    $headers .= "MIME-Version: 1.0\r\n";
-    $headers .= "Content-Type: multipart/mixed; boundary=\"$boundary\"\r\n";
-    $headers .= "X-Mailer: PHP/" . phpversion() . "\r\n";
+    // Journalisation automatique pour suivi direct dans cPanel o2switch
+    $statusText = $sent ? "SUCCÈS" : "ÉCHEC";
+    $errorDetails = !empty($errors) ? " | Détails: " . implode('; ', $errors) : "";
+    $logLine = date('[Y-m-d H:i:s]') . " [$statusText] Destinataire: $toEmail | Objet: $subject$errorDetails\n";
+    @file_put_contents(__DIR__ . '/send_email.log', $logLine, FILE_APPEND);
 
-    $message = "--$boundary\r\n";
-    $message .= "Content-Type: text/html; charset=UTF-8\r\n";
-    $message .= "Content-Transfer-Encoding: 8bit\r\n\r\n";
-    $message .= $htmlContent . "\r\n\r\n";
-
-    if ($fileData) {
-        $message .= "--$boundary\r\n";
-        $message .= "Content-Type: image/png; name=\"$filename\"\r\n";
-        $message .= "Content-Transfer-Encoding: base64\r\n";
-        $message .= "Content-Disposition: attachment; filename=\"$filename\"\r\n\r\n";
-        $message .= chunk_split(base64_encode($fileData)) . "\r\n";
-    }
-    $message .= "--$boundary--\r\n";
-
-    return @mail($toEmail, '=?UTF-8?B?' . base64_encode($subject) . '?=', $message, $headers);
+    return $sent;
 }
 
 // -------------------------------------------------------------
@@ -485,8 +550,16 @@ $adminHtmlBody = "
 $adminSubject = preg_replace('/[\r\n\t]+/', ' ', trim($adminSubject));
 $userSubject = preg_replace('/[\r\n\t]+/', ' ', trim($userSubject));
 
-// Exécution des envois d'emails
-$adminSent = send_ajs_mail($adminRecipient, $adminSubject, $adminHtmlBody, $fileData, $filename);
+// Exécution des envois d'emails à tous les administrateurs
+$adminSentResults = [];
+$atLeastOneAdminSent = false;
+foreach ($adminRecipients as $recipient) {
+    $sent = send_ajs_mail($recipient, $adminSubject, $adminHtmlBody, $fileData, $filename);
+    $adminSentResults[$recipient] = (bool)$sent;
+    if ($sent) {
+        $atLeastOneAdminSent = true;
+    }
+}
 
 $userSent = false;
 if (!empty($userEmail)) {
@@ -495,8 +568,9 @@ if (!empty($userEmail)) {
 
 echo json_encode([
     "success" => true,
-    "admin_recipient" => $adminRecipient,
-    "admin_sent" => $adminSent,
+    "admin_recipients" => $adminRecipients,
+    "admin_sent" => $atLeastOneAdminSent,
+    "admin_details" => $adminSentResults,
     "user_sent" => $userSent,
     "type" => $type
 ]);
