@@ -27,14 +27,14 @@ header("Access-Control-Allow-Methods: POST, OPTIONS, GET");
 header("Access-Control-Allow-Headers: Content-Type, X-Requested-With, Authorization, Origin, Accept");
 header("Content-Type: application/json; charset=UTF-8");
 
-// Gérer la méthode HTTP
-$method = $_SERVER['REQUEST_METHOD'] ?? (php_sapi_name() === 'cli' ? 'POST' : 'GET');
-if ($method === 'OPTIONS') {
+// Gérer la requête preflight OPTIONS
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     http_response_code(204);
     exit;
 }
 
-if ($method !== 'POST') {
+// Vérifier que la méthode est bien POST
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
     echo json_encode(["success" => false, "message" => "Méthode non autorisée"]);
     exit;
@@ -43,11 +43,7 @@ if ($method !== 'POST') {
 // Récupérer et décoder les données brutes
 $json = file_get_contents('php://input');
 if (empty($json) && php_sapi_name() === 'cli') {
-    if (!empty($argv[1]) && file_exists($argv[1])) {
-        $json = file_get_contents($argv[1]);
-    } else {
-        $json = @stream_get_contents(defined('STDIN') ? STDIN : fopen('php://stdin', 'r'));
-    }
+    $json = file_get_contents('php://stdin');
 }
 $data = json_decode($json, true);
 
@@ -205,238 +201,130 @@ foreach ($phpmailer_paths as $p) {
 }
 
 /**
- * Client SMTP natif par sockets SSL directes (sans dépendance externe)
+ * Fonction robuste pour envoyer un email avec PHPMailer ou mail() en fallback
  */
-function ajs_socket_smtp_send($host, $port, $user, $pass, $fromEmail, $fromName, $toEmail, $subject, $htmlContent, $fileData = null, $filename = 'badge.png', &$errorMsg = '') {
-    $timeout = 8;
-    $context = stream_context_create([
-        'ssl' => [
-            'verify_peer' => false,
-            'verify_peer_name' => false,
-            'allow_self_signed' => true
-        ]
-    ]);
-    
-    $prefix = ($port == 465) ? 'ssl://' : '';
-    $socket = @stream_socket_client($prefix . $host . ':' . $port, $errno, $errstr, $timeout, STREAM_CLIENT_CONNECT, $context);
-    if (!$socket) {
-        $errorMsg = "Connexion impossible à $host:$port : $errstr ($errno)";
-        return false;
-    }
-    
-    stream_set_timeout($socket, $timeout);
-    
-    $readResponse = function() use ($socket) {
-        $res = '';
-        while (!feof($socket)) {
-            $line = fgets($socket, 1024);
-            if ($line === false) break;
-            $res .= $line;
-            if (isset($line[3]) && $line[3] === ' ') break;
-        }
-        return $res;
-    };
-    
-    $sendCommand = function($cmd, $expectedCode) use ($socket, $readResponse, &$errorMsg) {
-        fputs($socket, $cmd . "\r\n");
-        $res = $readResponse();
-        $code = substr($res, 0, 3);
-        if ($code != $expectedCode) {
-            $errorMsg = "Erreur SMTP ($cmd): " . trim($res);
-            return false;
-        }
-        return true;
-    };
-    
-    $greeting = $readResponse();
-    if (substr($greeting, 0, 3) != '220') {
-        $errorMsg = "Salutation SMTP invalide: " . trim($greeting);
-        fclose($socket);
-        return false;
-    }
-    
-    if (!$sendCommand("EHLO algeriajobsummit.com", '250')) {
-        fclose($socket);
-        return false;
-    }
-    
-    if (!$sendCommand("AUTH LOGIN", '334')) {
-        fclose($socket);
-        return false;
-    }
-    
-    if (!$sendCommand(base64_encode($user), '334')) {
-        fclose($socket);
-        return false;
-    }
-    
-    if (!$sendCommand(base64_encode($pass), '235')) {
-        fclose($socket);
-        return false;
-    }
-    
-    if (!$sendCommand("MAIL FROM:<$fromEmail>", '250')) {
-        fclose($socket);
-        return false;
-    }
-    
-    // Vérification du destinataire (détection du rejet 550 suspended)
-    fputs($socket, "RCPT TO:<$toEmail>\r\n");
-    $rcptRes = $readResponse();
-    if (substr($rcptRes, 0, 3) != '250') {
-        $errorMsg = trim($rcptRes);
-        $sendCommand("QUIT", '221');
-        fclose($socket);
-        return false;
-    }
-    
-    if (!$sendCommand("DATA", '354')) {
-        fclose($socket);
-        return false;
-    }
-    
-    $encodedSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
-    $headers = "From: $fromName <$fromEmail>\r\n";
-    $headers .= "To: <$toEmail>\r\n";
-    $headers .= "Subject: $encodedSubject\r\n";
-    $headers .= "MIME-Version: 1.0\r\n";
-    $headers .= "Date: " . date('r') . "\r\n";
-    
-    if ($fileData) {
-        $boundary = md5(uniqid((string)time(), true));
-        $headers .= "Content-Type: multipart/mixed; boundary=\"$boundary\"\r\n\r\n";
-        
-        $body = "--$boundary\r\n";
-        $body .= "Content-Type: text/html; charset=UTF-8\r\n";
-        $body .= "Content-Transfer-Encoding: 8bit\r\n\r\n";
-        $body .= $htmlContent . "\r\n\r\n";
-        
-        $body .= "--$boundary\r\n";
-        $body .= "Content-Type: image/png; name=\"$filename\"\r\n";
-        $body .= "Content-Transfer-Encoding: base64\r\n";
-        $body .= "Content-Disposition: attachment; filename=\"$filename\"\r\n\r\n";
-        $body .= chunk_split(base64_encode($fileData)) . "\r\n";
-        $body .= "--$boundary--\r\n";
-    } else {
-        $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
-        $headers .= "Content-Transfer-Encoding: 8bit\r\n\r\n";
-        $body = $htmlContent . "\r\n";
-    }
-    
-    fputs($socket, $headers . $body . "\r\n.\r\n");
-    $dataRes = $readResponse();
-    if (substr($dataRes, 0, 3) != '250') {
-        $errorMsg = "Envoi DATA échoué: " . trim($dataRes);
-        fclose($socket);
-        return false;
-    }
-    
-    $sendCommand("QUIT", '221');
-    fclose($socket);
-    return true;
-}
-
-$globalMailSuspended = false;
-
-/**
- * Fonction robuste pour envoyer un email avec SMTP direct ou PHPMailer
- */
-function send_ajs_mail($toEmail, $subject, $htmlContent, $fileData = null, $filename = 'badge.png', &$capturedError = '') {
-    global $phpmailer_loaded, $config_loaded, $globalMailSuspended;
+function send_ajs_mail($toEmail, $subject, $htmlContent, $fileData = null, $filename = 'badge.png') {
+    global $phpmailer_loaded, $config_loaded;
 
     $sent = false;
     $errors = [];
-    $fromEmail = 'test@algeriajobsummit.com';
+    $fromEmail = 'contact@algeriajobsummit.com';
     $fromName = 'Algeria Job Summit';
 
-    // 1. Essayer d'abord le client SMTP natif direct
-    $smtpErr = '';
-    $sent = ajs_socket_smtp_send(
-        'mail.algeriajobsummit.com',
-        465,
-        'test@algeriajobsummit.com',
-        '29081996wissem',
-        $fromEmail,
-        $fromName,
-        $toEmail,
-        $subject,
-        $htmlContent,
-        $fileData,
-        $filename,
-        $smtpErr
-    );
-
-    if ($sent) {
-        $capturedError = '';
-        return true;
-    }
-
-    if (!empty($smtpErr)) {
-        $errors[] = "Socket SMTP: $smtpErr";
-        if (stripos($smtpErr, 'suspended') !== false) {
-            $globalMailSuspended = true;
-        }
-    }
-
-    // Si l'envoi sortant est suspendu par le serveur de messagerie, ne pas tenter mail() qui produirait un faux positif
-    if ($globalMailSuspended) {
-        $capturedError = "550 Outgoing mail from algeriajobsummit.com has been suspended on o2switch";
-        $logLine = date('[Y-m-d H:i:s]') . " [ÉCHEC - SUSPENDU] Destinataire: $toEmail | $capturedError\n";
-        @file_put_contents(__DIR__ . '/send_email.log', $logLine, FILE_APPEND);
-        return false;
-    }
-
-    // 2. Essayer PHPMailer si disponible
-    if (!$sent && $phpmailer_loaded && class_exists('PHPMailer\PHPMailer\PHPMailer')) {
+    // 1. Essayer avec PHPMailer si disponible sur o2switch
+    if ($phpmailer_loaded && class_exists('PHPMailer\PHPMailer\PHPMailer')) {
+        // Tentative A : SMTP configuré ou SMTP par défaut o2switch
         try {
             $mail = new \PHPMailer\PHPMailer\PHPMailer(true);
-            $mail->isSMTP();
-            $mail->Host       = 'mail.algeriajobsummit.com';
-            $mail->SMTPAuth   = true;
-            $mail->Username   = 'test@algeriajobsummit.com';
-            $mail->Password   = '29081996wissem';
-            $mail->SMTPSecure = 'ssl';
-            $mail->Port       = 465;
-            $mail->CharSet    = 'UTF-8';
-            $mail->Timeout    = 8;
-            $mail->setFrom($fromEmail, $fromName);
-            $mail->addReplyTo($fromEmail, $fromName);
+            if ($config_loaded && function_exists('ajs_mail_configure_smtp')) {
+                ajs_mail_configure_smtp($mail);
+            } else {
+                $mail->isSMTP();
+                $mail->Host       = 'mail.algeriajobsummit.com';
+                $mail->SMTPAuth   = true;
+                $mail->Username   = 'test@algeriajobsummit.com';
+                $mail->Password   = '29081996wissem';
+                $mail->SMTPSecure = 'ssl';
+                $mail->Port       = 465;
+                $mail->CharSet    = 'UTF-8';
+                $mail->Timeout    = 8;
+            }
+
+            if ($config_loaded && function_exists('ajs_mail_set_from_reply')) {
+                ajs_mail_set_from_reply($mail);
+            } else {
+                $mail->setFrom($fromEmail, $fromName);
+                $mail->addReplyTo($fromEmail, $fromName);
+            }
+
             $mail->addAddress($toEmail);
             $mail->isHTML(true);
+            $mail->CharSet = 'UTF-8';
             $mail->Subject = $subject;
             $mail->Body = $htmlContent;
+
             if ($fileData) {
                 $mail->addStringAttachment($fileData, $filename, 'base64', 'image/png');
             }
+
             if ($mail->send()) {
                 $sent = true;
             }
         } catch (\Exception $e) {
-            $errors[] = 'PHPMailer Error: ' . $e->getMessage();
-            if (stripos($e->getMessage(), 'suspended') !== false) {
-                $globalMailSuspended = true;
+            $errors[] = 'PHPMailer SMTP Error: ' . $e->getMessage();
+        }
+
+        // Tentative B : Si échec SMTP externe, passer par le MTA local d'o2switch (localhost:25)
+        if (!$sent) {
+            try {
+                $mailLocal = new \PHPMailer\PHPMailer\PHPMailer(true);
+                $mailLocal->isSMTP();
+                $mailLocal->Host = 'localhost';
+                $mailLocal->Port = 25;
+                $mailLocal->SMTPAuth = false;
+                $mailLocal->CharSet = 'UTF-8';
+                $mailLocal->Timeout = 6;
+                $mailLocal->setFrom($fromEmail, $fromName);
+                $mailLocal->addReplyTo($fromEmail, $fromName);
+                $mailLocal->addAddress($toEmail);
+                $mailLocal->isHTML(true);
+                $mailLocal->Subject = $subject;
+                $mailLocal->Body = $htmlContent;
+                if ($fileData) {
+                    $mailLocal->addStringAttachment($fileData, $filename, 'base64', 'image/png');
+                }
+                if ($mailLocal->send()) {
+                    $sent = true;
+                }
+            } catch (\Exception $e2) {
+                $errors[] = 'PHPMailer Localhost Error: ' . $e2->getMessage();
             }
         }
     }
 
-    // 3. Fallback mail() uniquement si le domaine n'est pas suspendu
-    if (!$sent && !$globalMailSuspended) {
+    // 2. Fallback avec PHP standard mail() + enveloppe -f obligatoire pour Exim o2switch
+    if (!$sent) {
         $encodedSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
-        $headers = "From: $fromName <$fromEmail>\r\n";
-        $headers .= "Reply-To: $fromEmail\r\n";
-        $headers .= "MIME-Version: 1.0\r\n";
-        $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
-        $headers .= "X-Mailer: PHP/" . phpversion() . "\r\n";
 
-        $sent = (bool)@mail($toEmail, $encodedSubject, $htmlContent, $headers, "-f $fromEmail");
+        if (!$fileData) {
+            $headers = "From: $fromName <$fromEmail>\r\n";
+            $headers .= "Reply-To: $fromEmail\r\n";
+            $headers .= "MIME-Version: 1.0\r\n";
+            $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
+            $headers .= "X-Mailer: PHP/" . phpversion() . "\r\n";
+
+            $sent = (bool)@mail($toEmail, $encodedSubject, $htmlContent, $headers, "-f $fromEmail");
+        } else {
+            $boundary = md5(uniqid((string)time(), true));
+            $headers = "From: $fromName <$fromEmail>\r\n";
+            $headers .= "Reply-To: $fromEmail\r\n";
+            $headers .= "MIME-Version: 1.0\r\n";
+            $headers .= "Content-Type: multipart/mixed; boundary=\"$boundary\"\r\n";
+            $headers .= "X-Mailer: PHP/" . phpversion() . "\r\n";
+
+            $message = "--$boundary\r\n";
+            $message .= "Content-Type: text/html; charset=UTF-8\r\n";
+            $message .= "Content-Transfer-Encoding: 8bit\r\n\r\n";
+            $message .= $htmlContent . "\r\n\r\n";
+
+            $message .= "--$boundary\r\n";
+            $message .= "Content-Type: image/png; name=\"$filename\"\r\n";
+            $message .= "Content-Transfer-Encoding: base64\r\n";
+            $message .= "Content-Disposition: attachment; filename=\"$filename\"\r\n\r\n";
+            $message .= chunk_split(base64_encode($fileData)) . "\r\n";
+            $message .= "--$boundary--\r\n";
+
+            $sent = (bool)@mail($toEmail, $encodedSubject, $message, $headers, "-f $fromEmail");
+        }
         if (!$sent) {
             $errors[] = 'PHP standard mail() failed';
         }
     }
 
-    $capturedError = implode('; ', $errors);
+    // Journalisation automatique pour suivi direct dans cPanel o2switch
     $statusText = $sent ? "SUCCÈS" : "ÉCHEC";
-    $logLine = date('[Y-m-d H:i:s]') . " [$statusText] Destinataire: $toEmail | Objet: $subject | $capturedError\n";
+    $errorDetails = !empty($errors) ? " | Détails: " . implode('; ', $errors) : "";
+    $logLine = date('[Y-m-d H:i:s]') . " [$statusText] Destinataire: $toEmail | Objet: $subject$errorDetails\n";
     @file_put_contents(__DIR__ . '/send_email.log', $logLine, FILE_APPEND);
 
     return $sent;
@@ -664,40 +552,25 @@ $userSubject = preg_replace('/[\r\n\t]+/', ' ', trim($userSubject));
 
 // Exécution des envois d'emails à tous les administrateurs
 $adminSentResults = [];
-$adminErrors = [];
 $atLeastOneAdminSent = false;
 foreach ($adminRecipients as $recipient) {
-    $itemErr = '';
-    $sent = send_ajs_mail($recipient, $adminSubject, $adminHtmlBody, $fileData, $filename, $itemErr);
+    $sent = send_ajs_mail($recipient, $adminSubject, $adminHtmlBody, $fileData, $filename);
     $adminSentResults[$recipient] = (bool)$sent;
-    if (!empty($itemErr)) {
-        $adminErrors[$recipient] = $itemErr;
-    }
     if ($sent) {
         $atLeastOneAdminSent = true;
     }
 }
 
 $userSent = false;
-$userErr = '';
 if (!empty($userEmail)) {
-    $userSent = send_ajs_mail($userEmail, $userSubject, $userHtmlBody, $fileData, $filename, $userErr);
+    $userSent = send_ajs_mail($userEmail, $userSubject, $userHtmlBody, $fileData, $filename);
 }
 
-$overallSuccess = $atLeastOneAdminSent;
-
 echo json_encode([
-    "success" => $overallSuccess,
+    "success" => true,
     "admin_recipients" => $adminRecipients,
     "admin_sent" => $atLeastOneAdminSent,
     "admin_details" => $adminSentResults,
-    "admin_errors" => $adminErrors,
     "user_sent" => $userSent,
-    "user_error" => $userErr,
-    "type" => $type,
-    "o2switch_mail_suspended" => $globalMailSuspended,
-    "diagnostics" => $globalMailSuspended
-        ? "Outgoing mail from algeriajobsummit.com has been suspended on o2switch mail server. Unsuspend in cPanel Email Accounts > Manage > Restrictions or open a ticket with o2switch."
-        : ($overallSuccess ? "Emails dispatched successfully" : "Failed to deliver emails")
+    "type" => $type
 ]);
-

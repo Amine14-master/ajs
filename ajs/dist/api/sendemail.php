@@ -346,7 +346,7 @@ function send_ajs_mail($toEmail, $subject, $htmlContent, $fileData = null, $file
 
     $sent = false;
     $errors = [];
-    $fromEmail = 'test@algeriajobsummit.com';
+    $fromEmail = 'sent@algeriajobsummit.com';
     $fromName = 'Algeria Job Summit';
 
     // 1. Essayer d'abord le client SMTP natif direct
@@ -354,8 +354,8 @@ function send_ajs_mail($toEmail, $subject, $htmlContent, $fileData = null, $file
     $sent = ajs_socket_smtp_send(
         'mail.algeriajobsummit.com',
         465,
-        'test@algeriajobsummit.com',
-        '29081996wissem',
+        'sent@algeriajobsummit.com',
+        'r*rFRLc!qu4n%8DF',
         $fromEmail,
         $fromName,
         $toEmail,
@@ -393,8 +393,8 @@ function send_ajs_mail($toEmail, $subject, $htmlContent, $fileData = null, $file
             $mail->isSMTP();
             $mail->Host       = 'mail.algeriajobsummit.com';
             $mail->SMTPAuth   = true;
-            $mail->Username   = 'test@algeriajobsummit.com';
-            $mail->Password   = '29081996wissem';
+            $mail->Username   = 'sent@algeriajobsummit.com';
+            $mail->Password   = 'r*rFRLc!qu4n%8DF';
             $mail->SMTPSecure = 'ssl';
             $mail->Port       = 465;
             $mail->CharSet    = 'UTF-8';
@@ -516,7 +516,7 @@ if ($isSpeaker) {
                 </p>
                 <div style='margin-top: 35px; border-top: 1px solid #f1f5f9; padding-top: 25px; text-align: center;'>
                     <p style='color: #94a3b8; font-size: 13px; margin: 0;'>
-                        Une question ? Contactez-nous à <a href='mailto:contact@algeriajobsummit.com' style='color: #0284c7;'>contact@algeriajobsummit.com</a><br>
+                        Une question ? Contactez-nous à <a href='mailto:sent@algeriajobsummit.com' style='color: #0284c7;'>sent@algeriajobsummit.com</a><br>
                         <strong>L'équipe Algéria Job Summit</strong>
                     </p>
                 </div>
@@ -606,7 +606,7 @@ if ($isSpeaker) {
                 </p>
                 <div style='margin-top: 35px; border-top: 1px solid #f1f5f9; padding-top: 25px;'>
                     <p style='color: #94a3b8; font-size: 13px; margin: 0;'>
-                        Pour toute information complémentaire, contactez-nous à <a href='mailto:contact@algeriajobsummit.com' style='color: #0284c7;'>contact@algeriajobsummit.com</a><br>
+                        Pour toute information complémentaire, contactez-nous à <a href='mailto:sent@algeriajobsummit.com' style='color: #0284c7;'>sent@algeriajobsummit.com</a><br>
                         <strong>L'équipe Algeria Job Summit</strong>
                     </p>
                 </div>

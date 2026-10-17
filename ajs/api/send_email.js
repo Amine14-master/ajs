@@ -145,7 +145,7 @@ function buildEmailHtml(data, isAdmin = true) {
             `}
             <div style="margin-top: 30px; border-top: 1px solid #f1f5f9; padding-top: 20px; text-align: center;">
               <p style="color: #94a3b8; font-size: 13px; margin: 0;">
-                Une question ? Contactez-nous à <a href="mailto:contact@algeriajobsummit.com" style="color: #0284c7; text-decoration: none;">contact@algeriajobsummit.com</a><br>
+                Une question ? Contactez-nous à <a href="mailto:sent@algeriajobsummit.com" style="color: #0284c7; text-decoration: none;">sent@algeriajobsummit.com</a><br>
                 <strong>L'équipe Algeria Job Summit</strong>
               </p>
             </div>
@@ -282,8 +282,8 @@ export default async function handler(req, res) {
           port: 465,
           secure: true,
           auth: {
-            user: 'test@algeriajobsummit.com',
-            pass: '29081996wissem'
+            user: 'sent@algeriajobsummit.com',
+            pass: process.env.SENT_EMAIL_PASSWORD || 'r*rFRLc!qu4n%8DF'
           },
           tls: {
             rejectUnauthorized: false
@@ -294,7 +294,7 @@ export default async function handler(req, res) {
         });
 
         const o2info = await o2transporter.sendMail({
-          from: '"Algeria Job Summit" <test@algeriajobsummit.com>',
+          from: '"Algeria Job Summit" <sent@algeriajobsummit.com>',
           to: adminRecipients,
           subject: adminSubject,
           html: adminHtml,
@@ -304,7 +304,7 @@ export default async function handler(req, res) {
         let o2UserInfo = null;
         if (userEmail) {
           o2UserInfo = await o2transporter.sendMail({
-            from: '"Algeria Job Summit" <test@algeriajobsummit.com>',
+            from: '"Algeria Job Summit" <sent@algeriajobsummit.com>',
             to: userEmail,
             subject: userSubject,
             html: userHtml,
