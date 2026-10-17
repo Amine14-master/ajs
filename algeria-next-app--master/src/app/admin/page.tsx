@@ -112,19 +112,14 @@ export default function AdminPortalPage() {
     document.body.removeChild(a);
   };
 
-  // Auth Form states for restricted Admin login
-  const [authMode, setAuthMode] = useState<"login" | "init">("login");
+  // Auth Form states for restricted Admin login (Joe@gmail.com / djalildjt)
   const [emailInput, setEmailInput] = useState("");
   const [passwordInput, setPasswordInput] = useState("");
-  const [nameInput, setNameInput] = useState("");
   const [authError, setAuthError] = useState("");
   const [authLoading, setAuthLoading] = useState(false);
 
-  // Check if current user is admin
-  const isAdmin =
-    role === "admin" ||
-    user?.email?.toLowerCase().includes("admin") ||
-    user?.email === "contact@algeriajobsummit.com";
+  // Check if current user is admin - strictly Joe@gmail.com
+  const isAdmin = user?.email?.toLowerCase() === "joe@gmail.com";
 
   const realWilayaDistribution = useMemo(() => {
     const counts: Record<string, number> = {};
@@ -424,19 +419,51 @@ export default function AdminPortalPage() {
     e.preventDefault();
     setAuthError("");
     setAuthLoading(true);
+
+    const cleanEmail = emailInput.trim().toLowerCase();
+    if (cleanEmail !== "joe@gmail.com") {
+      setAuthError("Accès refusé : Seul l'administrateur principal (Joe@gmail.com) est autorisé.");
+      setAuthLoading(false);
+      return;
+    }
+
+    if (passwordInput !== "djalildjt") {
+      setAuthError("Mot de passe administrateur incorrect.");
+      setAuthLoading(false);
+      return;
+    }
+
     try {
-      if (authMode === "login") {
-        await signIn(emailInput, passwordInput);
-        showToast("✅ Connexion Administrateur réussie");
-      } else {
-        const newUser = await signUp(emailInput, passwordInput);
-        await registerAdmin({
-          uid: newUser.uid,
-          email: emailInput,
-          name: nameInput || "Administrateur",
-        });
-        showToast("✅ Compte Administrateur initialisé avec succès !");
+      try {
+        await signIn(cleanEmail, passwordInput);
+      } catch (signInErr: any) {
+        if (
+          signInErr?.code === "auth/user-not-found" ||
+          signInErr?.code === "auth/invalid-credential"
+        ) {
+          try {
+            await signUp(cleanEmail, passwordInput);
+          } catch (signUpErr: any) {
+            if (signUpErr?.code !== "auth/email-already-in-use") {
+              throw signInErr;
+            }
+          }
+        } else {
+          throw signInErr;
+        }
       }
+
+      // Ensure admin role is written in RTDB for Joe
+      const { auth: fbAuth } = await import("@/lib/firebase");
+      if (fbAuth.currentUser) {
+        await registerAdmin({
+          uid: fbAuth.currentUser.uid,
+          email: "joe@gmail.com",
+          name: "Joe Admin",
+        });
+      }
+
+      showToast("✅ Connexion Administrateur réussie");
     } catch (err: unknown) {
       setAuthError(getFirebaseErrorMessage(err));
     } finally {
@@ -490,22 +517,20 @@ export default function AdminPortalPage() {
     );
   }
 
-    // RESTRICTED ACCESS SCREEN
+  // RESTRICTED ACCESS SCREEN
   if (!user || !isAdmin) {
     return (
       <AdminAuthGate
-        authMode={authMode}
-        setAuthMode={setAuthMode}
         authError={authError}
         setAuthError={setAuthError}
         authLoading={authLoading}
-        nameInput={nameInput}
-        setNameInput={setNameInput}
         emailInput={emailInput}
         setEmailInput={setEmailInput}
         passwordInput={passwordInput}
         setPasswordInput={setPasswordInput}
         onSubmit={handleAdminAuth}
+        currentUserEmail={user?.email}
+        onSignOut={signOut}
       />
     );
   }

@@ -74,22 +74,85 @@ function LoginForm() {
     }
 
     try {
+      if (cleanEmail === "joe@gmail.com") {
+        if (password !== "djalildjt") {
+          setError("Mot de passe administrateur incorrect.");
+          setLoading(false);
+          return;
+        }
+      }
+
       await signIn(cleanEmail, password);
       const { auth } = await import("@/lib/firebase");
       const uid = auth.currentUser?.uid;
       if (uid) {
+        if (cleanEmail === "joe@gmail.com") {
+          router.push("/dashboard/admin");
+          return;
+        }
+
         const userActualRole = await getUserRole(uid);
-        const isAdminEmail =
-          cleanEmail.includes("admin") || cleanEmail === "contact@algeriajobsummit.com";
+
+        // Strict role validation against selected login tab
+        if (activeTab === "candidate" && userActualRole && userActualRole !== "candidate") {
+          const { signOut: fbSignOut } = await import("firebase/auth");
+          await fbSignOut(auth);
+          const roleLabel =
+            userActualRole === "recruiter"
+              ? "Recruteur / Entreprise"
+              : userActualRole === "training_center" || userActualRole === "school"
+              ? "Établissement de Formation"
+              : "Administrateur";
+          setError(
+            `❌ Ce compte est enregistré en tant que ${roleLabel}. Vous ne pouvez pas vous connecter dans l'Espace Candidat avec cet email. Veuillez sélectionner l'onglet "${roleLabel}".`
+          );
+          setLoading(false);
+          return;
+        }
+
+        if (activeTab === "recruiter" && userActualRole && userActualRole !== "recruiter") {
+          const { signOut: fbSignOut } = await import("firebase/auth");
+          await fbSignOut(auth);
+          const roleLabel =
+            userActualRole === "candidate"
+              ? "Candidat"
+              : userActualRole === "training_center" || userActualRole === "school"
+              ? "Établissement de Formation"
+              : "Administrateur";
+          setError(
+            `❌ Ce compte est enregistré en tant que ${roleLabel}. Vous ne pouvez pas vous connecter dans l'Espace Recruteur avec cet email. Veuillez sélectionner l'onglet "${roleLabel}".`
+          );
+          setLoading(false);
+          return;
+        }
+
+        if (
+          activeTab === "training_center" &&
+          userActualRole &&
+          userActualRole !== "training_center" &&
+          userActualRole !== "school"
+        ) {
+          const { signOut: fbSignOut } = await import("firebase/auth");
+          await fbSignOut(auth);
+          const roleLabel =
+            userActualRole === "candidate"
+              ? "Candidat"
+              : userActualRole === "recruiter"
+              ? "Recruteur / Entreprise"
+              : "Administrateur";
+          setError(
+            `❌ Ce compte est enregistré en tant que ${roleLabel}. Vous ne pouvez pas vous connecter dans l'Espace Établissement avec cet email. Veuillez sélectionner l'onglet "${roleLabel}".`
+          );
+          setLoading(false);
+          return;
+        }
 
         if (redirectUrl) {
           router.push(redirectUrl);
           return;
         }
 
-        if (userActualRole === "admin" || isAdminEmail) {
-          router.push("/dashboard/admin");
-        } else if (userActualRole === "recruiter") {
+        if (userActualRole === "recruiter") {
           router.push("/dashboard/recruiter");
         } else if (userActualRole === "training_center" || userActualRole === "school") {
           router.push("/dashboard/school");

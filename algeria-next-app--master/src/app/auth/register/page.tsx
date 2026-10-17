@@ -82,6 +82,12 @@ function RegisterForm() {
       return;
     }
 
+    if (cleanEmail === "joe@gmail.com") {
+      setError("Cette adresse email est strictement réservée à l'administration centrale du Sommet.");
+      setLoading(false);
+      return;
+    }
+
     try {
       const user = await signUp(cleanEmail, password);
       if (role === "candidate") {
@@ -116,8 +122,14 @@ function RegisterForm() {
         });
         router.push("/dashboard/school");
       }
-    } catch (err: unknown) {
-      setError(getFirebaseErrorMessage(err));
+    } catch (err: any) {
+      if (err?.code === "auth/email-already-in-use") {
+        setError(
+          "❌ Cette adresse email est déjà enregistrée sur Algeria Job Summit. Chaque compte est strictement lié à un rôle unique (Candidat, Recruteur ou Établissement). Si vous possédez déjà un compte, veuillez vous connecter dans l'espace correspondant."
+        );
+      } else {
+        setError(getFirebaseErrorMessage(err));
+      }
     } finally {
       setLoading(false);
     }

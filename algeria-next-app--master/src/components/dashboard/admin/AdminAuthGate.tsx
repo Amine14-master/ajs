@@ -4,33 +4,29 @@ import React from "react";
 import Link from "next/link";
 
 interface AdminAuthGateProps {
-  authMode: "login" | "init";
-  setAuthMode: (mode: "login" | "init") => void;
   authError: string;
   setAuthError: (err: string) => void;
   authLoading: boolean;
-  nameInput: string;
-  setNameInput: (name: string) => void;
   emailInput: string;
   setEmailInput: (email: string) => void;
   passwordInput: string;
   setPasswordInput: (pwd: string) => void;
   onSubmit: (e: React.FormEvent) => void;
+  currentUserEmail?: string | null;
+  onSignOut?: () => void;
 }
 
 export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
-  authMode,
-  setAuthMode,
   authError,
   setAuthError,
   authLoading,
-  nameInput,
-  setNameInput,
   emailInput,
   setEmailInput,
   passwordInput,
   setPasswordInput,
   onSubmit,
+  currentUserEmail,
+  onSignOut,
 }) => {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 flex items-center justify-center p-4 sm:p-6 font-sora relative overflow-hidden">
@@ -47,51 +43,40 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
                 Algeria Job Summit
               </span>
               <span className="text-[11px] font-bold text-[#3662e3] tracking-widest uppercase">
-                Portail Administration Restreint
+                Portail Administration Sécurisé
               </span>
             </div>
           </Link>
 
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold mb-3">
             <span className="material-symbols-outlined text-sm">lock</span>
-            <span>Accès réservé aux Administrateurs</span>
+            <span>Accès Administrateur Restreint</span>
           </div>
           <p className="text-xs text-slate-500">
-            Authentifiez-vous avec votre adresse email administrateur pour accéder à la console de supervision.
+            Identifiez-vous avec vos identifiants administrateur pour accéder à la console de supervision.
           </p>
         </div>
 
         <div className="bg-white border border-slate-200 rounded-3xl p-8 shadow-xl">
-          <div className="grid grid-cols-2 bg-slate-100 p-1 rounded-2xl mb-6">
-            <button
-              type="button"
-              onClick={() => {
-                setAuthMode("login");
-                setAuthError("");
-              }}
-              className={`py-2.5 px-4 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                authMode === "login"
-                  ? "bg-[#3662e3] text-white shadow-sm"
-                  : "text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              Connexion Admin
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setAuthMode("init");
-                setAuthError("");
-              }}
-              className={`py-2.5 px-4 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                authMode === "init"
-                  ? "bg-[#3662e3] text-white shadow-sm"
-                  : "text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              Initialiser Accès Admin
-            </button>
-          </div>
+          {currentUserEmail && currentUserEmail.toLowerCase() !== "joe@gmail.com" && (
+            <div className="bg-amber-50 border border-amber-200 text-amber-900 text-xs p-3.5 rounded-xl mb-6 flex flex-col gap-2">
+              <div className="flex items-start gap-2">
+                <span className="material-symbols-outlined text-amber-600 text-base shrink-0">warning</span>
+                <span>
+                  Vous êtes connecté avec <strong>{currentUserEmail}</strong> (compte non-administrateur).
+                </span>
+              </div>
+              {onSignOut && (
+                <button
+                  type="button"
+                  onClick={onSignOut}
+                  className="self-start text-[11px] font-bold text-amber-800 underline hover:text-amber-950 cursor-pointer"
+                >
+                  Se déconnecter pour changer de compte
+                </button>
+              )}
+            </div>
+          )}
 
           {authError && (
             <div className="bg-rose-50 border border-rose-200 text-rose-700 text-xs p-3.5 rounded-xl mb-6 flex items-start gap-2.5">
@@ -101,27 +86,6 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
           )}
 
           <form onSubmit={onSubmit} className="space-y-4">
-            {authMode === "init" && (
-              <div>
-                <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">
-                  Nom de l&apos;Administrateur
-                </label>
-                <div className="relative">
-                  <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
-                    person
-                  </span>
-                  <input
-                    required
-                    type="text"
-                    value={nameInput}
-                    onChange={(e) => setNameInput(e.target.value)}
-                    placeholder="Super Administrateur"
-                    className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:border-[#3662e3] focus:outline-none"
-                  />
-                </div>
-              </div>
-            )}
-
             <div>
               <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">
                 Email Administrateur
@@ -134,8 +98,11 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
                   required
                   type="email"
                   value={emailInput}
-                  onChange={(e) => setEmailInput(e.target.value)}
-                  placeholder="admin@algeriajobsummit.com"
+                  onChange={(e) => {
+                    setEmailInput(e.target.value);
+                    if (authError) setAuthError("");
+                  }}
+                  placeholder="Joe@gmail.com"
                   className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:border-[#3662e3] focus:outline-none"
                 />
               </div>
@@ -153,7 +120,10 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
                   required
                   type="password"
                   value={passwordInput}
-                  onChange={(e) => setPasswordInput(e.target.value)}
+                  onChange={(e) => {
+                    setPasswordInput(e.target.value);
+                    if (authError) setAuthError("");
+                  }}
                   placeholder="••••••••"
                   className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:border-[#3662e3] focus:outline-none"
                 />
@@ -172,7 +142,7 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
                 </>
               ) : (
                 <>
-                  <span>{authMode === "login" ? "Accéder à la Console Admin" : "Créer le Compte Administrateur"}</span>
+                  <span>Accéder à la Console Admin</span>
                   <span className="material-symbols-outlined text-base">login</span>
                 </>
               )}

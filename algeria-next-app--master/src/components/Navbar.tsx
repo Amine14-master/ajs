@@ -31,7 +31,7 @@ export default function Navbar() {
   ];
 
   const getDashboardHref = () => {
-    if (role === "admin") return "/dashboard/admin";
+    if (role === "admin" || user?.email?.toLowerCase() === "joe@gmail.com") return "/dashboard/admin";
     if (role === "recruiter") return "/dashboard/recruiter";
     if (role === "training_center" || role === "school") return "/dashboard/school";
     return "/dashboard/candidate";

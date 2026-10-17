@@ -107,11 +107,25 @@ export default function SchoolDashboard() {
   };
 
   useEffect(() => {
-    if (!loading && !user) {
-      router.push("/auth/login");
-      return;
+    if (!loading) {
+      if (!user) {
+        router.push("/auth/login?role=school");
+        return;
+      }
+      if (role && role !== "training_center" && role !== "school") {
+        if (role === "admin" || user.email?.toLowerCase() === "joe@gmail.com") {
+          router.push("/dashboard/admin");
+        } else if (role === "candidate") {
+          router.push("/dashboard/candidate");
+        } else if (role === "recruiter") {
+          router.push("/dashboard/recruiter");
+        } else {
+          router.push("/auth/login?role=school");
+        }
+        return;
+      }
     }
-    if (!user) return;
+    if (!user || (role && role !== "training_center" && role !== "school")) return;
 
     // Listen to School Profile
     const profileRef = ref(rtdb, `training_center_profiles/${user.uid}`);

@@ -153,6 +153,11 @@ export interface RegisterRecruiterPayload {
 export async function registerRecruiter(
   payload: RegisterRecruiterPayload
 ): Promise<void> {
+  const existingRoleSnap = await get(ref(rtdb, `users/${payload.uid}/role`));
+  if (existingRoleSnap.exists() && existingRoleSnap.val() !== "recruiter") {
+    throw new Error(`Ce compte est déjà enregistré avec le rôle "${existingRoleSnap.val()}". Impossible de changer de rôle.`);
+  }
+
   const updates: Record<string, unknown> = {};
   updates[`/users/${payload.uid}`] = {
     email: payload.email,
@@ -187,6 +192,11 @@ export interface RegisterCandidatePayload {
 export async function registerCandidate(
   payload: RegisterCandidatePayload
 ): Promise<void> {
+  const existingRoleSnap = await get(ref(rtdb, `users/${payload.uid}/role`));
+  if (existingRoleSnap.exists() && existingRoleSnap.val() !== "candidate") {
+    throw new Error(`Ce compte est déjà enregistré avec le rôle "${existingRoleSnap.val()}". Impossible de changer de rôle.`);
+  }
+
   const updates: Record<string, unknown> = {};
   updates[`/users/${payload.uid}`] = {
     email: payload.email,
@@ -327,6 +337,15 @@ export interface RegisterTrainingCenterPayload {
 export async function registerTrainingCenter(
   payload: RegisterTrainingCenterPayload
 ): Promise<void> {
+  const existingRoleSnap = await get(ref(rtdb, `users/${payload.uid}/role`));
+  if (
+    existingRoleSnap.exists() &&
+    existingRoleSnap.val() !== "training_center" &&
+    existingRoleSnap.val() !== "school"
+  ) {
+    throw new Error(`Ce compte est déjà enregistré avec le rôle "${existingRoleSnap.val()}". Impossible de changer de rôle.`);
+  }
+
   const updates: Record<string, unknown> = {};
   updates[`/users/${payload.uid}`] = {
     email: payload.email,

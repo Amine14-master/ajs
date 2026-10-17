@@ -198,15 +198,23 @@ export default function RecruiterDashboard() {
   useEffect(() => {
     if (!loading) {
       if (!user) {
-        router.push("/auth/login");
+        router.push("/auth/login?role=recruiter");
         return;
       }
       if (role && role !== "recruiter") {
-        router.push("/auth/login");
+        if (role === "admin" || user.email?.toLowerCase() === "joe@gmail.com") {
+          router.push("/dashboard/admin");
+        } else if (role === "candidate") {
+          router.push("/dashboard/candidate");
+        } else if (role === "training_center" || role === "school") {
+          router.push("/dashboard/school");
+        } else {
+          router.push("/auth/login?role=recruiter");
+        }
         return;
       }
     }
-    if (!user) return;
+    if (!user || (role && role !== "recruiter")) return;
 
     const companyRef = ref(rtdb, `company_profiles/${user.uid}`);
     const unsubCompany = onValue(companyRef, (snap) => {

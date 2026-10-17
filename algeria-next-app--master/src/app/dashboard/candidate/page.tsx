@@ -87,15 +87,23 @@ export default function CandidateDashboard() {
   useEffect(() => {
     if (!loading) {
       if (!user) {
-        router.push("/auth/login");
+        router.push("/auth/login?role=candidate");
         return;
       }
       if (role && role !== "candidate") {
-        router.push("/auth/login");
+        if (role === "admin" || user.email?.toLowerCase() === "joe@gmail.com") {
+          router.push("/dashboard/admin");
+        } else if (role === "recruiter") {
+          router.push("/dashboard/recruiter");
+        } else if (role === "training_center" || role === "school") {
+          router.push("/dashboard/school");
+        } else {
+          router.push("/auth/login?role=candidate");
+        }
         return;
       }
     }
-    if (!user) return;
+    if (!user || (role && role !== "candidate")) return;
 
     const profileRef = ref(rtdb, `candidate_profiles/${user.uid}`);
     const unsubProfile = onValue(profileRef, (snap) => {
