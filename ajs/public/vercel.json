@@ -5,7 +5,19 @@
       "destination": "/api/send_email"
     },
     {
-      "source": "/((?!api/).*)",
+      "source": "/api/sendemail.php",
+      "destination": "/api/sendemail"
+    },
+    {
+      "source": "/send_email.php",
+      "destination": "/api/send_email"
+    },
+    {
+      "source": "/sendemail.php",
+      "destination": "/api/sendemail"
+    },
+    {
+      "source": "/((?!api/|send_email|sendemail).*)",
       "destination": "/index.html"
     }
   ],

@@ -24,7 +24,11 @@ export async function sendRegistrationEmail(data) {
 
   const endpoints = [
     '/api/send_email',
+    '/api/sendemail',
+    '/sendemail.php',
     '/api/send_email.php',
+    'https://api.algeriajobsummit.com/sendemail.php',
+    'http://api.algeriajobsummit.com/sendemail.php',
     'https://api.algeriajobsummit.com/send_email.php',
     'http://api.algeriajobsummit.com/send_email.php'
   ];
