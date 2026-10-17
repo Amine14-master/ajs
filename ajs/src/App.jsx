@@ -5,6 +5,7 @@ import Footer from './components/Footer';
 import PopupModal from './components/PopupModal';
 import FloatingSocialBar from './components/FloatingSocialBar';
 import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 
 import Home from './pages/Home';
 
@@ -110,6 +111,7 @@ function App() {
         </main>
         <Footer />
         <Analytics />
+        <SpeedInsights />
       </div>
     </Router>
   );
