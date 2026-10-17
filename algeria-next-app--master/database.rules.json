@@ -1,0 +1,213 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "users": {
+      ".read": "auth != null",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com')",
+        ".write": "auth != null && (auth.uid === $uid || root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com')",
+        ".validate": "newData.hasChildren(['email', 'role'])",
+        "email": {
+          ".validate": "newData.isString() && newData.val().length <= 150 && newData.val().contains('@')"
+        },
+        "role": {
+          ".validate": "(newData.val() === 'candidate' || newData.val() === 'recruiter' || newData.val() === 'school' || newData.val() === 'training_center' || (newData.val() === 'admin' && (auth.token.email === 'joe@gmail.com' || auth.uid === '3Q3fe3og1iZ48IL9r6DvwFaixjV2'))) && (!data.exists() || data.val() === newData.val() || root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com')"
+        }
+      }
+    },
+
+    "jobs": {
+      ".read": true,
+      ".indexOn": ["companyId", "createdAt", "contractType", "location"],
+      "$jobId": {
+        ".write": "auth != null && (!data.exists() ? (newData.child('companyId').val() === auth.uid || root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com') : (data.child('companyId').val() === auth.uid || root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com'))",
+        ".validate": "newData.hasChildren(['title', 'contractType', 'location', 'companyId'])",
+        "title": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 200"
+        },
+        "companyId": {
+          ".validate": "newData.isString() && (newData.val() === auth.uid || root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com')"
+        }
+      }
+    },
+
+    "company_jobs": {
+      "$companyId": {
+        ".read": "auth != null && (auth.uid === $companyId || root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com')",
+        ".write": "auth != null && (auth.uid === $companyId || root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com')"
+      }
+    },
+
+    "company_profiles": {
+      ".read": true,
+      "$companyId": {
+        ".write": "auth != null && (auth.uid === $companyId || root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com')",
+        "status": {
+          ".validate": "!data.exists() ? (newData.val() === 'pending' || root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com') : (newData.val() === data.val() || root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com')"
+        }
+      }
+    },
+
+    "pending_recruiters": {
+      ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com')",
+      "$uid": {
+        ".write": "auth != null && (auth.uid === $uid || root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com')"
+      }
+    },
+
+    "candidate_profiles": {
+      ".read": "auth != null",
+      "$candidateId": {
+        ".write": "auth != null && (auth.uid === $candidateId || root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com')"
+      }
+    },
+
+    "applications": {
+      ".read": "auth != null",
+      ".indexOn": ["candidateId", "jobId", "companyId", "status"],
+      "$applicationId": {
+        ".write": "auth != null && (!data.exists() ? (newData.child('candidateId').val() === auth.uid || root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com') : (data.child('candidateId').val() === auth.uid || data.child('companyId').val() === auth.uid || root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com'))",
+        ".validate": "newData.hasChildren(['candidateId', 'jobId', 'status'])",
+        "candidateId": {
+          ".validate": "!data.exists() ? (newData.val() === auth.uid || root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com') : (newData.val() === data.val() || root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com')"
+        },
+        "status": {
+          ".validate": "newData.val() === 'applied' || newData.val() === 'reviewing' || newData.val() === 'interview' || newData.val() === 'selected' || newData.val() === 'rejected' || newData.val() === 'accepted'"
+        }
+      }
+    },
+
+    "candidate_applications": {
+      "$candidateId": {
+        ".read": "auth != null && (auth.uid === $candidateId || root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com')",
+        ".write": "auth != null && (auth.uid === $candidateId || root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com' || root.child('company_profiles').child(auth.uid).exists())"
+      }
+    },
+
+    "job_applications": {
+      "$jobId": {
+        ".read": "auth != null",
+        ".write": "auth != null"
+      }
+    },
+
+    "invitations": {
+      ".read": "auth != null",
+      ".indexOn": ["candidateId", "recruiterId", "status"],
+      "$invitationId": {
+        ".write": "auth != null && (!data.exists() ? (newData.child('recruiterId').val() === auth.uid || root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com') : (data.child('candidateId').val() === auth.uid || data.child('recruiterId').val() === auth.uid || root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com'))",
+        "status": {
+          ".validate": "newData.val() === 'pending' || newData.val() === 'approved' || newData.val() === 'rejected'"
+        }
+      }
+    },
+
+    "candidate_invitations": {
+      "$candidateId": {
+        ".read": "auth != null && (auth.uid === $candidateId || root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com')",
+        ".write": "auth != null"
+      }
+    },
+
+    "recruiter_invitations": {
+      "$recruiterId": {
+        ".read": "auth != null && (auth.uid === $recruiterId || root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com')",
+        ".write": "auth != null && (auth.uid === $recruiterId || root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com')"
+      }
+    },
+
+    "training_center_profiles": {
+      ".read": true,
+      "$centerId": {
+        ".write": "auth != null && (auth.uid === $centerId || root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com')"
+      }
+    },
+
+    "training_courses": {
+      ".read": true,
+      ".indexOn": ["centerId", "category"],
+      "$courseId": {
+        ".write": "auth != null && (!data.exists() ? (newData.child('centerId').val() === auth.uid || root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com') : (data.child('centerId').val() === auth.uid || root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com'))",
+        ".validate": "newData.hasChildren(['title', 'centerId', 'category'])"
+      }
+    },
+
+    "center_courses": {
+      "$centerId": {
+        ".read": true,
+        ".write": "auth != null && (auth.uid === $centerId || root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com')"
+      }
+    },
+
+    "training_requests": {
+      ".read": "auth != null",
+      ".indexOn": ["candidateId", "centerId", "courseId", "status"],
+      "$requestId": {
+        ".write": "auth != null && (!data.exists() ? (newData.child('candidateId').val() === auth.uid || root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com') : (data.child('candidateId').val() === auth.uid || data.child('centerId').val() === auth.uid || root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com'))",
+        "status": {
+          ".validate": "newData.val() === 'pending' || newData.val() === 'contacted' || newData.val() === 'accepted' || newData.val() === 'declined'"
+        }
+      }
+    },
+
+    "center_requests": {
+      "$centerId": {
+        ".read": "auth != null && (auth.uid === $centerId || root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com')",
+        ".write": "auth != null"
+      }
+    },
+
+    "candidate_training_requests": {
+      "$candidateId": {
+        ".read": "auth != null && (auth.uid === $candidateId || root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com')",
+        ".write": "auth != null && (auth.uid === $candidateId || root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com')"
+      }
+    },
+
+    "training_advertisements": {
+      ".read": true,
+      ".indexOn": ["centerId", "status", "placement"],
+      "$adId": {
+        ".write": "auth != null && (!data.exists() ? (newData.child('centerId').val() === auth.uid || root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com') : (data.child('centerId').val() === auth.uid || root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com'))",
+        "status": {
+          ".validate": "!data.exists() ? (newData.val() === 'pending' || root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com') : (newData.val() === data.val() || root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com')"
+        }
+      }
+    },
+
+    "center_advertisements": {
+      "$centerId": {
+        ".read": "auth != null && (auth.uid === $centerId || root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com')",
+        ".write": "auth != null && (auth.uid === $centerId || root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com')"
+      }
+    },
+
+    "notifications": {
+      ".read": "auth != null",
+      ".indexOn": ["userId", "createdAt", "read"],
+      "$notificationId": {
+        ".write": "auth != null && (!data.exists() || data.child('userId').val() === auth.uid || root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com')"
+      }
+    },
+
+    "platform_feedback": {
+      ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || auth.token.email === 'joe@gmail.com')",
+      "$feedbackId": {
+        ".write": "!data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['rating', 'createdAt'])"
+      }
+    },
+
+    "training_centers": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+
+    "exhibitors": {
+      ".read": true,
+      ".write": "auth != null"
+    }
+  }
+}
