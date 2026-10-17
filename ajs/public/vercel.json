@@ -6,7 +6,11 @@
     },
     {
       "source": "/api/sendemail.php",
-      "destination": "/api/sendemail"
+      "destination": "/api/send_email"
+    },
+    {
+      "source": "/api/sendemail",
+      "destination": "/api/send_email"
     },
     {
       "source": "/send_email.php",
@@ -14,7 +18,7 @@
     },
     {
       "source": "/sendemail.php",
-      "destination": "/api/sendemail"
+      "destination": "/api/send_email"
     },
     {
       "source": "/((?!api/|send_email|sendemail).*)",
