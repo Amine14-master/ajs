@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useMemo, Suspense } from "react";
+import Link from "next/link";
 import { rtdb } from "@/lib/firebase";
 import { ref, onValue, get } from "firebase/database";
 import { useAuth } from "@/context/AuthContext";
@@ -282,26 +283,50 @@ function JobsPageContent() {
                 ))}
               </div>
             ) : (
-              <div className="bg-white rounded-xl p-16 text-center border border-slate-100 shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
-                <span className="material-symbols-outlined text-5xl text-slate-300 mb-3 block">
-                  search_off
-                </span>
-                <h3 className="font-semibold text-base text-slate-900 mb-1">
-                  Aucune offre ne correspond à votre recherche
+              <div className="bg-white rounded-2xl p-12 sm:p-16 text-center border border-slate-100 shadow-[0_2px_12px_rgba(0,0,0,0.04)] max-w-xl mx-auto">
+                <div className="w-16 h-16 rounded-2xl bg-sky-50 text-[#2196c8] flex items-center justify-center mx-auto mb-4 border border-sky-100">
+                  <span className="material-symbols-outlined text-3xl">
+                    {jobs.length === 0 ? "work_outline" : "search_off"}
+                  </span>
+                </div>
+                <h3 className="font-semibold text-base sm:text-lg text-slate-900 mb-1.5 font-outfit">
+                  {jobs.length === 0
+                    ? "Aucune offre d'emploi active actuellement"
+                    : "Aucune offre ne correspond à votre recherche"}
                 </h3>
-                <p className="text-xs text-slate-500 mb-6">
-                  Essayez de modifier vos critères de filtrage ou de wilaya.
+                <p className="text-xs sm:text-sm text-slate-500 mb-6 leading-relaxed">
+                  {jobs.length === 0
+                    ? "Les recruteurs partenaires finalisent leurs campagnes de recrutement pour le sommet. Créez votre profil pour être prévenu en avant-première !"
+                    : "Essayez de réinitialiser vos critères de recherche ou de modifier la wilaya sélectionnée."}
                 </p>
-                <button
-                  onClick={() => {
-                    setSearchQuery("");
-                    setSelectedWilaya("Toutes les wilayas");
-                    setSelectedContract("Tous les contrats");
-                  }}
-                  className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
-                >
-                  Afficher toutes les offres
-                </button>
+                {jobs.length > 0 ? (
+                  <button
+                    onClick={() => {
+                      setSearchQuery("");
+                      setSelectedWilaya("Toutes les wilayas");
+                      setSelectedContract("Tous les contrats");
+                    }}
+                    className="bg-[#2196c8] hover:bg-[#14648e] text-white px-6 py-2.5 rounded-xl text-xs font-bold transition-all shadow-md shadow-cyan-600/20 cursor-pointer"
+                  >
+                    Réinitialiser les filtres
+                  </button>
+                ) : (
+                  <div className="flex flex-wrap items-center justify-center gap-3">
+                    <Link
+                      href="/auth/register"
+                      className="inline-flex items-center gap-2 bg-gradient-to-r from-[#2196c8] to-[#14648e] hover:from-[#E8961E] hover:to-[#ea580c] text-white px-6 py-2.5 rounded-xl text-xs font-bold transition-all shadow-md shadow-cyan-600/20"
+                    >
+                      <span>Créer mon profil</span>
+                      <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                    </Link>
+                    <Link
+                      href="/auth/login"
+                      className="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 px-5 py-2.5 rounded-xl text-xs font-bold transition-colors"
+                    >
+                      <span>Espace Recruteur</span>
+                    </Link>
+                  </div>
+                )}
               </div>
             )}
           </div>

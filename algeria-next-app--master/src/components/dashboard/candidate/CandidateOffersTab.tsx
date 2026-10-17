@@ -46,6 +46,26 @@ export default function CandidateOffersTab({
   handleInitiateApply,
   applyingId,
 }: CandidateOffersTabProps) {
+  const filteredOffers = processedOffers.filter((item) => {
+    const job = item.job;
+    const matchSearch =
+      !searchQuery ||
+      (job.title && job.title.toLowerCase().includes(searchQuery.toLowerCase())) ||
+      (job.companyName && job.companyName.toLowerCase().includes(searchQuery.toLowerCase())) ||
+      (job.location && job.location.toLowerCase().includes(searchQuery.toLowerCase())) ||
+      (job.requiredSkills &&
+        job.requiredSkills.some((s) => s.toLowerCase().includes(searchQuery.toLowerCase())));
+
+    const matchContract =
+      filterContract === "all" ||
+      (job.contractType && job.contractType.toLowerCase() === filterContract.toLowerCase());
+    const matchLocation =
+      filterLocation === "all" ||
+      (job.location && job.location.toLowerCase().includes(filterLocation.toLowerCase()));
+
+    return matchSearch && matchContract && matchLocation;
+  });
+
   return (
     <div className="space-y-6 animate-fade-in">
       {/* HERO WELCOME & MATCHING STATS BANNER */}
@@ -166,28 +186,39 @@ export default function CandidateOffersTab({
       </div>
 
       {/* GRID OF OFFERS */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {processedOffers
-          .filter((item) => {
-            const job = item.job;
-            const matchSearch =
-              !searchQuery ||
-              (job.title && job.title.toLowerCase().includes(searchQuery.toLowerCase())) ||
-              (job.companyName && job.companyName.toLowerCase().includes(searchQuery.toLowerCase())) ||
-              (job.location && job.location.toLowerCase().includes(searchQuery.toLowerCase())) ||
-              (job.requiredSkills &&
-                job.requiredSkills.some((s) => s.toLowerCase().includes(searchQuery.toLowerCase())));
-
-            const matchContract =
-              filterContract === "all" ||
-              (job.contractType && job.contractType.toLowerCase() === filterContract.toLowerCase());
-            const matchLocation =
-              filterLocation === "all" ||
-              (job.location && job.location.toLowerCase().includes(filterLocation.toLowerCase()));
-
-            return matchSearch && matchContract && matchLocation;
-          })
-          .map((item) => {
+      {filteredOffers.length === 0 ? (
+        <div className="bg-white/90 backdrop-blur-xl rounded-3xl p-12 text-center border border-slate-200/90 shadow-sm max-w-lg mx-auto">
+          <div className="w-16 h-16 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-4 border border-blue-100">
+            <span className="material-symbols-outlined text-3xl">
+              {processedOffers.length === 0 ? "work_outline" : "search_off"}
+            </span>
+          </div>
+          <h4 className="font-black text-lg text-slate-900 mb-1.5 font-outfit">
+            {processedOffers.length === 0
+              ? "Aucune offre disponible actuellement"
+              : "Aucune offre ne correspond aux filtres"}
+          </h4>
+          <p className="text-xs sm:text-sm text-slate-500 mb-6 leading-relaxed">
+            {processedOffers.length === 0
+              ? "Les entreprises partenaires publieront leurs offres au fur et à mesure. Vos candidatures et votre profil restent visibles sur la CVthèque du salon."
+              : "Essayez de modifier votre recherche ou de réinitialiser les critères de contrat et de wilaya."}
+          </p>
+          {processedOffers.length > 0 && (
+            <button
+              onClick={() => {
+                setSearchQuery("");
+                setFilterContract("all");
+                setFilterLocation("all");
+              }}
+              className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl text-xs font-bold transition-all shadow-md shadow-blue-500/20 cursor-pointer"
+            >
+              Réinitialiser les filtres
+            </button>
+          )}
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {filteredOffers.map((item) => {
             const { job, score, matchedSkills, missingSkills } = item;
             const alreadyApplied = applications.some((a) => a.jobId === job.id);
 
@@ -352,7 +383,8 @@ export default function CandidateOffersTab({
               </div>
             );
           })}
-      </div>
+        </div>
+      )}
     </div>
   );
 }
