@@ -4,6 +4,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import PopupModal from './components/PopupModal';
 import FloatingSocialBar from './components/FloatingSocialBar';
+import { Analytics } from '@vercel/analytics/react';
 
 import Home from './pages/Home';
 
@@ -108,6 +109,7 @@ function App() {
           </Suspense>
         </main>
         <Footer />
+        <Analytics />
       </div>
     </Router>
   );
