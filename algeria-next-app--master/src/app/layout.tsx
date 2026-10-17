@@ -6,6 +6,7 @@ import { LanguageProvider } from "@/context/LanguageContext";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { FeedbackFloatingWidget } from "@/components/FeedbackFloatingWidget";
+import { Analytics } from "@vercel/analytics/next";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const sora = Sora({ subsets: ["latin"], variable: "--font-sora" });
@@ -37,6 +38,7 @@ export default function RootLayout({
             <main className="flex-grow flex flex-col">{children}</main>
             <Footer />
             <FeedbackFloatingWidget />
+            <Analytics />
           </LanguageProvider>
         </AuthProvider>
       </body>
