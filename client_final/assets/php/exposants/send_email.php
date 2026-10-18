@@ -70,6 +70,14 @@ try {
     $mailUser->send();
 } catch (Exception $e) {
     error_log('AJS exposant user mail: ' . $mailUser->ErrorInfo);
+    if (isset($mailUser)) {
+        try {
+            $mailUser->isMail();
+            $mailUser->send();
+        } catch (Exception $e2) {
+            error_log('AJS exposant user isMail error: ' . $mailUser->ErrorInfo);
+        }
+    }
 }
 
 // ----- Notification administrateurs (3 boîtes) -----
@@ -107,4 +115,12 @@ try {
     $mail->send();
 } catch (Exception $e) {
     error_log('AJS exposant admin mail: ' . $mail->ErrorInfo);
+    if (isset($mail)) {
+        try {
+            $mail->isMail();
+            $mail->send();
+        } catch (Exception $e2) {
+            error_log('AJS exposant admin isMail error: ' . $mail->ErrorInfo);
+        }
+    }
 }

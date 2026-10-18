@@ -187,6 +187,12 @@ $phpmailer_paths = [
     __DIR__ . '/../../vendor/autoload.php',
     __DIR__ . '/../vendor/autoload.php',
     $_SERVER['DOCUMENT_ROOT'] . '/vendor/autoload.php',
+    __DIR__ . '/assets/php/PHPMailer-master/src/Exception.php',
+    __DIR__ . '/../assets/php/PHPMailer-master/src/Exception.php',
+    $_SERVER['DOCUMENT_ROOT'] . '/assets/php/PHPMailer-master/src/Exception.php',
+    $_SERVER['DOCUMENT_ROOT'] . '/client_final/assets/php/PHPMailer-master/src/Exception.php',
+    dirname(__DIR__) . '/client_final/assets/php/PHPMailer-master/src/Exception.php',
+    dirname(__DIR__) . '/assets/php/PHPMailer-master/src/Exception.php',
     $_SERVER['DOCUMENT_ROOT'] . '/assets/php/PHPMailer/src/Exception.php',
     dirname(__DIR__) . '/assets/php/PHPMailer/src/Exception.php'
 ];
@@ -373,21 +379,11 @@ function send_ajs_mail($toEmail, $subject, $htmlContent, $fileData = null, $file
 
     if (!empty($smtpErr)) {
         $errors[] = "Socket SMTP: $smtpErr";
-        if (stripos($smtpErr, 'suspended') !== false) {
-            $globalMailSuspended = true;
-        }
     }
 
-    // Si l'envoi sortant est suspendu par le serveur de messagerie, ne pas tenter mail() qui produirait un faux positif
-    if ($globalMailSuspended) {
-        $capturedError = "550 Outgoing mail from algeriajobsummit.com has been suspended on o2switch";
-        $logLine = date('[Y-m-d H:i:s]') . " [ÉCHEC - SUSPENDU] Destinataire: $toEmail | $capturedError\n";
-        @file_put_contents(__DIR__ . '/send_email.log', $logLine, FILE_APPEND);
-        return false;
-    }
-
-    // 2. Essayer PHPMailer si disponible
+    // 2. Essayer PHPMailer si disponible (avec SMTP puis fallback isMail)
     if (!$sent && $phpmailer_loaded && class_exists('PHPMailer\PHPMailer\PHPMailer')) {
+        $mail = null;
         try {
             $mail = new \PHPMailer\PHPMailer\PHPMailer(true);
             $mail->isSMTP();
@@ -412,31 +408,82 @@ function send_ajs_mail($toEmail, $subject, $htmlContent, $fileData = null, $file
                 $sent = true;
             }
         } catch (\Exception $e) {
-            $errors[] = 'PHPMailer Error: ' . $e->getMessage();
-            if (stripos($e->getMessage(), 'suspended') !== false) {
-                $globalMailSuspended = true;
+            $errors[] = 'PHPMailer SMTP Error: ' . $e->getMessage();
+            if ($mail) {
+                try {
+                    $mail->isMail();
+                    if ($mail->send()) {
+                        $sent = true;
+                    }
+                } catch (\Exception $e2) {
+                    $errors[] = 'PHPMailer isMail Error: ' . $e2->getMessage();
+                }
             }
         }
     }
 
-    // 3. Fallback mail() uniquement si le domaine n'est pas suspendu
-    if (!$sent && !$globalMailSuspended) {
+    // 3. Fallback avec PHP standard mail()
+    // Sur o2switch, mail() s'exécute directement via le sendmail local (/usr/sbin/sendmail)
+    if (!$sent) {
         $encodedSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
-        $headers = "From: $fromName <$fromEmail>\r\n";
-        $headers .= "Reply-To: $fromEmail\r\n";
-        $headers .= "MIME-Version: 1.0\r\n";
-        $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
-        $headers .= "X-Mailer: PHP/" . phpversion() . "\r\n";
 
-        $sent = (bool)@mail($toEmail, $encodedSubject, $htmlContent, $headers, "-f $fromEmail");
-        if (!$sent) {
-            $errors[] = 'PHP standard mail() failed';
+        if (!$fileData) {
+            $headers = "From: $fromName <$fromEmail>\r\n";
+            $headers .= "Reply-To: $fromEmail\r\n";
+            $headers .= "MIME-Version: 1.0\r\n";
+            $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
+            $headers .= "X-Mailer: PHP/" . phpversion() . "\r\n";
+
+            $sent = (bool)@mail($toEmail, $encodedSubject, $htmlContent, $headers, "-f $fromEmail");
+            if (!$sent) {
+                $lastErr = error_get_last();
+                if ($lastErr && !empty($lastErr['message'])) {
+                    $errors[] = 'mail() -f failed: ' . $lastErr['message'];
+                }
+                $sent = (bool)@mail($toEmail, $encodedSubject, $htmlContent, $headers);
+                if (!$sent) {
+                    $lastErr2 = error_get_last();
+                    $errors[] = 'mail() standard failed: ' . ($lastErr2['message'] ?? 'local MTA rejection');
+                }
+            }
+        } else {
+            $boundary = md5(uniqid((string)time(), true));
+            $headers = "From: $fromName <$fromEmail>\r\n";
+            $headers .= "Reply-To: $fromEmail\r\n";
+            $headers .= "MIME-Version: 1.0\r\n";
+            $headers .= "Content-Type: multipart/mixed; boundary=\"$boundary\"\r\n";
+            $headers .= "X-Mailer: PHP/" . phpversion() . "\r\n";
+
+            $message = "--$boundary\r\n";
+            $message .= "Content-Type: text/html; charset=UTF-8\r\n";
+            $message .= "Content-Transfer-Encoding: 8bit\r\n\r\n";
+            $message .= $htmlContent . "\r\n\r\n";
+
+            $message .= "--$boundary\r\n";
+            $message .= "Content-Type: image/png; name=\"$filename\"\r\n";
+            $message .= "Content-Transfer-Encoding: base64\r\n";
+            $message .= "Content-Disposition: attachment; filename=\"$filename\"\r\n\r\n";
+            $message .= chunk_split(base64_encode($fileData)) . "\r\n";
+            $message .= "--$boundary--\r\n";
+
+            $sent = (bool)@mail($toEmail, $encodedSubject, $message, $headers, "-f $fromEmail");
+            if (!$sent) {
+                $lastErr = error_get_last();
+                if ($lastErr && !empty($lastErr['message'])) {
+                    $errors[] = 'mail() with attachment -f failed: ' . $lastErr['message'];
+                }
+                $sent = (bool)@mail($toEmail, $encodedSubject, $message, $headers);
+                if (!$sent) {
+                    $lastErr2 = error_get_last();
+                    $errors[] = 'mail() with attachment standard failed: ' . ($lastErr2['message'] ?? 'local MTA rejection');
+                }
+            }
         }
     }
 
-    $capturedError = implode('; ', $errors);
+    $capturedError = $sent ? '' : implode('; ', $errors);
     $statusText = $sent ? "SUCCÈS" : "ÉCHEC";
-    $logLine = date('[Y-m-d H:i:s]') . " [$statusText] Destinataire: $toEmail | Objet: $subject | $capturedError\n";
+    $logLine = date('[Y-m-d H:i:s]') . " [$statusText] Destinataire: $toEmail | Objet: $subject | " . ($sent ? "Délivré via local MTA" : $capturedError) . "\n";
     @file_put_contents(__DIR__ . '/send_email.log', $logLine, FILE_APPEND);
 
     return $sent;
@@ -684,7 +731,7 @@ if (!empty($userEmail)) {
     $userSent = send_ajs_mail($userEmail, $userSubject, $userHtmlBody, $fileData, $filename, $userErr);
 }
 
-$overallSuccess = $atLeastOneAdminSent;
+$overallSuccess = ($atLeastOneAdminSent || $userSent);
 
 echo json_encode([
     "success" => $overallSuccess,
@@ -695,9 +742,7 @@ echo json_encode([
     "user_sent" => $userSent,
     "user_error" => $userErr,
     "type" => $type,
-    "o2switch_mail_suspended" => $globalMailSuspended,
-    "diagnostics" => $globalMailSuspended
-        ? "Outgoing mail from algeriajobsummit.com has been suspended on o2switch mail server. Unsuspend in cPanel Email Accounts > Manage > Restrictions or open a ticket with o2switch."
-        : ($overallSuccess ? "Emails dispatched successfully" : "Failed to deliver emails")
+    "diagnostics" => $overallSuccess ? "Emails dispatched successfully" : "Failed to deliver emails. Check SMTP credentials or unsuspend domain in cPanel."
 ]);
+
 

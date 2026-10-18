@@ -5,15 +5,15 @@
  */
 
 const AJS_SMTP_HOST     = 'mail.algeriajobsummit.com';
-const AJS_SMTP_USER     = 'test@algeriajobsummit.com';
-const AJS_SMTP_PASS     = '29081996wissem';
+const AJS_SMTP_USER     = 'sent@algeriajobsummit.com';
+const AJS_SMTP_PASS     = 'r*rFRLc!qu4n%8DF';
 /** @var 'ssl' PHPMailer SMTPS */
 const AJS_SMTP_SECURE   = 'ssl';
 const AJS_SMTP_PORT     = 465;
 
-const AJS_MAIL_FROM_ADDR  = 'test@algeriajobsummit.com';
+const AJS_MAIL_FROM_ADDR  = 'sent@algeriajobsummit.com';
 const AJS_MAIL_FROM_NAME  = 'Algeria Job Summit';
-const AJS_MAIL_REPLY_TO   = 'contact@algeriajobsummit.com';
+const AJS_MAIL_REPLY_TO   = 'sent@algeriajobsummit.com';
 const AJS_MAIL_REPLY_NAME = 'Algeria Job Summit';
 
 /**
@@ -26,23 +26,26 @@ function ajs_registration_admin_recipients(string $type = 'exposant'): array
 {
     $t = strtolower(trim($type));
 
-    // Exposant / Sponsor / Intervenant -> Received by colloqueculturcom
+    // Exposant / Sponsor / Intervenant -> Received by colloqueculturcom + test admin
     if (in_array($t, ['exposant', 'exposants', 'exhibitor', 'exhibitors', 'exhibiteur', 'exhibiteurs', 'sponsor', 'sponsors', 'speaker', 'speakers', 'intervenant', 'intervenants'], true)) {
         return [
-            'colloqueculturcom@gmail.com'
+            'colloqueculturcom@gmail.com',
+            'chafaaamine9@gmail.com'
         ];
     }
 
-    // Visitor -> Received by dcm.z.marketing
+    // Visitor -> Received by dcm.z.marketing + test admin
     if (in_array($t, ['visitor', 'visitors', 'visiteur', 'visiteurs'], true)) {
         return [
-            'dcm.z.marketing@gmail.com'
+            'dcm.z.marketing@gmail.com',
+            'chafaaamine9@gmail.com'
         ];
     }
 
     // Default Fallback
     return [
-        'colloqueculturcom@gmail.com'
+        'colloqueculturcom@gmail.com',
+        'chafaaamine9@gmail.com'
     ];
 }
 

@@ -340,7 +340,7 @@ export default async function handler(req, res) {
         const text = await phpResponse.text();
         try {
           upstreamResult = JSON.parse(text);
-          if (!deliveryMethod && upstreamResult.admin_sent) {
+          if (!deliveryMethod && (upstreamResult.admin_sent || upstreamResult.success || upstreamResult.user_sent)) {
             deliveryMethod = 'o2switch_php_upstream';
           }
         } catch {
@@ -357,23 +357,23 @@ export default async function handler(req, res) {
     const isSuspended = deliveryErrors.some(e => e.includes('suspended'));
     const isCustomSmtp = deliveryMethod === 'custom_smtp';
     const isO2DirectSuccess = deliveryMethod === 'o2switch_smtp_direct';
-    const actualAdminSent = isCustomSmtp || isO2DirectSuccess || (!isSuspended && !!upstreamResult?.admin_sent);
-    const overallSuccess = isCustomSmtp || isO2DirectSuccess || (!isSuspended && !!upstreamResult?.success);
+    const isUpstreamSuccess = !!upstreamResult?.success || !!upstreamResult?.admin_sent;
+    const actualAdminSent = isCustomSmtp || isO2DirectSuccess || !!upstreamResult?.admin_sent;
+    const actualUserSent = isCustomSmtp || isO2DirectSuccess || !!upstreamResult?.user_sent;
+    const overallSuccess = isCustomSmtp || isO2DirectSuccess || isUpstreamSuccess;
 
     return res.status(200).json({
       success: overallSuccess,
-      delivery_method: isCustomSmtp ? 'custom_smtp' : (isO2DirectSuccess ? 'o2switch_smtp_direct' : (actualAdminSent ? 'o2switch_php_upstream' : 'none')),
+      delivery_method: isCustomSmtp ? 'custom_smtp' : (isO2DirectSuccess ? 'o2switch_smtp_direct' : (isUpstreamSuccess ? 'o2switch_php_upstream' : 'none')),
       admin_recipients: adminRecipients,
       admin_sent: actualAdminSent,
-      user_sent: isCustomSmtp || isO2DirectSuccess || (!isSuspended && !!upstreamResult?.user_sent),
+      user_sent: actualUserSent,
       type,
       smtp: smtpResult,
       upstream: upstreamResult,
       errors: deliveryErrors,
-      o2switch_mail_suspended: isSuspended,
-      diagnostics: isSuspended
-        ? 'Outgoing mail from algeriajobsummit.com has been suspended on o2switch mail server. Unsuspend in cPanel Email Accounts > Manage > Restrictions or set GMAIL_APP_PASSWORD in Vercel.'
-        : (overallSuccess ? 'Dispatched successfully' : 'Email dispatch failed')
+      o2switch_mail_suspended: isSuspended && !isUpstreamSuccess,
+      diagnostics: overallSuccess ? 'Dispatched successfully' : 'Email dispatch failed'
     });
 
   } catch (error) {

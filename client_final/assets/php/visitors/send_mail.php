@@ -118,8 +118,14 @@ try {
 } catch (Exception $e) {
     $err = isset($mail) ? $mail->ErrorInfo : $e->getMessage();
     error_log('AJS visitor mail error: ' . $err);
-    // Ne pas bloquer la réponse JSON — l'inscription est déjà enregistrée
-    return;
+    if (isset($mail)) {
+        try {
+            $mail->isMail();
+            $mail->send();
+        } catch (Exception $e2) {
+            error_log('AJS visitor mail isMail error: ' . $mail->ErrorInfo);
+        }
+    }
 }
 
 // ----- Notification administrateur -----
@@ -137,4 +143,12 @@ try {
     $mailA->send();
 } catch (Exception $e) {
     error_log('AJS admin visitor notify: ' . (isset($mailA) ? $mailA->ErrorInfo : $e->getMessage()));
+    if (isset($mailA)) {
+        try {
+            $mailA->isMail();
+            $mailA->send();
+        } catch (Exception $e2) {
+            error_log('AJS admin visitor isMail error: ' . $mailA->ErrorInfo);
+        }
+    }
 }
