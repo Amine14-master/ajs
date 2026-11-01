@@ -6,6 +6,7 @@ import { Calendar, MapPin, Clock, ArrowRight, CheckCircle2, Sparkles } from 'luc
 import Button from '../components/Button';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
+import SetifGallery from '../components/SetifGallery';
 
 export default function AgendaPage() {
   const { t } = useTranslation();
@@ -36,31 +37,31 @@ export default function AgendaPage() {
   }, []);
 
   const upcomingEvent = {
-    title: t('agenda_page.event_oran_title', 'Algeria Job Summit – Édition Oran'),
-    date: t('agenda_page.event_oran_date', '10–12 janvier 2027'),
-    time: t('agenda_page.event_oran_time', '09:00 – 18:00'),
-    location: t('agenda_page.event_oran_loc', 'Centre des Conventions d\'Oran – CCO'),
-    description: t('agenda_page.event_oran_desc', 'Rejoignez-nous pour la prochaine édition majeure de l\'Algeria Job Summit à Oran. Un carrefour incontournable pour les opportunités professionnelles, l\'entrepreneuriat et l\'innovation dans l\'Ouest algérien.'),
+    title: t('agenda_page.event_oran_title', 'Algeria Job Summit â€“ Ã‰dition Oran'),
+    date: t('agenda_page.event_oran_date', '10â€“12 janvier 2027'),
+    time: t('agenda_page.event_oran_time', '09:00 â€“ 18:00'),
+    location: t('agenda_page.event_oran_loc', 'Centre des Conventions d\'Oran â€“ CCO'),
+    description: t('agenda_page.event_oran_desc', 'Rejoignez-nous pour la prochaine Ã©dition majeure de l\'Algeria Job Summit Ã  Oran. Un carrefour incontournable pour les opportunitÃ©s professionnelles, l\'entrepreneuriat et l\'innovation dans l\'Ouest algÃ©rien.'),
     highlights: [
       t('agenda_page.event_oran_h1', 'Espace d\'exposition avec plus de 100 entreprises et institutions'),
-      t('agenda_page.event_oran_h2', 'Cycle de conférences et panels animés par des experts'),
-      t('agenda_page.event_oran_h3', 'Ateliers de coaching CV et préparation aux entretiens'),
-      t('agenda_page.event_oran_h4', 'Espace networking VIP pour décideurs et recruteurs')
+      t('agenda_page.event_oran_h2', 'Cycle de confÃ©rences et panels animÃ©s par des experts'),
+      t('agenda_page.event_oran_h3', 'Ateliers de coaching CV et prÃ©paration aux entretiens'),
+      t('agenda_page.event_oran_h4', 'Espace networking VIP pour dÃ©cideurs et recruteurs')
     ]
   };
 
   const pastEvents = [
     {
-      title: t('agenda_page.event_past1_title', 'Algeria Job Summit – Édition Alger'),
-      date: t('agenda_page.event_past1_date', '12 – 14 Mai 2024'),
+      title: t('agenda_page.event_past1_title', 'Algeria Job Summit â€“ Ã‰dition Alger'),
+      date: t('agenda_page.event_past1_date', '12 â€“ 14 Mai 2024'),
       location: t('agenda_page.event_past1_loc', 'Safex, Alger'),
-      status: t('agenda_page.status_done', 'Terminé')
+      status: t('agenda_page.status_done', 'TerminÃ©')
     },
     {
       title: t('agenda_page.event_past2_title', 'AJS Tech & Innovation'),
       date: t('agenda_page.event_past2_date', 'Octobre 2023'),
-      location: t('agenda_page.event_past2_loc', 'Oran, Algérie'),
-      status: t('agenda_page.status_done', 'Terminé')
+      location: t('agenda_page.event_past2_loc', 'Oran, AlgÃ©rie'),
+      status: t('agenda_page.status_done', 'TerminÃ©')
     }
   ];
 
@@ -95,7 +96,7 @@ export default function AgendaPage() {
           </h1>
 
           <p className="text-lg md:text-xl text-slate-600 font-medium leading-relaxed max-w-2xl mx-auto">
-            {t('agenda_page.desc', 'Découvrez nos prochains événements et préparez-vous à transformer votre avenir professionnel avec l\'Algeria Job Summit.')}
+            {t('agenda_page.desc', 'DÃ©couvrez nos prochains Ã©vÃ©nements et prÃ©parez-vous Ã  transformer votre avenir professionnel avec l\'Algeria Job Summit.')}
           </p>
         </motion.div>
 
@@ -113,7 +114,7 @@ export default function AgendaPage() {
               <div>
                 <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-secondary-50 text-secondary-700 font-bold rounded-full text-xs uppercase tracking-wider mb-6 border border-secondary-200/80 shadow-xs">
                   <span className="w-2 h-2 rounded-full bg-secondary-500 animate-pulse" />
-                  {t('agenda_page.tag', 'Prochain Événement')}
+                  {t('agenda_page.tag', 'Prochain Ã‰vÃ©nement')}
                 </div>
                 
                 <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-4 tracking-tight leading-tight">
@@ -200,8 +201,8 @@ export default function AgendaPage() {
                               </div>
                               <div className="min-w-0 flex-1">
                                 <span className="text-white font-bold text-sm block leading-snug">{event.title}</span>
-                                {event.speaker && <span className="text-slate-300 text-xs font-medium block mt-1">🗣️ {event.speaker}</span>}
-                                {event.location && <span className="text-slate-400 text-xs font-medium block mt-0.5">📍 {event.location}</span>}
+                                {event.speaker && <span className="text-slate-300 text-xs font-medium block mt-1">ðŸ—£ï¸ {event.speaker}</span>}
+                                {event.location && <span className="text-slate-400 text-xs font-medium block mt-0.5">ðŸ“ {event.location}</span>}
                               </div>
                             </li>
                           ))}
@@ -239,7 +240,7 @@ export default function AgendaPage() {
             viewport={{ once: true }}
             className="text-3xl font-black text-slate-900 mb-12 text-center tracking-tight"
           >
-            {t('agenda_page.past_title', 'Événements Précédents')}
+            {t('agenda_page.past_title', 'Ã‰vÃ©nements PrÃ©cÃ©dents')}
           </motion.h3>
           
           <div className="relative border-l-4 border-sky-200 ml-6 md:ml-12 space-y-8 pb-8">
@@ -287,6 +288,8 @@ export default function AgendaPage() {
             </Link>
           </div>
         </div>
+        {/* Sétif 2026 Gallery */}
+        <SetifGallery />
 
       </div>
     </div>
