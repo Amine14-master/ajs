@@ -1,15 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import GlassCard from '../components/GlassCard';
 import Button from '../components/Button';
-import { Trophy, ArrowRight, Sparkles, Award } from 'lucide-react';
+import { Trophy, ArrowRight, Award, ExternalLink, Building2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { db } from '../firebase';
-import { ref, query, orderByChild, equalTo, get } from 'firebase/database';
+import { ref, onValue } from 'firebase/database';
 import { sanitizeUrl } from '../utils/sanitizeUrl';
+import { getOptimizedCloudinaryUrl } from '../utils/cloudinary';
 
-// Hardcoded sample sponsors
 const initialSponsors = [];
 
 const tierConfig = {
@@ -19,40 +18,80 @@ const tierConfig = {
 };
 
 const cardVariants = {
-  hidden: { opacity: 0, y: 30, scale: 0.9, filter: 'blur(4px)' },
+  hidden: { opacity: 0, y: 30, scale: 0.92, filter: 'blur(4px)' },
   visible: (i) => ({
     opacity: 1,
     y: 0,
     scale: 1,
     filter: 'blur(0px)',
     transition: {
-      delay: i * 0.07,
-      duration: 0.7,
+      delay: i * 0.05,
+      duration: 0.6,
       ease: [0.22, 1, 0.36, 1]
     }
   })
 };
+
+function SponsorLogo({ sponsor }) {
+  const [imgFailed, setImgFailed] = useState(false);
+  const name = sponsor.denomination || sponsor.companyName;
+  const rawLogo = sponsor.logo || sponsor.logo_url;
+  const logoUrl = rawLogo ? getOptimizedCloudinaryUrl(rawLogo, { width: 360, quality: 'auto' }) : '';
+
+  if (!logoUrl || imgFailed) {
+    const initials = (name || 'SP')
+      .split(' ')
+      .map(w => w[0])
+      .filter(Boolean)
+      .slice(0, 2)
+      .join('')
+      .toUpperCase();
+
+    return (
+      <div className="flex flex-col items-center justify-center p-3 text-center w-full h-full">
+        <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-black text-sm mb-1.5 shadow-xs">
+          {initials || <Building2 size={18} />}
+        </div>
+        <span className="font-extrabold text-slate-700 text-center text-xs line-clamp-2 leading-tight group-hover:text-accent-orange transition-colors duration-300">
+          {name}
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <div className="relative w-full h-full flex items-center justify-center p-3 md:p-4">
+      <img
+        loading="lazy"
+        src={logoUrl}
+        alt={name}
+        className="max-h-[82%] max-w-[85%] object-contain drop-shadow-xs transition-all duration-500 ease-out group-hover:scale-110 group-hover:drop-shadow-md"
+        onError={() => setImgFailed(true)}
+      />
+    </div>
+  );
+}
 
 export default function Sponsors({ limit }) {
   const { t } = useTranslation();
   const [sponsors, setSponsors] = useState(initialSponsors);
 
   useEffect(() => {
-    const fetchSponsors = async () => {
+    const sponsorsRef = ref(db, 'sponsors');
+    const unsubscribe = onValue(sponsorsRef, (snapshot) => {
       try {
-        const snapshot = await get(ref(db, 'sponsors'));
-        
         const fetchedSponsors = [];
         if (snapshot.exists()) {
           snapshot.forEach((childSnapshot) => {
             const val = childSnapshot.val();
             if (val.status === 'approved') {
-              fetchedSponsors.push(val);
+              fetchedSponsors.push({ id: childSnapshot.key, ...val });
             }
           });
         }
 
         if (fetchedSponsors.length > 0) {
+          fetchedSponsors.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
           const combined = [...fetchedSponsors, ...initialSponsors];
           const unique = Array.from(
             new Map(
@@ -64,9 +103,11 @@ export default function Sponsors({ limit }) {
       } catch (error) {
         console.error("Error fetching sponsors:", error);
       }
-    };
+    }, (error) => {
+      console.error("Error in sponsors listener:", error);
+    });
 
-    fetchSponsors();
+    return () => unsubscribe();
   }, []);
 
   const displayedSponsors = limit ? sponsors.slice(0, limit) : sponsors;
@@ -107,26 +148,27 @@ export default function Sponsors({ limit }) {
           {displayedSponsors.map((sponsor, idx) => {
             const tier = tierConfig[sponsor.tier] || tierConfig.Silver;
             return (
-              <motion.div key={idx} custom={idx} variants={cardVariants} className="w-[calc(50%-0.4rem)] sm:w-52">
-                <div className={`shimmer-card w-full h-32 sm:h-40 flex flex-col items-center justify-center p-3 sm:p-5 relative group rounded-2xl bg-white/80 backdrop-blur-xl border border-white/50 shadow-[0_8px_32px_rgba(0,0,0,0.04)] overflow-hidden transition-all duration-500 hover:-translate-y-3 hover:shadow-[0_25px_60px_rgba(0,0,0,0.08)]`}>
+              <motion.div key={sponsor.id || idx} custom={idx} variants={cardVariants} className="w-[calc(50%-0.4rem)] sm:w-52">
+                <div className={`w-full h-32 sm:h-40 flex flex-col items-center justify-center p-3 sm:p-5 relative group rounded-3xl bg-white/95 backdrop-blur-xl border border-slate-200/80 shadow-[0_8px_32px_rgba(0,0,0,0.04)] overflow-hidden transition-all duration-500 hover:-translate-y-3 hover:shadow-[0_25px_60px_rgba(245,158,11,0.15)] hover:border-amber-400/40`}>
                   {/* Gradient accent top */}
-                  <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${tier.gradient} opacity-60 group-hover:opacity-100 transition-opacity duration-500`} />
+                  <div className={`absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r ${tier.gradient} opacity-70 group-hover:opacity-100 transition-opacity duration-500`} />
                   
                   {sponsor.website ? (
-                    <a href={sanitizeUrl(sponsor.website)} target="_blank" rel="noopener noreferrer" className="w-full h-full flex items-center justify-center p-2">
-                      {sponsor.logo ? (
-                        <img loading="lazy" src={sponsor.logo} alt={sponsor.denomination || sponsor.companyName} className="max-h-[85%] max-w-[85%] object-contain group-hover:scale-110 transition-transform duration-500" />
-                      ) : (
-                        <span className="font-bold text-text-muted text-center group-hover:text-accent-orange transition-colors duration-300">{sponsor.denomination || sponsor.companyName}</span>
-                      )}
+                    <a 
+                      href={sanitizeUrl(sponsor.website)} 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      className="w-full h-full flex items-center justify-center relative"
+                      title={`${sponsor.denomination || sponsor.companyName} – Visiter le site`}
+                    >
+                      <SponsorLogo sponsor={sponsor} />
+                      <span className="absolute top-2 right-2 w-6 h-6 rounded-full bg-slate-100/80 text-slate-400 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <ExternalLink size={12} />
+                      </span>
                     </a>
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center p-2">
-                      {sponsor.logo ? (
-                        <img loading="lazy" src={sponsor.logo} alt={sponsor.denomination || sponsor.companyName} className="max-h-[85%] max-w-[85%] object-contain group-hover:scale-110 transition-transform duration-500" />
-                      ) : (
-                        <span className="font-bold text-text-muted text-center group-hover:text-accent-orange transition-colors duration-300">{sponsor.denomination || sponsor.companyName}</span>
-                      )}
+                    <div className="w-full h-full flex items-center justify-center">
+                      <SponsorLogo sponsor={sponsor} />
                     </div>
                   )}
                   

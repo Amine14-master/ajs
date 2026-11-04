@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Users, FileText, CheckCircle2, Mic, Calendar, MapPin, Loader2, Sparkles, Award, Send } from 'lucide-react';
-import { ref, push, serverTimestamp } from 'firebase/database';
+import { ref, push, serverTimestamp, set } from 'firebase/database';
 import { db as database } from '../firebase';
 import GlassCard from '../components/GlassCard';
 import { useTranslation } from 'react-i18next';
@@ -51,17 +51,11 @@ export default function BecomeSpeaker() {
       const speakersRef = ref(database, 'speakers');
       const newSpeakerRef = push(speakersRef);
       const generatedKey = newSpeakerRef.key || `SPK${Date.now()}`;
-      try {
-        const writePromise = set(newSpeakerRef, {
-          ...formData,
-          createdAt: serverTimestamp(),
-          status: 'pending' // pending, accepted, rejected
-        });
-        const timeoutWrite = new Promise((resolve) => setTimeout(resolve, 4000));
-        await Promise.race([writePromise, timeoutWrite]);
-      } catch (writeErr) {
-        console.warn("Firebase write queued for speaker:", writeErr);
-      }
+      await set(newSpeakerRef, {
+        ...formData,
+        createdAt: Date.now(),
+        status: 'pending' // pending, accepted, rejected
+      });
 
       const uniqueId = `AJS-SPK-${generatedKey.replace(/[^a-zA-Z0-9]/g, '').slice(-8).toUpperCase()}`;
 
