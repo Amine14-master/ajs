@@ -7,6 +7,7 @@ import { db as database } from '../firebase';
 import GlassCard from '../components/GlassCard';
 import { useTranslation } from 'react-i18next';
 import { sendRegistrationEmail } from '../utils/emailService';
+import { trackMetaEvent } from '../utils/metaPixel';
 
 export default function BecomeSpeaker() {
   const { t } = useTranslation();
@@ -84,6 +85,24 @@ export default function BecomeSpeaker() {
       }
 
       setSuccess(true);
+
+      // Meta Pixel + CAPI Conversion Tracking (Lead)
+      try {
+        trackMetaEvent('Lead', {
+          content_name: 'Speaker Candidature Application',
+          content_category: formData.thematique || 'Intervenant / Speaker',
+          status: 'completed'
+        }, {
+          email: formData.email,
+          phone: formData.phone,
+          firstName: formData.prenom,
+          lastName: formData.nom
+        }, {
+          eventId: `speaker_${uniqueId}`
+        });
+      } catch (metaErr) {
+        console.warn('[Meta Tracking] Speaker tracking error:', metaErr);
+      }
       setFormData({
         prenom: '', nom: '', email: '', phone: '', organisation: '', poste: '',
         format: '', thematique: '', titre: '', description: '',

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { createRateLimiter } from '../utils/validation';
 import { sendRegistrationEmail } from '../utils/emailService';
+import { trackMetaEvent } from '../utils/metaPixel';
 import { db } from '../firebase';
 import { ref as dbRef, push, set } from 'firebase/database';
 
@@ -224,6 +225,41 @@ export default function RegisterExhibitor({ defaultType = 'exhibitor', defaultPa
         source: source
       });
       setIsSuccess(true);
+
+      // Meta Pixel + CAPI Conversion Tracking (CompleteRegistration & Lead)
+      try {
+        const isSponsor = formData.type === 'sponsor';
+        trackMetaEvent('CompleteRegistration', {
+          content_name: isSponsor ? 'Sponsor Registration' : 'Exhibitor Registration',
+          content_category: formData.pack || 'Exhibitor Pack',
+          status: 'completed',
+          currency: 'DZD',
+          value: 0
+        }, {
+          email: formData.email,
+          phone: formData.phone,
+          firstName: formData.prenom,
+          lastName: formData.nom,
+          city: formData.wilaya
+        }, {
+          eventId: `reg_${uniqueId}`
+        });
+
+        trackMetaEvent('Lead', {
+          content_name: isSponsor ? 'Sponsor Lead' : 'Exhibitor Lead',
+          content_category: formData.denomination || formData.secteur_activite || 'Exhibitor'
+        }, {
+          email: formData.email,
+          phone: formData.phone,
+          firstName: formData.prenom,
+          lastName: formData.nom,
+          city: formData.wilaya
+        }, {
+          eventId: `lead_${uniqueId}`
+        });
+      } catch (metaErr) {
+        console.warn('[Meta Tracking] Exhibitor tracking error:', metaErr);
+      }
     } catch (error) {
       console.error("Error adding document: ", error);
       alert("Une erreur s'est produite lors de l'inscription.");

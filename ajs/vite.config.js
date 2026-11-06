@@ -3,13 +3,60 @@ import react from '@vitejs/plugin-react'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    {
+      name: 'meta-capi-local-dev',
+      configureServer(server) {
+        server.middlewares.use(async (req, res, next) => {
+          if (req.url && req.url.startsWith('/api/meta-capi')) {
+            try {
+              const { default: handler } = await import('./api/meta-capi.js');
+              let body = '';
+              req.on('data', (chunk) => { body += chunk; });
+              req.on('end', async () => {
+                try {
+                  req.body = body ? JSON.parse(body) : {};
+                } catch {
+                  req.body = {};
+                }
+                res.status = (code) => {
+                  res.statusCode = code;
+                  return res;
+                };
+                res.json = (data) => {
+                  res.setHeader('Content-Type', 'application/json');
+                  res.end(JSON.stringify(data));
+                  return res;
+                };
+                await handler(req, res);
+              });
+            } catch (err) {
+              console.error('[Vite Local Dev] Meta CAPI handler error:', err);
+              next();
+            }
+            return;
+          }
+          next();
+        });
+      }
+    }
+  ],
+  define: {
+    'process.env.META_PIXEL_ID': JSON.stringify(process.env.META_PIXEL_ID || '2218440338719998'),
+    'import.meta.env.VITE_META_PIXEL_ID': JSON.stringify(process.env.META_PIXEL_ID || process.env.VITE_META_PIXEL_ID || '2218440338719998')
+  },
   server: {
     proxy: {
       '/api': {
         target: 'http://api.algeriajobsummit.com',
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api/, ''),
+        bypass: (req) => {
+          if (req.url && req.url.startsWith('/api/meta-capi')) {
+            return req.url;
+          }
+        },
         configure: (proxy) => {
           proxy.on('proxyReq', (proxyReq) => {
             // Strip browser fingerprint so Tiger Protect doesn't challenge

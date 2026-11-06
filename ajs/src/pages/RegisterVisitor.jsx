@@ -10,6 +10,7 @@ import { toPng } from 'html-to-image';
 import { jsPDF } from "jspdf";
 import { validateVisitorForm, createRateLimiter } from '../utils/validation';
 import { sendRegistrationEmail } from '../utils/emailService';
+import { trackMetaEvent } from '../utils/metaPixel';
 
 const WILAYAS = [
   "Adrar", "Chlef", "Laghouat", "Oum El Bouaghi", "Batna", "Béjaïa", "Biskra", "Béchar", "Blida", "Bouira",
@@ -236,6 +237,39 @@ export default function RegisterVisitor() {
         source: source
       });
       setIsSuccess(true);
+
+      // Meta Pixel + CAPI Conversion Tracking (CompleteRegistration & Lead)
+      try {
+        trackMetaEvent('CompleteRegistration', {
+          content_name: 'Visitor Registration',
+          status: 'completed',
+          currency: 'DZD',
+          value: 0
+        }, {
+          email: validation.sanitized.email,
+          phone: formData.phone,
+          firstName: formData.prenom,
+          lastName: formData.nom,
+          city: formData.wilaya
+        }, {
+          eventId: `reg_${uniqueId}`
+        });
+
+        trackMetaEvent('Lead', {
+          content_name: 'Visitor Lead',
+          content_category: formData.fonction || 'Visitor'
+        }, {
+          email: validation.sanitized.email,
+          phone: formData.phone,
+          firstName: formData.prenom,
+          lastName: formData.nom,
+          city: formData.wilaya
+        }, {
+          eventId: `lead_${uniqueId}`
+        });
+      } catch (metaErr) {
+        console.warn('[Meta Tracking] Visitor tracking error:', metaErr);
+      }
     } catch (error) {
       console.error("Error adding visitor document: ", error);
       setError(t('register_visitor.form.error', "Une erreur s'est produite lors de l'inscription."));

@@ -5,6 +5,7 @@ import Footer from './components/Footer';
 import PopupModal from './components/PopupModal';
 import FloatingSocialBar from './components/FloatingSocialBar';
 import { Analytics } from '@vercel/analytics/react';
+import { initMetaPixel, trackPageView, trackMetaEvent } from './utils/metaPixel';
 
 import Home from './pages/Home';
 
@@ -27,7 +28,60 @@ function SourceTracker() {
       sessionStorage.setItem('ajs_source', source.toLowerCase());
     }
   }, [location]);
+}
 
+function MetaPixelTracker() {
+  const location = useLocation();
+
+  // Initialize Meta Pixel only once on application mount
+  React.useEffect(() => {
+    initMetaPixel();
+  }, []);
+
+  // Track PageView & high-intent ViewContent on React Router navigation
+  React.useEffect(() => {
+    trackPageView(window.location.href);
+
+    const path = location.pathname;
+    if (path === '/exposants') {
+      trackMetaEvent('ViewContent', {
+        content_name: 'Exposants & Entreprises',
+        content_category: 'Exhibitors'
+      });
+    } else if (path === '/sponsors') {
+      trackMetaEvent('ViewContent', {
+        content_name: 'Sponsors Officiels',
+        content_category: 'Sponsors'
+      });
+    } else if (path === '/agenda') {
+      trackMetaEvent('ViewContent', {
+        content_name: 'Programme & Agenda des Conférences',
+        content_category: 'Agenda'
+      });
+    } else if (path === '/archive') {
+      trackMetaEvent('ViewContent', {
+        content_name: 'Archives & Galerie 3D Sétif',
+        content_category: 'Archive'
+      });
+    } else if (path === '/register/visitor') {
+      trackMetaEvent('ViewContent', {
+        content_name: 'Page Inscription Visiteur',
+        content_category: 'Registration'
+      });
+    } else if (path === '/register/exhibitor') {
+      trackMetaEvent('ViewContent', {
+        content_name: 'Page Inscription Exposant & Sponsor',
+        content_category: 'Registration'
+      });
+    } else if (path === '/become-speaker') {
+      trackMetaEvent('ViewContent', {
+        content_name: 'Page Candidature Speaker',
+        content_category: 'Speaker'
+      });
+    }
+  }, [location.pathname, location.search]);
+
+  return null;
 }
 
 function GlobalInteractivity() {
@@ -87,6 +141,7 @@ function App() {
   return (
     <Router>
       <SourceTracker />
+      <MetaPixelTracker />
       <GlobalInteractivity />
       <div className="min-h-screen bg-bg-main text-text-main flex flex-col font-sans selection:bg-primary-500/30 overflow-x-hidden w-full relative">
         <Navbar />

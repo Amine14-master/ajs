@@ -7,6 +7,7 @@ import { createRateLimiter } from '../utils/validation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { db } from '../firebase';
 import { ref, push, serverTimestamp } from 'firebase/database';
+import { trackMetaEvent } from '../utils/metaPixel';
 
 export default function Contact() {
   const { t } = useTranslation();
@@ -39,6 +40,26 @@ export default function Contact() {
       ]);
       
       setIsSuccess(true);
+
+      // Meta Pixel + CAPI Conversion Tracking (Contact)
+      try {
+        const nameParts = (messageData.name || '').trim().split(' ');
+        const firstName = nameParts[0] || '';
+        const lastName = nameParts.slice(1).join(' ') || '';
+        
+        trackMetaEvent('Contact', {
+          content_name: 'Contact Form Message',
+          content_category: messageData.subject || 'General Inquiry',
+          status: 'sent'
+        }, {
+          email: messageData.email,
+          phone: messageData.phone,
+          firstName,
+          lastName
+        });
+      } catch (metaErr) {
+        console.warn('[Meta Tracking] Contact tracking error:', metaErr);
+      }
       e.target.reset();
       setTimeout(() => setIsSuccess(false), 5000);
     } catch (err) {
