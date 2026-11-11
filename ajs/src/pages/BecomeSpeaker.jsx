@@ -52,11 +52,41 @@ export default function BecomeSpeaker() {
       const speakersRef = ref(database, 'speakers');
       const newSpeakerRef = push(speakersRef);
       const generatedKey = newSpeakerRef.key || `SPK${Date.now()}`;
-      await set(newSpeakerRef, {
+      const speakerPayload = {
         ...formData,
         createdAt: Date.now(),
-        status: 'pending' // pending, accepted, rejected
-      });
+        status: 'pending',
+        source: sessionStorage.getItem('ajs_source') || 'Site Web'
+      };
+
+      let writeConfirmed = false;
+      try {
+        const clientWrite = set(newSpeakerRef, speakerPayload).then(() => { writeConfirmed = true; });
+        const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 1500));
+        await Promise.race([clientWrite, timeoutPromise]);
+      } catch (clientErr) {
+        console.warn("Client RTDB write slow or blocked, triggering HTTPS REST fallback:", clientErr.message);
+      }
+
+      if (!writeConfirmed) {
+        try {
+          const srvRes = await fetch('/api/register-lead', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              type: 'speaker',
+              id: generatedKey,
+              data: speakerPayload,
+              source: sessionStorage.getItem('ajs_source') || 'Site Web'
+            })
+          });
+          if (srvRes.ok) {
+            writeConfirmed = true;
+          }
+        } catch (srvErr) {
+          console.error("Resilient server speaker registration failed:", srvErr);
+        }
+      }
 
       const uniqueId = `AJS-SPK-${generatedKey.replace(/[^a-zA-Z0-9]/g, '').slice(-8).toUpperCase()}`;
 

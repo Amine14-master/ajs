@@ -212,17 +212,40 @@ export default function RegisterVisitor() {
       const generatedKey = newVisitorRef.key || `VIS${Date.now()}`;
       const uniqueId = `AJS-VIS-${generatedKey.replace(/[^a-zA-Z0-9]/g, '').slice(-8).toUpperCase()}`;
 
-      // Write to Firebase with non-blocking race (max 3.5s)
+      // Guaranteed resilient write:
+      let writeConfirmed = false;
+      const visitorPayload = {
+        ...validation.sanitized,
+        source: source,
+        createdAt: Date.now()
+      };
+
       try {
-        const writePromise = set(newVisitorRef, {
-          ...validation.sanitized,
-          source: source,
-          createdAt: Date.now()
-        });
-        const timeoutWrite = new Promise((resolve) => setTimeout(resolve, 3500));
-        await Promise.race([writePromise, timeoutWrite]);
+        const clientWrite = set(newVisitorRef, visitorPayload).then(() => { writeConfirmed = true; });
+        const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 1500));
+        await Promise.race([clientWrite, timeoutPromise]);
       } catch (writeErr) {
-        console.warn("Firebase RTDB write queued:", writeErr);
+        console.warn("Client RTDB write slow or blocked, triggering HTTPS REST fallback:", writeErr.message);
+      }
+
+      if (!writeConfirmed) {
+        try {
+          const srvRes = await fetch('/api/register-lead', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              type: 'visitor',
+              id: generatedKey,
+              data: visitorPayload,
+              source
+            })
+          });
+          if (srvRes.ok) {
+            writeConfirmed = true;
+          }
+        } catch (srvErr) {
+          console.error("Resilient server visitor registration failed:", srvErr);
+        }
       }
 
       setSuccessData({

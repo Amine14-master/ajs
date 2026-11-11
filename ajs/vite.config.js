@@ -37,6 +37,34 @@ export default defineConfig({
             }
             return;
           }
+          if (req.url && req.url.startsWith('/api/register-lead')) {
+            try {
+              const { default: handler } = await import('./api/register-lead.js');
+              let body = '';
+              req.on('data', (chunk) => { body += chunk; });
+              req.on('end', async () => {
+                try {
+                  req.body = body ? JSON.parse(body) : {};
+                } catch {
+                  req.body = {};
+                }
+                res.status = (code) => {
+                  res.statusCode = code;
+                  return res;
+                };
+                res.json = (data) => {
+                  res.setHeader('Content-Type', 'application/json');
+                  res.end(JSON.stringify(data));
+                  return res;
+                };
+                await handler(req, res);
+              });
+            } catch (err) {
+              console.error('[Vite Local Dev] Register Lead handler error:', err);
+              next();
+            }
+            return;
+          }
           next();
         });
       }
@@ -53,7 +81,11 @@ export default defineConfig({
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api/, ''),
         bypass: (req) => {
-          if (req.url && req.url.startsWith('/api/meta-capi')) {
+          if (req.url && (
+            req.url.startsWith('/api/meta-capi') ||
+            req.url.startsWith('/api/register-lead') ||
+            req.url.startsWith('/api/meta-leadgen-webhook')
+          )) {
             return req.url;
           }
         },

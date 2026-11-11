@@ -183,23 +183,49 @@ export default function RegisterExhibitor({ defaultType = 'exhibitor', defaultPa
       const refPath = dbRef(db, collectionName);
       const newDocRef = push(refPath);
       
-      // Write to Firebase with non-blocking race (max 4s)
-      try {
-        const writePromise = set(newDocRef, {
-          ...formData,
-          logo: logoUrl,
-          status: 'pending',
-          source: source,
-          createdAt: Date.now()
-        });
-        const timeoutWrite = new Promise((resolve) => setTimeout(resolve, 4000));
-        await Promise.race([writePromise, timeoutWrite]);
-      } catch (writeErr) {
-        console.warn("Firebase RTDB write queued for exhibitor:", writeErr);
-      }
-
+      // Guaranteed resilient write:
+      // Try client SDK with a 1.5s timeout. If client SDK doesn't confirm in 1.5s (very common
+      // in Facebook / Instagram In-App WebViews due to WebSocket blocks), fallback immediately
+      // to our HTTPS serverless endpoint /api/register-lead which writes directly to Firebase RTDB.
       const generatedKey = newDocRef.key || `DOC${Date.now()}`;
       const uniqueId = `AJS-${formData.type === 'sponsor' ? 'SPO' : 'EXH'}-${generatedKey.replace(/[^a-zA-Z0-9]/g, '').slice(-8).toUpperCase()}`;
+
+      const payload = {
+        ...formData,
+        logo: logoUrl,
+        status: 'pending',
+        source: source,
+        createdAt: Date.now()
+      };
+
+      let writeConfirmed = false;
+      try {
+        const clientWrite = set(newDocRef, payload).then(() => { writeConfirmed = true; });
+        const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 1500));
+        await Promise.race([clientWrite, timeoutPromise]);
+      } catch (clientErr) {
+        console.warn('Client RTDB write slow or blocked, triggering HTTPS REST fallback:', clientErr.message);
+      }
+
+      if (!writeConfirmed) {
+        try {
+          const srvRes = await fetch('/api/register-lead', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              type: formData.type,
+              id: generatedKey,
+              data: payload,
+              source
+            })
+          });
+          if (srvRes.ok) {
+            writeConfirmed = true;
+          }
+        } catch (srvErr) {
+          console.error('Resilient server lead registration failed:', srvErr);
+        }
+      }
 
       // Email sending is now handled in the useEffect after badge generation
 
