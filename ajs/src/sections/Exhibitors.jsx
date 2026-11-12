@@ -180,18 +180,25 @@ export default function Exhibitors({ limit }) {
                     href={sanitizeUrl(ex.website)} 
                     target="_blank" 
                     rel="noopener noreferrer" 
-                    className="w-full h-full flex items-center justify-center relative"
-                    title={`${ex.denomination || ex.companyName} – Visiter le site`}
+                    className="w-full h-full flex items-center justify-center relative cursor-pointer"
+                    title={`${ex.denomination || ex.companyName} – Visiter le site officiel`}
                   >
                     <ExhibitorLogo ex={ex} />
-                    <span className="absolute top-2 right-2 w-6 h-6 rounded-full bg-slate-100/80 text-slate-400 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <span className="absolute top-2 right-2 w-6 h-6 rounded-full bg-slate-100/90 text-slate-500 shadow-xs flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:scale-110">
                       <ExternalLink size={12} />
                     </span>
                   </a>
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center">
+                  <Link 
+                    to="/exposants"
+                    className="w-full h-full flex items-center justify-center relative cursor-pointer"
+                    title={`${ex.denomination || ex.companyName} – Découvrir l'exposant`}
+                  >
                     <ExhibitorLogo ex={ex} />
-                  </div>
+                    <span className="absolute top-2 right-2 w-6 h-6 rounded-full bg-slate-100/90 text-slate-500 shadow-xs flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:scale-110">
+                      <ArrowRight size={12} />
+                    </span>
+                  </Link>
                 )}
               </div>
             </motion.div>
