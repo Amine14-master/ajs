@@ -61,7 +61,7 @@ const PopupModal = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={handleClose}
-            className="fixed inset-0 bg-slate-950/75 backdrop-blur-md cursor-pointer"
+            className="fixed inset-0 bg-slate-900/60 backdrop-blur-md cursor-pointer"
             aria-label="Fermer la fenêtre modale"
           />
 
@@ -74,40 +74,47 @@ const PopupModal = () => {
             className="relative w-full max-w-4xl lg:max-w-5xl z-10 my-auto py-2"
           >
             {/* The Main Container */}
-            <div className="relative bg-white rounded-3xl sm:rounded-[2.25rem] shadow-[0_25px_80px_rgba(0,0,0,0.4)] overflow-hidden max-h-[92dvh] sm:max-h-[90vh] md:max-h-none flex flex-col border border-slate-200/80">
+            <div className="relative bg-white rounded-3xl sm:rounded-[2.25rem] shadow-[0_25px_80px_rgba(0,0,0,0.25)] overflow-hidden max-h-[92dvh] sm:max-h-[90vh] md:max-h-none flex flex-col border border-slate-200/80">
               
-              {/* Close Button - Fixed at top-right */}
-              <button
-                onClick={handleClose}
-                className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 z-50 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-white/20 hover:bg-white/30 active:scale-95 text-white backdrop-blur-md transition-all shadow-xs border border-white/20 focus:outline-none focus:ring-2 focus:ring-white/50 cursor-pointer"
-                aria-label="Fermer la fenêtre"
-              >
-                <X className="h-4 w-4 sm:h-5 sm:w-5" />
-              </button>
-
-              {/* Top Banner with Event Info */}
-              <div className="bg-slate-950 text-white px-5 sm:px-8 py-3 sm:py-3.5 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 shrink-0">
-                <div className="flex items-center gap-2.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-orange-400 animate-pulse" />
-                  <span className="font-black text-xs sm:text-sm tracking-wide uppercase text-white">
-                    Algeria Job Summit 2027
-                  </span>
-                  <span className="hidden sm:inline text-white/30">|</span>
-                  <span className="hidden sm:inline text-xs text-white/70 font-medium">
-                    21ᵉ Édition Nationale
-                  </span>
+              {/* TOP HEADER - Elegant Brand Dual-Toned (Adequate non-black colors) */}
+              <div className="relative bg-gradient-to-r from-orange-50/80 via-white to-primary-50/80 border-b border-slate-200/80 px-4 sm:px-6 py-3 sm:py-3.5 flex items-center justify-between gap-3 shrink-0">
+                <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                  <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-orange-500 via-amber-500 to-primary-600 p-[2px] shadow-xs shrink-0">
+                    <div className="w-full h-full bg-white rounded-[10px] sm:rounded-[14px] flex items-center justify-center">
+                      <Sparkles className="w-4 h-4 text-primary-600" />
+                    </div>
+                  </div>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <h2 className="text-xs sm:text-sm font-black text-slate-900 tracking-tight leading-tight uppercase truncate">
+                        Algeria Job Summit 2027
+                      </h2>
+                      <span className="hidden sm:inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-primary-100 text-primary-700 shrink-0">
+                        CCO Oran
+                      </span>
+                    </div>
+                    <p className="text-[11px] sm:text-xs text-slate-500 font-medium flex items-center gap-2 mt-0.5">
+                      <span className="flex items-center gap-1 font-semibold text-slate-700 shrink-0">
+                        <CalendarDays className="w-3.5 h-3.5 text-orange-500" />
+                        10 – 12 Janvier 2027
+                      </span>
+                      <span className="hidden md:inline text-slate-300">•</span>
+                      <span className="hidden md:flex items-center gap-1 text-slate-600 truncate">
+                        <MapPin className="w-3.5 h-3.5 text-primary-600" />
+                        Centre des Conventions (CCO) Oran
+                      </span>
+                    </p>
+                  </div>
                 </div>
 
-                <div className="flex items-center gap-4 text-[11px] sm:text-xs text-white/70 pr-8 sm:pr-10">
-                  <span className="flex items-center gap-1.5 font-semibold text-white/90">
-                    <CalendarDays className="w-3.5 h-3.5 text-orange-400" />
-                    10 – 12 Janvier 2027
-                  </span>
-                  <span className="hidden md:flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-sky-400" />
-                    Centre des Conventions (CCO) Oran
-                  </span>
-                </div>
+                {/* Close Button */}
+                <button
+                  onClick={handleClose}
+                  className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-white hover:bg-slate-100 active:scale-95 text-slate-500 hover:text-slate-800 transition-all shadow-xs border border-slate-200/80 cursor-pointer shrink-0"
+                  aria-label="Fermer la fenêtre"
+                >
+                  <X className="h-4 w-4 sm:h-5 sm:w-5" />
+                </button>
               </div>
 
               {/* Scrollable Body on Mobile */}
@@ -142,29 +149,29 @@ const PopupModal = () => {
                           <Users className="w-3.5 h-3.5" />
                           Visiteur · Candidat
                         </span>
-                        <span className="text-[11px] sm:text-xs font-black text-orange-600 bg-orange-100/80 px-2.5 py-0.5 rounded-full border border-orange-200">
+                        <span className="text-[11px] sm:text-xs font-black text-orange-700 bg-orange-100/80 px-2.5 py-0.5 rounded-full border border-orange-200">
                           100% GRATUIT
                         </span>
                       </div>
 
                       {/* Card Title */}
                       <h3 className="text-xl sm:text-2xl font-black text-slate-900 leading-tight mb-2">
-                        Vous cherchez un emploi ou une formation ?
+                        Vous cherchez un emploi ou une opportunité ?
                       </h3>
 
                       {/* Punchy Benefits */}
                       <ul className="space-y-2 sm:space-y-2.5 my-4 sm:my-5 text-xs sm:text-sm text-slate-600 font-medium">
                         <li className="flex items-start gap-2">
                           <CheckCircle2 className="w-4 h-4 text-orange-500 shrink-0 mt-0.5" />
-                          <span>Rencontrez <strong className="text-slate-900 font-bold">80+ entreprises</strong> leaders qui recrutent</span>
+                          <span>Accès gratuit aux <strong className="text-slate-900 font-bold">150+ stands</strong> recruteurs</span>
                         </li>
                         <li className="flex items-start gap-2">
                           <CheckCircle2 className="w-4 h-4 text-orange-500 shrink-0 mt-0.5" />
-                          <span>Accès aux conférences, ateliers RH et coaching CV</span>
+                          <span>Entretiens d'embauche et dépôts de CV directs</span>
                         </li>
                         <li className="flex items-start gap-2">
                           <CheckCircle2 className="w-4 h-4 text-orange-500 shrink-0 mt-0.5" />
-                          <span>Générez votre <strong className="text-slate-900 font-bold">Badge QR officiel</strong> instantanément</span>
+                          <span>Ateliers de coaching, conférences & networking</span>
                         </li>
                       </ul>
                     </div>
@@ -174,26 +181,26 @@ const PopupModal = () => {
                       <Link
                         to="/register/visitor"
                         onClick={handleClose}
-                        className="group/btn relative w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 sm:py-4 text-sm sm:text-base font-extrabold text-white bg-gradient-to-r from-orange-500 via-orange-600 to-amber-600 hover:from-orange-600 hover:to-amber-700 rounded-xl sm:rounded-2xl shadow-md shadow-orange-500/25 hover:shadow-lg hover:shadow-orange-500/35 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
+                        className="group/btn relative w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 sm:py-4 text-sm sm:text-base font-extrabold text-white bg-gradient-to-r from-orange-500 via-secondary-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 rounded-xl sm:rounded-2xl shadow-md shadow-orange-500/25 hover:shadow-lg hover:shadow-orange-500/35 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
                       >
-                        <Ticket className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 group-hover/btn:rotate-12 transition-transform duration-300" />
-                        <span>Obtenir mon Badge Visiteur</span>
+                        <Ticket className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 group-hover/btn:scale-110 transition-transform duration-300" />
+                        <span>Obtenir mon Badge Gratuit</span>
                         <ArrowRight className="w-4 h-4 shrink-0 group-hover/btn:translate-x-1 transition-transform duration-300" />
                       </Link>
                       <p className="text-[10px] sm:text-[11px] text-center text-slate-400 font-semibold mt-2">
-                        Accès libre aux 3 jours du salon
+                        Badge nominatif instantané avec QR Code
                       </p>
                     </div>
 
                   </div>
 
                   {/* ========================================================
-                      BLUE SIDE: EXPOSANT & RECRUTEUR
+                      BLUE SIDE: EXPOSANT & ENTREPRISE
                       ======================================================== */}
-                  <div className="group relative rounded-2xl sm:rounded-[1.75rem] p-5 sm:p-6 lg:p-7 bg-gradient-to-b from-sky-50/90 via-white to-sky-50/40 border-2 border-primary-200/90 hover:border-primary-500 transition-all duration-300 hover:shadow-xl hover:shadow-primary-500/10 flex flex-col justify-between overflow-hidden">
+                  <div className="group relative rounded-2xl sm:rounded-[1.75rem] p-5 sm:p-6 lg:p-7 bg-gradient-to-b from-sky-50/90 via-white to-primary-50/40 border-2 border-primary-200/90 hover:border-primary-400 transition-all duration-300 hover:shadow-xl hover:shadow-primary-500/10 flex flex-col justify-between overflow-hidden">
                     
                     {/* Decorative Ambient Background Glow */}
-                    <div className="absolute top-0 right-0 w-44 h-44 bg-gradient-to-bl from-primary-200/50 to-transparent rounded-full blur-2xl pointer-events-none group-hover:scale-110 transition-transform duration-500" />
+                    <div className="absolute top-0 right-0 w-44 h-44 bg-gradient-to-bl from-sky-200/50 to-transparent rounded-full blur-2xl pointer-events-none group-hover:scale-110 transition-transform duration-500" />
                     <div className="absolute -bottom-8 -left-8 w-36 h-36 bg-blue-100/60 rounded-full blur-2xl pointer-events-none" />
 
                     <div className="relative z-10">
