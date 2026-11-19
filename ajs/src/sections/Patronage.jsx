@@ -104,29 +104,29 @@ export default function Patronage() {
                   className="block cursor-pointer"
                   title={`${patron.name} – Visiter le site officiel`}
                 >
-                  <div className="relative w-full sm:w-72 md:w-80 h-36 sm:h-40 md:h-44 flex items-center justify-center p-6 bg-white/95 backdrop-blur-xl rounded-3xl border border-slate-200/80 shadow-[0_8px_30px_rgba(0,0,0,0.04)] transition-all duration-500 group-hover:shadow-[0_20px_50px_rgba(14,165,233,0.12)] group-hover:-translate-y-2 group-hover:border-primary-500/30 overflow-hidden">
+                  <div className="relative w-full sm:w-80 md:w-88 h-40 sm:h-44 md:h-48 flex items-center justify-center p-6 bg-white/95 backdrop-blur-xl rounded-[1.75rem] border border-slate-200/90 shadow-[0_8px_30px_rgba(0,0,0,0.04)] transition-all duration-500 group-hover:shadow-[0_22px_50px_rgba(14,165,233,0.15)] group-hover:-translate-y-2 group-hover:border-primary-400 overflow-hidden">
                     {/* Gradient top accent on hover */}
-                    <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary-500 via-secondary-500 to-amber-500 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                    <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-primary-500 via-secondary-500 to-amber-500 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                     
                     <img 
                       loading="lazy" 
                       src={patron.logo} 
                       alt={patron.name} 
-                      className="max-h-[82%] max-w-[85%] object-contain filter drop-shadow-xs group-hover:scale-105 transition-all duration-500" 
+                      className="max-h-[88%] max-w-[88%] object-contain filter drop-shadow-xs group-hover:scale-108 transition-all duration-500" 
                     />
                     
-                    <span className="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-slate-100/90 text-slate-400 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:scale-110 shadow-xs">
+                    <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-slate-100/90 text-slate-400 group-hover:text-primary-600 group-hover:bg-primary-50 border border-slate-200/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:scale-110 shadow-xs">
                       <ExternalLink size={14} />
                     </span>
                   </div>
                 </a>
               ) : (
-                <div className="relative w-full sm:w-72 md:w-80 h-36 sm:h-40 md:h-44 flex items-center justify-center p-6 bg-white/95 backdrop-blur-xl rounded-3xl border border-slate-200/80 shadow-[0_8px_30px_rgba(0,0,0,0.04)]">
+                <div className="relative w-full sm:w-80 md:w-88 h-40 sm:h-44 md:h-48 flex items-center justify-center p-6 bg-white/95 backdrop-blur-xl rounded-[1.75rem] border border-slate-200/90 shadow-[0_8px_30px_rgba(0,0,0,0.04)]">
                   <img 
                     loading="lazy" 
                     src={patron.logo} 
                     alt={patron.name} 
-                    className="max-h-[82%] max-w-[85%] object-contain filter drop-shadow-xs transition-all duration-500" 
+                    className="max-h-[88%] max-w-[88%] object-contain filter drop-shadow-xs transition-all duration-500" 
                   />
                 </div>
               )}
