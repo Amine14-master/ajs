@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import Button from '../components/Button';
-import { Trophy, ArrowRight, Award, ExternalLink, Building2, Sparkles } from 'lucide-react';
+import { Trophy, ArrowRight, ArrowUpRight, ChevronRight, Award, Building2, Sparkles } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { db } from '../firebase';
 import { ref, onValue } from 'firebase/database';
@@ -12,13 +12,37 @@ import { getOptimizedCloudinaryUrl } from '../utils/cloudinary';
 const initialSponsors = [];
 
 const tierConfig = {
-  Platinum: { gradient: 'from-indigo-500 via-purple-500 to-pink-500', bg: 'bg-gradient-to-br from-indigo-50 to-purple-50', shadow: 'shadow-indigo-500/10' },
-  Gold: { gradient: 'from-amber-400 via-yellow-400 to-orange-400', bg: 'bg-gradient-to-br from-amber-50 to-orange-50', shadow: 'shadow-amber-500/10' },
-  Silver: { gradient: 'from-slate-400 via-gray-400 to-slate-500', bg: 'bg-gradient-to-br from-slate-50 to-gray-50', shadow: 'shadow-slate-500/10' }
+  Platinum: { 
+    label: 'Sponsor Platinum',
+    gradient: 'from-indigo-500 via-purple-500 to-pink-500', 
+    badgeBg: 'bg-indigo-50 text-indigo-700 border-indigo-200/80',
+    dotColor: 'bg-indigo-500',
+    glow: 'from-indigo-500/25 via-purple-400/20 to-pink-500/25',
+    hoverBorder: 'group-hover:from-indigo-500 group-hover:via-purple-400 group-hover:to-pink-500',
+    accentText: 'text-indigo-600'
+  },
+  Gold: { 
+    label: 'Sponsor Gold',
+    gradient: 'from-amber-400 via-yellow-400 to-orange-400', 
+    badgeBg: 'bg-amber-50 text-amber-800 border-amber-200/80',
+    dotColor: 'bg-amber-500',
+    glow: 'from-amber-500/25 via-yellow-400/20 to-orange-500/25',
+    hoverBorder: 'group-hover:from-amber-500 group-hover:via-yellow-400 group-hover:to-orange-500',
+    accentText: 'text-amber-600'
+  },
+  Silver: { 
+    label: 'Sponsor Silver',
+    gradient: 'from-slate-400 via-gray-400 to-slate-500', 
+    badgeBg: 'bg-slate-100 text-slate-700 border-slate-200/80',
+    dotColor: 'bg-slate-400',
+    glow: 'from-slate-400/25 via-gray-300/20 to-slate-500/25',
+    hoverBorder: 'group-hover:from-slate-400 group-hover:via-gray-400 group-hover:to-slate-600',
+    accentText: 'text-slate-600'
+  }
 };
 
 const cardVariants = {
-  hidden: { opacity: 0, y: 30, scale: 0.92, filter: 'blur(4px)' },
+  hidden: { opacity: 0, y: 30, scale: 0.94, filter: 'blur(4px)' },
   visible: (i) => ({
     opacity: 1,
     y: 0,
@@ -52,7 +76,7 @@ function SponsorLogo({ sponsor }) {
         <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center font-black text-base mb-2 shadow-xs">
           {initials || <Building2 size={22} />}
         </div>
-        <span className="font-extrabold text-slate-800 text-center text-xs sm:text-sm line-clamp-2 leading-tight group-hover:text-accent-orange transition-colors duration-300">
+        <span className="font-extrabold text-slate-800 text-center text-xs sm:text-sm line-clamp-2 leading-tight group-hover:text-amber-600 transition-colors duration-300">
           {name}
         </span>
       </div>
@@ -60,12 +84,12 @@ function SponsorLogo({ sponsor }) {
   }
 
   return (
-    <div className="relative w-full h-full flex items-center justify-center p-3 sm:p-4">
+    <div className="relative w-full h-full flex items-center justify-center">
       <img
         loading="lazy"
         src={logoUrl}
         alt={name}
-        className="w-auto h-auto max-h-[90%] max-w-[92%] object-contain filter drop-shadow-xs transition-all duration-500 ease-out group-hover:scale-110 group-hover:drop-shadow-md"
+        className="max-h-20 sm:max-h-24 md:max-h-28 w-auto max-w-[88%] object-contain filter drop-shadow-[0_2px_8px_rgba(0,0,0,0.04)] group-hover:scale-110 group-hover:drop-shadow-[0_8px_20px_rgba(245,158,11,0.2)] transition-all duration-500 ease-out"
         onError={() => setImgFailed(true)}
       />
     </div>
@@ -120,8 +144,8 @@ export default function Sponsors({ limit }) {
   const displayedSponsors = limit ? sponsors.slice(0, limit) : sponsors;
 
   return (
-    <section className="py-28 md:py-32 bg-gradient-to-b from-white to-slate-50 relative overflow-hidden" id="sponsors">
-      <div className="absolute inset-0 dot-pattern opacity-20 pointer-events-none" />
+    <section className="py-28 md:py-32 bg-gradient-to-b from-white via-slate-50 to-white relative overflow-hidden" id="sponsors">
+      <div className="absolute inset-0 dot-pattern opacity-25 pointer-events-none" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-amber-500/5 rounded-full blur-[150px] pointer-events-none" />
 
       <div className="container mx-auto px-4 max-w-7xl relative z-10">
@@ -133,14 +157,14 @@ export default function Sponsors({ limit }) {
           viewport={{ once: true }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-accent-orange/8 border border-accent-orange/15 rounded-full mb-6 backdrop-blur-sm">
-            <Award size={16} className="text-accent-orange" />
-            <span className="text-accent-orange font-bold text-sm uppercase tracking-wider">{t('home.sponsors.tag', 'Partenaires & Sponsors')}</span>
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-amber-500/10 border border-amber-500/20 rounded-full mb-6 backdrop-blur-sm shadow-xs">
+            <Award size={16} className="text-amber-600" />
+            <span className="text-amber-700 font-extrabold text-sm uppercase tracking-wider">{t('home.sponsors.tag', 'Sponsors Officiels')}</span>
           </div>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-slate-800 leading-[1.1] mb-4">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 leading-[1.1] mb-4 tracking-tight">
             {t('home.sponsors.title_1', 'Nos')} <span className="gradient-text-animated">{t('home.sponsors.title_2', 'Sponsors')}</span>
           </h2>
-          <p className="text-slate-500 mt-4 max-w-2xl mx-auto text-lg leading-relaxed">
+          <p className="text-slate-600 mt-4 max-w-2xl mx-auto text-lg leading-relaxed font-medium">
             {t('home.sponsors.desc', 'Des organisations engagées aux côtés d’AJS pour rapprocher les talents, les compétences et les opportunités.')}
           </p>
         </motion.div>
@@ -156,50 +180,72 @@ export default function Sponsors({ limit }) {
             {displayedSponsors.map((sponsor, idx) => {
               const tier = tierConfig[sponsor.tier] || tierConfig.Gold;
               const name = sponsor.denomination || sponsor.companyName;
+              const CardContent = (
+                <div className="relative w-full h-full rounded-[calc(2rem-1.5px)] bg-gradient-to-b from-white via-white/98 to-slate-50/90 p-4 sm:p-5 flex flex-col justify-between overflow-hidden">
+                  {/* Glossy top lighting reflection */}
+                  <div className="absolute top-0 inset-x-0 h-24 bg-gradient-to-b from-white/90 via-white/30 to-transparent pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+
+                  {/* Top Bar: Tier Badge + Arrow */}
+                  <div className="relative z-10 w-full flex items-center justify-between gap-2">
+                    <div className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border transition-colors duration-300 ${tier.badgeBg}`}>
+                      <span className={`w-1.5 h-1.5 rounded-full ${tier.dotColor} animate-pulse`} />
+                      <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider truncate max-w-[125px]">
+                        {sponsor.pack || tier.label}
+                      </span>
+                    </div>
+
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-100/90 group-hover:bg-amber-600 text-slate-400 group-hover:text-white border border-slate-200/70 group-hover:border-amber-600 flex items-center justify-center transition-all duration-300 shadow-xs group-hover:scale-110">
+                      <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
+                    </div>
+                  </div>
+
+                  {/* Middle: Prominent Logo Centerpiece */}
+                  <div className="relative z-10 flex-1 w-full min-h-[96px] sm:min-h-[110px] md:min-h-[120px] flex items-center justify-center py-2 px-3 my-1">
+                    <SponsorLogo sponsor={sponsor} />
+                  </div>
+
+                  {/* Bottom Bar: Brand Name & Action */}
+                  <div className="relative z-10 w-full pt-2.5 border-t border-slate-100/90 flex items-center justify-between gap-2">
+                    <span className="font-extrabold text-xs sm:text-sm text-slate-800 tracking-tight truncate group-hover:text-amber-600 transition-colors duration-300">
+                      {name}
+                    </span>
+                    <span className="text-[11px] font-bold text-slate-400 group-hover:text-amber-600 flex items-center gap-0.5 shrink-0 transition-colors duration-300">
+                      Découvrir <ChevronRight size={13} className="group-hover:translate-x-0.5 transition-transform duration-300" />
+                    </span>
+                  </div>
+                </div>
+              );
+
               return (
                 <motion.div 
                   key={sponsor.id || idx} 
                   custom={idx} 
                   variants={cardVariants} 
-                  className="w-[calc(50%-0.6rem)] sm:w-56 md:w-64 lg:w-72"
+                  className="w-[calc(50%-0.6rem)] sm:w-64 md:w-72 lg:w-80 h-52 sm:h-56 md:h-60 group relative cursor-pointer"
                 >
-                  <div className="h-36 sm:h-44 md:h-48 w-full flex flex-col items-center justify-center relative group rounded-[1.75rem] bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-[0_6px_25px_rgba(0,0,0,0.04)] overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_22px_50px_rgba(245,158,11,0.18)] hover:border-amber-400/60">
-                    {/* Gradient accent top */}
-                    <div className={`absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r ${tier.gradient} opacity-80 group-hover:opacity-100 transition-opacity duration-500`} />
-                    
+                  {/* Backlight Ambient Glow */}
+                  <div className={`absolute -inset-1 rounded-[2.2rem] bg-gradient-to-r ${tier.glow} blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10 pointer-events-none`} />
+
+                  {/* Outer Double-Border Shell */}
+                  <div className={`h-full w-full p-[1.5px] rounded-[2rem] bg-gradient-to-b from-slate-200/90 via-slate-100 to-slate-200/60 ${tier.hoverBorder} transition-all duration-500 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.06)] group-hover:shadow-[0_20px_45px_-10px_rgba(245,158,11,0.25)] group-hover:-translate-y-2`}>
                     {sponsor.website ? (
                       <a 
                         href={sanitizeUrl(sponsor.website)} 
                         target="_blank" 
                         rel="noopener noreferrer" 
-                        className="w-full h-full flex items-center justify-center relative cursor-pointer"
+                        className="block w-full h-full"
                         title={`${name} – Visiter le site officiel`}
                       >
-                        <SponsorLogo sponsor={sponsor} />
-                        <span className="absolute top-3 right-3 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-100/90 text-slate-400 group-hover:text-amber-600 group-hover:bg-amber-50 border border-slate-200/60 shadow-xs flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:scale-110">
-                          <ExternalLink size={14} />
-                        </span>
-                        <div className="absolute bottom-2.5 inset-x-3 text-center opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-1 group-hover:translate-y-0 pointer-events-none">
-                          <span className="inline-block px-2.5 py-0.5 text-[11px] font-bold text-slate-700 bg-white/95 rounded-full border border-slate-200/80 shadow-xs truncate max-w-full">
-                            {name}
-                          </span>
-                        </div>
+                        {CardContent}
                       </a>
                     ) : (
                       <Link 
                         to="/sponsors"
-                        className="w-full h-full flex items-center justify-center relative cursor-pointer"
+                        className="block w-full h-full"
                         title={`${name} – Découvrir le sponsor`}
                       >
-                        <SponsorLogo sponsor={sponsor} />
-                        <span className="absolute top-3 right-3 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-100/90 text-slate-400 group-hover:text-amber-600 group-hover:bg-amber-50 border border-slate-200/60 shadow-xs flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:scale-110">
-                          <ArrowRight size={14} />
-                        </span>
-                        <div className="absolute bottom-2.5 inset-x-3 text-center opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-1 group-hover:translate-y-0 pointer-events-none">
-                          <span className="inline-block px-2.5 py-0.5 text-[11px] font-bold text-slate-700 bg-white/95 rounded-full border border-slate-200/80 shadow-xs truncate max-w-full">
-                            {name}
-                          </span>
-                        </div>
+                        {CardContent}
                       </Link>
                     )}
                   </div>
@@ -214,21 +260,28 @@ export default function Sponsors({ limit }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="max-w-3xl mx-auto p-8 sm:p-12 rounded-[2rem] bg-gradient-to-br from-white via-amber-50/30 to-orange-50/40 border border-amber-200/60 shadow-[0_12px_40px_rgba(245,158,11,0.08)] text-center relative overflow-hidden"
+            className="max-w-3xl mx-auto p-8 sm:p-12 rounded-[2.5rem] bg-gradient-to-br from-white via-amber-50/40 to-orange-50/50 border border-amber-200/80 shadow-[0_16px_45px_rgba(245,158,11,0.12)] text-center relative overflow-hidden"
           >
-            <div className="absolute top-0 right-0 w-48 h-48 bg-amber-400/10 rounded-full blur-2xl pointer-events-none" />
-            <div className="w-16 h-16 mx-auto mb-6 rounded-2xl bg-gradient-to-tr from-amber-500 to-orange-500 text-white flex items-center justify-center shadow-lg shadow-orange-500/25">
-              <Sparkles size={30} />
+            <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-amber-400/20 to-transparent rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute -bottom-10 -left-10 w-64 h-64 bg-gradient-to-tr from-orange-400/15 to-transparent rounded-full blur-3xl pointer-events-none" />
+            
+            <div className="relative z-10 w-20 h-20 mx-auto mb-6 rounded-3xl bg-gradient-to-tr from-amber-500 via-amber-600 to-orange-500 text-white flex items-center justify-center shadow-xl shadow-orange-500/25">
+              <Sparkles size={36} />
             </div>
-            <h3 className="text-2xl sm:text-3xl font-black text-slate-800 mb-3 tracking-tight">
+            
+            <h3 className="relative z-10 text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 mb-4 tracking-tight">
               Annonce officielle des sponsors prochainement
             </h3>
-            <p className="text-slate-600 text-base sm:text-lg mb-8 max-w-xl mx-auto leading-relaxed">
-              Associez votre entreprise au premier événement de recrutement et d'employabilité en Algérie. Bénéficiez d'une visibilité nationale exceptionnelle.
+            
+            <p className="relative z-10 text-slate-600 text-base sm:text-lg mb-8 max-w-xl mx-auto leading-relaxed font-medium">
+              Associez votre marque au premier sommet national de l'emploi et de l'innovation en Algérie. Bénéficiez d'une visibilité média et digitale exclusive.
             </p>
-            <Button as={Link} to="/sponsors" variant="primary" className="inline-flex items-center gap-2.5 text-base px-7 py-3.5 shadow-lg shadow-orange-500/20 magnetic-hover">
-              Devenir Sponsor Officiel <ArrowRight size={18} />
-            </Button>
+            
+            <div className="relative z-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Button as={Link} to="/sponsors" variant="primary" className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 text-base px-8 py-4 shadow-xl shadow-orange-500/25 magnetic-hover">
+                Devenir Sponsor Officiel <ArrowRight size={18} />
+              </Button>
+            </div>
           </motion.div>
         )}
 

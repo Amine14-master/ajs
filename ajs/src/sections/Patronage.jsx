@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useTranslation } from 'react-i18next';
-import { Handshake, ExternalLink } from 'lucide-react';
+import { Handshake, ArrowUpRight, ChevronRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { sanitizeUrl } from '../utils/sanitizeUrl';
 
@@ -11,17 +11,23 @@ gsap.registerPlugin(ScrollTrigger);
 
 const patrons = [
   {
+    shortName: "CREA",
     name: "CREA - Conseil du Renouveau Économique Algérien",
+    tag: "Partenaire Stratégique",
     logo: "/assets/images/partenaires/crea.jpg",
     website: "https://crea.dz"
   },
   {
+    shortName: "AHK Algérie",
     name: "AHK Algérie - Chambre Algéro-Allemande d'Industrie et de Commerce",
+    tag: "Chambre Internationale",
     logo: "/assets/images/partenaires/ahk.jpg",
     website: "https://algerien.ahk.de"
   },
   {
-    name: "EmploiPartner",
+    shortName: "EmploiPartner",
+    name: "EmploiPartner - Solutions RH & Recrutement",
+    tag: "Partenaire Emploi & RH",
     logo: "/assets/images/partenaires/emploipartner.jpg",
     website: "https://www.emploipartner.com"
   }
@@ -94,44 +100,75 @@ export default function Patronage() {
 
         {/* Partenaires Logos Grid */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-8 md:gap-10 flex-wrap">
-          {patrons.map((patron, idx) => (
-            <div key={idx} className="patron-logo group relative w-full sm:w-auto">
-              {patron.website ? (
-                <a 
-                  href={sanitizeUrl(patron.website)} 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="block cursor-pointer"
-                  title={`${patron.name} – Visiter le site officiel`}
-                >
-                  <div className="relative w-full sm:w-80 md:w-88 h-40 sm:h-44 md:h-48 flex items-center justify-center p-6 bg-white/95 backdrop-blur-xl rounded-[1.75rem] border border-slate-200/90 shadow-[0_8px_30px_rgba(0,0,0,0.04)] transition-all duration-500 group-hover:shadow-[0_22px_50px_rgba(14,165,233,0.15)] group-hover:-translate-y-2 group-hover:border-primary-400 overflow-hidden">
-                    {/* Gradient top accent on hover */}
-                    <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-primary-500 via-secondary-500 to-amber-500 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                    
-                    <img 
-                      loading="lazy" 
-                      src={patron.logo} 
-                      alt={patron.name} 
-                      className="max-h-[88%] max-w-[88%] object-contain filter drop-shadow-xs group-hover:scale-108 transition-all duration-500" 
-                    />
-                    
-                    <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-slate-100/90 text-slate-400 group-hover:text-primary-600 group-hover:bg-primary-50 border border-slate-200/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:scale-110 shadow-xs">
-                      <ExternalLink size={14} />
+          {patrons.map((patron, idx) => {
+            const CardBody = (
+              <div className="relative w-full h-full rounded-[calc(2rem-1.5px)] bg-gradient-to-b from-white via-white/98 to-slate-50/90 p-5 sm:p-6 flex flex-col justify-between overflow-hidden">
+                {/* Glossy top lighting reflection */}
+                <div className="absolute top-0 inset-x-0 h-24 bg-gradient-to-b from-white/90 via-white/30 to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+
+                {/* Top Bar: Partner Badge + Action Icon */}
+                <div className="relative z-10 w-full flex items-center justify-between gap-2">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100/90 group-hover:bg-primary-50 border border-slate-200/70 group-hover:border-primary-200/80 transition-colors duration-300">
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary-500 animate-pulse" />
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 group-hover:text-primary-700 transition-colors duration-300">
+                      {patron.tag}
                     </span>
                   </div>
-                </a>
-              ) : (
-                <div className="relative w-full sm:w-80 md:w-88 h-40 sm:h-44 md:h-48 flex items-center justify-center p-6 bg-white/95 backdrop-blur-xl rounded-[1.75rem] border border-slate-200/90 shadow-[0_8px_30px_rgba(0,0,0,0.04)]">
+
+                  <div className="w-8 h-8 rounded-full bg-slate-100/90 group-hover:bg-primary-600 text-slate-400 group-hover:text-white border border-slate-200/70 group-hover:border-primary-600 flex items-center justify-center transition-all duration-300 shadow-xs group-hover:scale-110">
+                    <ArrowUpRight size={15} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
+                  </div>
+                </div>
+
+                {/* Middle: Prominent Logo Centerpiece */}
+                <div className="relative z-10 flex-1 w-full min-h-[110px] sm:min-h-[125px] flex items-center justify-center py-3 px-4 my-1">
                   <img 
                     loading="lazy" 
                     src={patron.logo} 
                     alt={patron.name} 
-                    className="max-h-[88%] max-w-[88%] object-contain filter drop-shadow-xs transition-all duration-500" 
+                    className="max-h-24 sm:max-h-28 md:max-h-32 w-auto max-w-[88%] object-contain filter drop-shadow-[0_2px_8px_rgba(0,0,0,0.04)] group-hover:scale-110 group-hover:drop-shadow-[0_8px_20px_rgba(14,165,233,0.18)] transition-all duration-500 ease-out" 
                   />
                 </div>
-              )}
-            </div>
-          ))}
+
+                {/* Bottom Bar: Title & Visit Link */}
+                <div className="relative z-10 w-full pt-3 border-t border-slate-100/90 flex items-center justify-between gap-2">
+                  <span className="font-extrabold text-xs sm:text-sm text-slate-800 tracking-tight truncate group-hover:text-primary-600 transition-colors duration-300">
+                    {patron.shortName}
+                  </span>
+                  <span className="text-xs font-bold text-slate-400 group-hover:text-primary-600 flex items-center gap-0.5 shrink-0 transition-colors duration-300">
+                    Site officiel <ChevronRight size={13} className="group-hover:translate-x-0.5 transition-transform duration-300" />
+                  </span>
+                </div>
+              </div>
+            );
+
+            return (
+              <div key={idx} className="patron-logo w-full sm:w-80 md:w-88 h-56 sm:h-60 md:h-64 group relative cursor-pointer">
+                {/* Backlight Ambient Glow */}
+                <div className="absolute -inset-1 rounded-[2.2rem] bg-gradient-to-r from-primary-500/25 via-sky-400/20 to-amber-500/25 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10 pointer-events-none" />
+
+                {/* Outer Double-Border Shell */}
+                <div className="h-full w-full p-[1.5px] rounded-[2rem] bg-gradient-to-b from-slate-200/90 via-slate-100 to-slate-200/60 group-hover:from-primary-500 group-hover:via-sky-400 group-hover:to-amber-400 transition-all duration-500 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.06)] group-hover:shadow-[0_22px_45px_-10px_rgba(14,165,233,0.25)] group-hover:-translate-y-2">
+                  {patron.website ? (
+                    <a 
+                      href={sanitizeUrl(patron.website)} 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      className="block w-full h-full"
+                      title={`${patron.name} – Visiter le site officiel`}
+                    >
+                      {CardBody}
+                    </a>
+                  ) : (
+                    <div className="w-full h-full">
+                      {CardBody}
+                    </div>
+                  )}
+                </div>
+              </div>
+            );
+          })}
         </div>
         
       </div>
