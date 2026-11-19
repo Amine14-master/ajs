@@ -99,12 +99,15 @@ export default function Patronage() {
         </motion.div>
 
         {/* Partenaires Logos Grid */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-8 md:gap-10 flex-wrap">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-7 md:gap-8 flex-wrap max-w-6xl mx-auto">
           {patrons.map((patron, idx) => {
             const CardBody = (
-              <div className="relative w-full h-full rounded-[calc(2rem-1.5px)] bg-gradient-to-b from-white via-white/98 to-slate-50/90 p-5 sm:p-6 flex flex-col justify-between overflow-hidden">
+              <div className="relative w-full h-full rounded-[calc(2rem-1.5px)] bg-gradient-to-b from-white via-white/98 to-slate-50/90 p-4 sm:p-5 flex flex-col justify-between overflow-hidden shadow-[0_1px_2px_rgba(0,0,0,0.02),inset_0_1px_1px_rgba(255,255,255,1)]">
+                {/* Top Glowing Neon Accent Bar */}
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-16 group-hover:w-3/5 h-1 rounded-b-full bg-gradient-to-r from-primary-500 via-sky-400 to-amber-500 transition-all duration-500 opacity-60 group-hover:opacity-100 shadow-xs shadow-primary-500/40" />
+
                 {/* Glossy top lighting reflection */}
-                <div className="absolute top-0 inset-x-0 h-24 bg-gradient-to-b from-white/90 via-white/30 to-transparent pointer-events-none" />
+                <div className="absolute top-0 inset-x-0 h-20 bg-gradient-to-b from-white/90 via-white/30 to-transparent pointer-events-none" />
                 <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
 
                 {/* Top Bar: Partner Badge + Action Icon */}
@@ -122,7 +125,7 @@ export default function Patronage() {
                 </div>
 
                 {/* Middle: Prominent Logo Centerpiece */}
-                <div className="relative z-10 flex-1 w-full min-h-[110px] sm:min-h-[125px] flex items-center justify-center py-3 px-4 my-1">
+                <div className="relative z-10 flex-1 w-full min-h-[100px] sm:min-h-[115px] flex items-center justify-center py-2 px-3 my-1">
                   <img 
                     loading="lazy" 
                     src={patron.logo} 
@@ -132,7 +135,7 @@ export default function Patronage() {
                 </div>
 
                 {/* Bottom Bar: Title & Visit Link */}
-                <div className="relative z-10 w-full pt-3 border-t border-slate-100/90 flex items-center justify-between gap-2">
+                <div className="relative z-10 w-full pt-2.5 border-t border-slate-100/90 flex items-center justify-between gap-2">
                   <span className="font-extrabold text-xs sm:text-sm text-slate-800 tracking-tight truncate group-hover:text-primary-600 transition-colors duration-300">
                     {patron.shortName}
                   </span>
@@ -144,7 +147,7 @@ export default function Patronage() {
             );
 
             return (
-              <div key={idx} className="patron-logo w-full sm:w-80 md:w-88 h-56 sm:h-60 md:h-64 group relative cursor-pointer">
+              <div key={idx} className="patron-logo w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.5rem)] max-w-sm h-52 sm:h-56 md:h-60 group relative cursor-pointer">
                 {/* Backlight Ambient Glow */}
                 <div className="absolute -inset-1 rounded-[2.2rem] bg-gradient-to-r from-primary-500/25 via-sky-400/20 to-amber-500/25 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10 pointer-events-none" />
 

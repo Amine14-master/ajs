@@ -170,9 +170,9 @@ export default function Sponsors({ limit }) {
         </motion.div>
 
         {displayedSponsors.length > 0 ? (
-          /* Staggered sponsor cards */
+          /* Staggered sponsor cards in 4-column responsive grid */
           <motion.div 
-            className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 md:gap-8 max-w-6xl mx-auto relative z-10"
+            className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 lg:gap-7 max-w-7xl mx-auto relative z-10"
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-40px" }}
@@ -181,9 +181,12 @@ export default function Sponsors({ limit }) {
               const tier = tierConfig[sponsor.tier] || tierConfig.Gold;
               const name = sponsor.denomination || sponsor.companyName;
               const CardContent = (
-                <div className="relative w-full h-full rounded-[calc(2rem-1.5px)] bg-gradient-to-b from-white via-white/98 to-slate-50/90 p-4 sm:p-5 flex flex-col justify-between overflow-hidden">
+                <div className="relative w-full h-full rounded-[calc(2rem-1.5px)] bg-gradient-to-b from-white via-white/98 to-slate-50/90 p-4 sm:p-5 flex flex-col justify-between overflow-hidden shadow-[0_1px_2px_rgba(0,0,0,0.02),inset_0_1px_1px_rgba(255,255,255,1)]">
+                  {/* Top Glowing Neon Accent Bar */}
+                  <div className={`absolute top-0 left-1/2 -translate-x-1/2 w-12 group-hover:w-3/5 h-1 rounded-b-full bg-gradient-to-r ${tier.gradient} transition-all duration-500 opacity-60 group-hover:opacity-100 shadow-xs shadow-amber-500/40`} />
+
                   {/* Glossy top lighting reflection */}
-                  <div className="absolute top-0 inset-x-0 h-24 bg-gradient-to-b from-white/90 via-white/30 to-transparent pointer-events-none" />
+                  <div className="absolute top-0 inset-x-0 h-20 bg-gradient-to-b from-white/90 via-white/30 to-transparent pointer-events-none" />
                   <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
 
                   {/* Top Bar: Tier Badge + Arrow */}
@@ -201,7 +204,7 @@ export default function Sponsors({ limit }) {
                   </div>
 
                   {/* Middle: Prominent Logo Centerpiece */}
-                  <div className="relative z-10 flex-1 w-full min-h-[96px] sm:min-h-[110px] md:min-h-[120px] flex items-center justify-center py-2 px-3 my-1">
+                  <div className="relative z-10 flex-1 w-full min-h-[96px] sm:min-h-[105px] md:min-h-[115px] flex items-center justify-center py-2 px-3 my-1">
                     <SponsorLogo sponsor={sponsor} />
                   </div>
 
@@ -211,7 +214,7 @@ export default function Sponsors({ limit }) {
                       {name}
                     </span>
                     <span className="text-[11px] font-bold text-slate-400 group-hover:text-amber-600 flex items-center gap-0.5 shrink-0 transition-colors duration-300">
-                      Découvrir <ChevronRight size={13} className="group-hover:translate-x-0.5 transition-transform duration-300" />
+                      Visiter <ChevronRight size={13} className="group-hover:translate-x-0.5 transition-transform duration-300" />
                     </span>
                   </div>
                 </div>
@@ -222,7 +225,7 @@ export default function Sponsors({ limit }) {
                   key={sponsor.id || idx} 
                   custom={idx} 
                   variants={cardVariants} 
-                  className="w-[calc(50%-0.6rem)] sm:w-64 md:w-72 lg:w-80 h-52 sm:h-56 md:h-60 group relative cursor-pointer"
+                  className="w-[calc(50%-0.5rem)] sm:w-[calc(50%-0.75rem)] md:w-[calc(33.333%-1rem)] lg:w-[calc(25%-1.35rem)] h-48 sm:h-52 md:h-56 group relative cursor-pointer"
                 >
                   {/* Backlight Ambient Glow */}
                   <div className={`absolute -inset-1 rounded-[2.2rem] bg-gradient-to-r ${tier.glow} blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10 pointer-events-none`} />

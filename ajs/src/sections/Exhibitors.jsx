@@ -29,14 +29,14 @@ const cardVariants = {
 
 const getShortSector = (ex) => {
   const name = (ex.companyName || ex.denomination || '').toLowerCase();
-  if (name.includes('djezzy')) return 'Télécom & Digital';
-  if (name.includes('techno')) return 'Papeterie & Arts';
+  if (name.includes('djezzy')) return 'Télécom';
+  if (name.includes('techno')) return 'Papeterie';
   if (name.includes('géant') || name.includes('geant')) return 'Électronique';
-  if (name.includes('sophal')) return 'Pharmaceutique';
+  if (name.includes('sophal')) return 'Pharmacie';
   if (name.includes('kids') || name.includes('mailyss')) return 'Petite Enfance';
-  if (name.includes('come')) return 'Télécom & Services';
-  if (name.includes('ifact') || name.includes('itact')) return 'Formation QHSE';
-  return ex.industry?.split('&')[0]?.trim() || ex.secteur_activite?.split('&')[0]?.trim() || 'Exposant 2027';
+  if (name.includes('come')) return 'Services';
+  if (name.includes('ifact') || name.includes('itact')) return 'Formation';
+  return 'Exposant';
 };
 
 function ExhibitorLogo({ ex }) {
@@ -166,9 +166,9 @@ export default function Exhibitors({ limit }) {
           </p>
         </motion.div>
 
-        {/* Premium Double-Border Exhibitor Cards Grid */}
+        {/* 4-Column Grid with Luxury Double-Border Exhibitor Cards */}
         <motion.div 
-          className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 md:gap-8 max-w-6xl mx-auto relative z-10"
+          className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 lg:gap-7 max-w-7xl mx-auto relative z-10"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-40px" }}
@@ -177,16 +177,19 @@ export default function Exhibitors({ limit }) {
             const name = ex.denomination || ex.companyName;
             const sector = getShortSector(ex);
             const CardContent = (
-              <div className="relative w-full h-full rounded-[calc(2rem-1.5px)] bg-gradient-to-b from-white via-white/98 to-slate-50/90 p-4 sm:p-5 flex flex-col justify-between overflow-hidden">
+              <div className="relative w-full h-full rounded-[calc(2rem-1.5px)] bg-gradient-to-b from-white via-white/98 to-slate-50/90 p-4 sm:p-5 flex flex-col justify-between overflow-hidden shadow-[0_1px_2px_rgba(0,0,0,0.02),inset_0_1px_1px_rgba(255,255,255,1)]">
+                {/* Top Glowing Neon Accent Bar */}
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-12 group-hover:w-3/5 h-1 rounded-b-full bg-gradient-to-r from-primary-500 via-sky-400 to-amber-500 transition-all duration-500 opacity-60 group-hover:opacity-100 shadow-xs shadow-primary-500/40" />
+
                 {/* Glossy top lighting reflection */}
-                <div className="absolute top-0 inset-x-0 h-24 bg-gradient-to-b from-white/90 via-white/30 to-transparent pointer-events-none" />
+                <div className="absolute top-0 inset-x-0 h-20 bg-gradient-to-b from-white/90 via-white/30 to-transparent pointer-events-none" />
                 <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
 
-                {/* Top Bar: Sector Tag + Arrow */}
+                {/* Top Bar: Sector Tag + Action Arrow */}
                 <div className="relative z-10 w-full flex items-center justify-between gap-2">
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100/90 group-hover:bg-primary-50 border border-slate-200/70 group-hover:border-primary-200/80 transition-colors duration-300">
                     <span className="w-1.5 h-1.5 rounded-full bg-primary-500 animate-pulse" />
-                    <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-600 group-hover:text-primary-700 transition-colors duration-300 truncate max-w-[125px]">
+                    <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-600 group-hover:text-primary-700 transition-colors duration-300">
                       {sector}
                     </span>
                   </div>
@@ -197,7 +200,7 @@ export default function Exhibitors({ limit }) {
                 </div>
 
                 {/* Middle: Prominent Logo Centerpiece */}
-                <div className="relative z-10 flex-1 w-full min-h-[96px] sm:min-h-[110px] md:min-h-[120px] flex items-center justify-center py-2 px-3 my-1">
+                <div className="relative z-10 flex-1 w-full min-h-[96px] sm:min-h-[105px] md:min-h-[115px] flex items-center justify-center py-2 px-3 my-1">
                   <ExhibitorLogo ex={ex} />
                 </div>
 
@@ -207,7 +210,7 @@ export default function Exhibitors({ limit }) {
                     {name}
                   </span>
                   <span className="text-[11px] font-bold text-slate-400 group-hover:text-primary-600 flex items-center gap-0.5 shrink-0 transition-colors duration-300">
-                    Découvrir <ChevronRight size={13} className="group-hover:translate-x-0.5 transition-transform duration-300" />
+                    Visiter <ChevronRight size={13} className="group-hover:translate-x-0.5 transition-transform duration-300" />
                   </span>
                 </div>
               </div>
@@ -218,7 +221,7 @@ export default function Exhibitors({ limit }) {
                 key={ex.id || idx} 
                 custom={idx} 
                 variants={cardVariants} 
-                className="w-[calc(50%-0.6rem)] sm:w-64 md:w-72 lg:w-80 h-52 sm:h-56 md:h-60 group relative cursor-pointer"
+                className="w-[calc(50%-0.5rem)] sm:w-[calc(50%-0.75rem)] md:w-[calc(33.333%-1rem)] lg:w-[calc(25%-1.35rem)] h-48 sm:h-52 md:h-56 group relative cursor-pointer"
               >
                 {/* Backlight Ambient Glow */}
                 <div className="absolute -inset-1 rounded-[2.2rem] bg-gradient-to-r from-primary-500/25 via-sky-400/20 to-amber-500/25 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10 pointer-events-none" />
