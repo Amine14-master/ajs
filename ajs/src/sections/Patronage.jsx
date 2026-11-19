@@ -3,13 +3,29 @@ import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useTranslation } from 'react-i18next';
-import { Award, Sparkles } from 'lucide-react';
+import { Handshake, ExternalLink } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { sanitizeUrl } from '../utils/sanitizeUrl';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const patrons = [];
+const patrons = [
+  {
+    name: "CREA - Conseil du Renouveau Économique Algérien",
+    logo: "/assets/images/partenaires/crea.jpg",
+    website: "https://crea.dz"
+  },
+  {
+    name: "AHK Algérie - Chambre Algéro-Allemande d'Industrie et de Commerce",
+    logo: "/assets/images/partenaires/ahk.jpg",
+    website: "https://algerien.ahk.de"
+  },
+  {
+    name: "EmploiPartner",
+    logo: "/assets/images/partenaires/emploipartner.jpg",
+    website: "https://www.emploipartner.com"
+  }
+];
 
 export default function Patronage() {
   const { t } = useTranslation();
@@ -30,7 +46,7 @@ export default function Patronage() {
         scale: 0.9,
         filter: 'blur(6px)',
         duration: 1,
-        stagger: 0.3,
+        stagger: 0.25,
         ease: 'power3.out'
       });
     }
@@ -50,7 +66,7 @@ export default function Patronage() {
   }, { scope: sectionRef });
 
   return (
-    <section ref={sectionRef} className="py-24 relative bg-gradient-to-b from-white to-slate-50 overflow-hidden">
+    <section ref={sectionRef} className="py-20 md:py-24 relative bg-gradient-to-b from-white to-slate-50 overflow-hidden" id="partenaires">
       {/* Decorative */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary-50/50 via-transparent to-transparent opacity-60 pointer-events-none" />
       <div className="absolute inset-0 dot-pattern opacity-15 pointer-events-none" />
@@ -65,36 +81,52 @@ export default function Patronage() {
           className="flex flex-col items-center text-center mb-14"
         >
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary-500/8 border border-primary-500/15 rounded-full mb-6 backdrop-blur-sm">
-            <Award size={16} className="text-primary-500" />
-            <span className="text-primary-600 font-bold text-sm uppercase tracking-wider">{t('home.patronage.tag', 'Patronage')}</span>
+            <Handshake size={16} className="text-primary-500" />
+            <span className="text-primary-600 font-bold text-sm uppercase tracking-wider">
+              {t('home.patronage.tag', 'Partenaires Officiels')}
+            </span>
           </div>
-          <h2 className="text-2xl md:text-4xl font-black text-slate-700 uppercase tracking-wider leading-tight">
-            {t('home.patronage.title_1', 'Sous le haut patronage de')}
+          <h2 className="text-2xl md:text-4xl font-black text-slate-800 uppercase tracking-wider leading-tight max-w-3xl">
+            {t('home.patronage.title_1', 'Partenaires institutionnels de l’édition 2027')}
           </h2>
           <div className="patronage-line h-px bg-gradient-to-r from-transparent via-primary-300 to-transparent mt-8 w-full max-w-md mx-auto" />
         </motion.div>
 
-        <div className="flex flex-col md:flex-row items-center justify-center gap-16 md:gap-24">
+        {/* Partenaires Logos Grid */}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-8 md:gap-10 flex-wrap">
           {patrons.map((patron, idx) => (
-            <div key={idx} className="patron-logo group relative">
+            <div key={idx} className="patron-logo group relative w-full sm:w-auto">
               {patron.website ? (
-                <a href={sanitizeUrl(patron.website)} target="_blank" rel="noopener noreferrer" className="block">
-                  <div className="relative w-64 md:w-80 h-44 flex items-center justify-center p-4 bg-white/70 backdrop-blur-xl rounded-3xl border border-white/50 shadow-[0_8px_32px_rgba(0,0,0,0.04)] transition-all duration-500 group-hover:shadow-[0_20px_60px_rgba(0,0,0,0.08)] group-hover:-translate-y-2">
-                    {/* Gradient top accent */}
-                    <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary-500 via-purple-500 to-primary-500 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-t-3xl" />
-                    <img loading="lazy" 
+                <a 
+                  href={sanitizeUrl(patron.website)} 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="block cursor-pointer"
+                  title={`${patron.name} – Visiter le site officiel`}
+                >
+                  <div className="relative w-full sm:w-72 md:w-80 h-36 sm:h-40 md:h-44 flex items-center justify-center p-6 bg-white/95 backdrop-blur-xl rounded-3xl border border-slate-200/80 shadow-[0_8px_30px_rgba(0,0,0,0.04)] transition-all duration-500 group-hover:shadow-[0_20px_50px_rgba(14,165,233,0.12)] group-hover:-translate-y-2 group-hover:border-primary-500/30 overflow-hidden">
+                    {/* Gradient top accent on hover */}
+                    <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary-500 via-secondary-500 to-amber-500 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                    
+                    <img 
+                      loading="lazy" 
                       src={patron.logo} 
                       alt={patron.name} 
-                      className="max-h-full max-w-full object-contain filter drop-shadow-sm group-hover:drop-shadow-xl transition-all duration-500 group-hover:scale-105" 
+                      className="max-h-[82%] max-w-[85%] object-contain filter drop-shadow-xs group-hover:scale-105 transition-all duration-500" 
                     />
+                    
+                    <span className="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-slate-100/90 text-slate-400 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:scale-110 shadow-xs">
+                      <ExternalLink size={14} />
+                    </span>
                   </div>
                 </a>
               ) : (
-                <div className="relative w-64 md:w-80 h-44 flex items-center justify-center p-4 bg-white/70 backdrop-blur-xl rounded-3xl border border-white/50 shadow-[0_8px_32px_rgba(0,0,0,0.04)]">
-                  <img loading="lazy" 
+                <div className="relative w-full sm:w-72 md:w-80 h-36 sm:h-40 md:h-44 flex items-center justify-center p-6 bg-white/95 backdrop-blur-xl rounded-3xl border border-slate-200/80 shadow-[0_8px_30px_rgba(0,0,0,0.04)]">
+                  <img 
+                    loading="lazy" 
                     src={patron.logo} 
                     alt={patron.name} 
-                    className="max-h-full max-w-full object-contain filter drop-shadow-sm transition-all duration-500" 
+                    className="max-h-[82%] max-w-[85%] object-contain filter drop-shadow-xs transition-all duration-500" 
                   />
                 </div>
               )}

@@ -1,0 +1,1 @@
+function e(e,{width:t=400,height:n=null,quality:r=`auto`}={}){if(!e||typeof e!=`string`)return``;if(!e.includes(`res.cloudinary.com`)||e.includes(`/upload/f_auto`)||e.includes(`/upload/w_`))return e;let i=[`f_auto`,`q_${r}`];t&&i.push(`w_${t}`),n&&i.push(`h_${n}`),i.push(`c_limit`);let a=i.join(`,`);return e.replace(`/upload/`,`/upload/${a}/`)}export{e as t};

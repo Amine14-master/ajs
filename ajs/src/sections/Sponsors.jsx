@@ -168,7 +168,7 @@ export default function Sponsors({ limit }) {
                     </a>
                   ) : (
                     <Link 
-                      to="/exposants"
+                      to="/sponsors"
                       className="w-full h-full flex items-center justify-center relative cursor-pointer"
                       title={`${sponsor.denomination || sponsor.companyName} – Découvrir le sponsor`}
                     >
@@ -193,7 +193,7 @@ export default function Sponsors({ limit }) {
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.3 }}
           >
-            <Button as={Link} to="/exposants" variant="primary" className="inline-flex items-center gap-2 magnetic-hover shadow-[0_10px_30px_rgba(249,115,22,0.2)]">
+            <Button as={Link} to="/sponsors" variant="primary" className="inline-flex items-center gap-2 magnetic-hover shadow-[0_10px_30px_rgba(249,115,22,0.2)]">
               {t('home.sponsors.btn')} <ArrowRight size={20} />
             </Button>
           </motion.div>
