@@ -1,6 +1,36 @@
 // Exhibitors from D:\transfer\ajs\exposants - with high resolution Cloudinary URLs
 export const exhibitorsData = [
   {
+    denomination: "Djezzy",
+    companyName: "Djezzy",
+    industry: "Télécommunications & Numérique",
+    secteur_activite: "Télécommunications & Numérique",
+    logo: "https://res.cloudinary.com/dbzkhhtwx/image/upload/v1795120002/ajs/exposants/t8ca6sxgmwis8tbrr7wx.jpg",
+    logo_url: "https://res.cloudinary.com/dbzkhhtwx/image/upload/v1795120002/ajs/exposants/t8ca6sxgmwis8tbrr7wx.jpg",
+    website: "https://www.djezzy.dz",
+    status: "approved",
+    type: "exhibitor",
+    email: "contact@djezzy.dz",
+    phone: "0770850000",
+    wilaya: "16 - Alger",
+    pack: "Pack Leadership"
+  },
+  {
+    denomination: "Techno",
+    companyName: "Techno",
+    industry: "Papeterie, Fournitures de Bureau & Beaux-Arts",
+    secteur_activite: "Papeterie, Fournitures de Bureau & Beaux-Arts",
+    logo: "https://res.cloudinary.com/dbzkhhtwx/image/upload/v1795120003/ajs/exposants/uyjeknmuzpwiet1flvfs.jpg",
+    logo_url: "https://res.cloudinary.com/dbzkhhtwx/image/upload/v1795120003/ajs/exposants/uyjeknmuzpwiet1flvfs.jpg",
+    website: "https://techno-dz.com",
+    status: "approved",
+    type: "exhibitor",
+    email: "contact@techno-dz.com",
+    phone: "023830000",
+    wilaya: "16 - Alger",
+    pack: "Pack Business"
+  },
+  {
     denomination: "Géant Electronics",
     companyName: "Géant Electronics",
     industry: "Électroménager & Électronique",
