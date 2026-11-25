@@ -180,8 +180,26 @@ export default function RegisterVisitor() {
     const validation = validateVisitorForm(formData);
     if (!validation.valid) {
       setFieldErrors(validation.errors);
-      setError(t('register_visitor.form.validation_error', 'Veuillez corriger les erreurs ci-dessus.'));
+      const fieldLabels = {
+        nom: t('register_visitor.form.nom', 'Nom'),
+        prenom: t('register_visitor.form.prenom', 'Prénom'),
+        email: t('register_visitor.form.email', 'Adresse Email'),
+        phone: t('register_visitor.form.phone', 'Téléphone'),
+        wilaya: t('register_visitor.form.wilaya', 'Wilaya'),
+        fonction: t('register_visitor.form.fonction', 'Fonction')
+      };
+      const failedFields = Object.keys(validation.errors)
+        .map(k => (fieldLabels[k] || k).replace('*', '').trim())
+        .join(', ');
+      setError(`${t('register_visitor.form.validation_error', 'Veuillez corriger le(s) champ(s) ci-dessous')} : ${failedFields}`);
       setIsSubmitting(false);
+
+      const firstErrorKey = Object.keys(validation.errors)[0];
+      const errorElement = document.querySelector(`[name="${firstErrorKey}"]`) || document.getElementById(`field-${firstErrorKey}`);
+      if (errorElement) {
+        errorElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        errorElement.focus();
+      }
       return;
     }
     
@@ -485,51 +503,85 @@ export default function RegisterVisitor() {
                 <form onSubmit={handleSubmit} className="flex flex-col gap-8">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div className="space-y-3">
-                      <label className="block text-slate-800 font-bold text-sm tracking-wide">{t('register_visitor.form.nom', 'Nom *')}</label>
+                      <label htmlFor="field-nom" className="block text-slate-800 font-bold text-sm tracking-wide">{t('register_visitor.form.nom', 'Nom *')}</label>
                       <input 
-                        type="text" required value={formData.nom} onChange={e => setFormData({...formData, nom: e.target.value})} maxLength={80}
-                        className={`w-full bg-slate-50 border rounded-2xl px-6 py-4 text-slate-900 focus:outline-none focus:border-primary-500 focus:bg-white focus:ring-4 focus:ring-primary-500/10 transition-all placeholder:text-slate-400 font-medium text-lg ${fieldErrors.nom ? 'border-red-400' : 'border-slate-200'}`}
+                        id="field-nom"
+                        name="nom"
+                        type="text" required value={formData.nom} 
+                        onChange={e => {
+                          setFormData({...formData, nom: e.target.value});
+                          if (fieldErrors.nom) setFieldErrors(prev => ({...prev, nom: null}));
+                        }} 
+                        maxLength={80}
+                        className={`w-full bg-slate-50 border rounded-2xl px-6 py-4 text-slate-900 focus:outline-none focus:border-primary-500 focus:bg-white focus:ring-4 focus:ring-primary-500/10 transition-all placeholder:text-slate-400 font-medium text-lg ${fieldErrors.nom ? 'border-red-400 bg-red-50/20 ring-2 ring-red-400/20' : 'border-slate-200'}`}
                         placeholder={t('register_visitor.form.nom_ph', 'Votre nom')}
                       />
-                      {fieldErrors.nom && <p className="text-red-500 text-sm font-medium">{fieldErrors.nom}</p>}
+                      {fieldErrors.nom && <p className="text-red-500 text-sm font-medium flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-red-500 inline-block" />{fieldErrors.nom}</p>}
                     </div>
                     
                     <div className="space-y-3">
-                      <label className="block text-slate-800 font-bold text-sm tracking-wide">{t('register_visitor.form.prenom', 'Prénom *')}</label>
+                      <label htmlFor="field-prenom" className="block text-slate-800 font-bold text-sm tracking-wide">{t('register_visitor.form.prenom', 'Prénom *')}</label>
                       <input 
-                        type="text" required value={formData.prenom} onChange={e => setFormData({...formData, prenom: e.target.value})} maxLength={80}
-                        className={`w-full bg-slate-50 border rounded-2xl px-6 py-4 text-slate-900 focus:outline-none focus:border-primary-500 focus:bg-white focus:ring-4 focus:ring-primary-500/10 transition-all placeholder:text-slate-400 font-medium text-lg ${fieldErrors.prenom ? 'border-red-400' : 'border-slate-200'}`}
+                        id="field-prenom"
+                        name="prenom"
+                        type="text" required value={formData.prenom} 
+                        onChange={e => {
+                          setFormData({...formData, prenom: e.target.value});
+                          if (fieldErrors.prenom) setFieldErrors(prev => ({...prev, prenom: null}));
+                        }} 
+                        maxLength={80}
+                        className={`w-full bg-slate-50 border rounded-2xl px-6 py-4 text-slate-900 focus:outline-none focus:border-primary-500 focus:bg-white focus:ring-4 focus:ring-primary-500/10 transition-all placeholder:text-slate-400 font-medium text-lg ${fieldErrors.prenom ? 'border-red-400 bg-red-50/20 ring-2 ring-red-400/20' : 'border-slate-200'}`}
                         placeholder={t('register_visitor.form.prenom_ph', 'Votre prénom')}
                       />
-                      {fieldErrors.prenom && <p className="text-red-500 text-sm font-medium">{fieldErrors.prenom}</p>}
+                      {fieldErrors.prenom && <p className="text-red-500 text-sm font-medium flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-red-500 inline-block" />{fieldErrors.prenom}</p>}
                     </div>
                   </div>
 
                   <div className="space-y-3">
-                    <label className="block text-slate-800 font-bold text-sm tracking-wide">{t('register_visitor.form.email', 'Adresse Email *')}</label>
+                    <label htmlFor="field-email" className="block text-slate-800 font-bold text-sm tracking-wide">{t('register_visitor.form.email', 'Adresse Email *')}</label>
                     <input 
-                      type="email" required value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 text-slate-900 focus:outline-none focus:border-primary-500 focus:bg-white focus:ring-4 focus:ring-primary-500/10 transition-all placeholder:text-slate-400 font-medium text-lg" 
+                      id="field-email"
+                      name="email"
+                      type="email" required value={formData.email} 
+                      onChange={e => {
+                        setFormData({...formData, email: e.target.value});
+                        if (fieldErrors.email) setFieldErrors(prev => ({...prev, email: null}));
+                      }}
+                      className={`w-full bg-slate-50 border rounded-2xl px-6 py-4 text-slate-900 focus:outline-none focus:border-primary-500 focus:bg-white focus:ring-4 focus:ring-primary-500/10 transition-all placeholder:text-slate-400 font-medium text-lg ${fieldErrors.email ? 'border-red-400 bg-red-50/20 ring-2 ring-red-400/20' : 'border-slate-200'}`} 
                       placeholder="votre@email.com"
                     />
+                    {fieldErrors.email && <p className="text-red-500 text-sm font-medium flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-red-500 inline-block" />{fieldErrors.email}</p>}
                   </div>
 
                   <div className="space-y-3">
-                    <label className="block text-slate-800 font-bold text-sm tracking-wide">{t('register_visitor.form.phone', 'Téléphone *')}</label>
+                    <label htmlFor="field-phone" className="block text-slate-800 font-bold text-sm tracking-wide">{t('register_visitor.form.phone', 'Téléphone *')}</label>
                     <input 
-                      type="tel" required value={formData.phone} onChange={e => setFormData({...formData, phone: e.target.value})}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 text-slate-900 focus:outline-none focus:border-primary-500 focus:bg-white focus:ring-4 focus:ring-primary-500/10 transition-all placeholder:text-slate-400 font-medium text-lg" 
-                      placeholder="+213 5XX XXX XXX"
+                      id="field-phone"
+                      name="phone"
+                      type="tel" required value={formData.phone} 
+                      onChange={e => {
+                        setFormData({...formData, phone: e.target.value});
+                        if (fieldErrors.phone) setFieldErrors(prev => ({...prev, phone: null}));
+                      }}
+                      className={`w-full bg-slate-50 border rounded-2xl px-6 py-4 text-slate-900 focus:outline-none focus:border-primary-500 focus:bg-white focus:ring-4 focus:ring-primary-500/10 transition-all placeholder:text-slate-400 font-medium text-lg ${fieldErrors.phone ? 'border-red-400 bg-red-50/20 ring-2 ring-red-400/20' : 'border-slate-200'}`} 
+                      placeholder="+213 5XX XX XX XX ou +44..."
                     />
+                    {fieldErrors.phone && <p className="text-red-500 text-sm font-medium flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-red-500 inline-block" />{fieldErrors.phone}</p>}
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div className="space-y-3">
-                      <label className="block text-slate-800 font-bold text-sm tracking-wide">{t('register_visitor.form.wilaya', 'Wilaya *')}</label>
+                      <label htmlFor="field-wilaya" className="block text-slate-800 font-bold text-sm tracking-wide">{t('register_visitor.form.wilaya', 'Wilaya *')}</label>
                       <div className="relative">
                         <select 
-                          required value={formData.wilaya} onChange={e => setFormData({...formData, wilaya: e.target.value})}
-                          className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 text-slate-900 focus:outline-none focus:border-primary-500 focus:bg-white focus:ring-4 focus:ring-primary-500/10 transition-all appearance-none font-medium text-lg" 
+                          id="field-wilaya"
+                          name="wilaya"
+                          required value={formData.wilaya} 
+                          onChange={e => {
+                            setFormData({...formData, wilaya: e.target.value});
+                            if (fieldErrors.wilaya) setFieldErrors(prev => ({...prev, wilaya: null}));
+                          }}
+                          className={`w-full bg-slate-50 border rounded-2xl px-6 py-4 text-slate-900 focus:outline-none focus:border-primary-500 focus:bg-white focus:ring-4 focus:ring-primary-500/10 transition-all appearance-none font-medium text-lg ${fieldErrors.wilaya ? 'border-red-400 bg-red-50/20 ring-2 ring-red-400/20' : 'border-slate-200'}`} 
                         >
                           <option value="" disabled>{t('register_visitor.form.wilaya_ph', 'Sélectionnez votre wilaya')}</option>
                           {WILAYAS.map((w, i) => (
@@ -538,15 +590,23 @@ export default function RegisterVisitor() {
                         </select>
                         <ChevronDown className="absolute right-6 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" size={20} />
                       </div>
+                      {fieldErrors.wilaya && <p className="text-red-500 text-sm font-medium flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-red-500 inline-block" />{fieldErrors.wilaya}</p>}
                     </div>
 
                     <div className="space-y-3">
-                      <label className="block text-slate-800 font-bold text-sm tracking-wide">{t('register_visitor.form.fonction', 'Fonction *')}</label>
+                      <label htmlFor="field-fonction" className="block text-slate-800 font-bold text-sm tracking-wide">{t('register_visitor.form.fonction', 'Fonction *')}</label>
                       <input 
-                        type="text" required value={formData.fonction} onChange={e => setFormData({...formData, fonction: e.target.value})}
-                        placeholder={t('register_visitor.form.fonction_ph', 'Ex: Développeur...')}
-                        className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 text-slate-900 focus:outline-none focus:border-primary-500 focus:bg-white focus:ring-4 focus:ring-primary-500/10 transition-all placeholder:text-slate-400 font-medium text-lg" 
+                        id="field-fonction"
+                        name="fonction"
+                        type="text" required value={formData.fonction} 
+                        onChange={e => {
+                          setFormData({...formData, fonction: e.target.value});
+                          if (fieldErrors.fonction) setFieldErrors(prev => ({...prev, fonction: null}));
+                        }}
+                        placeholder={t('register_visitor.form.fonction_ph', 'Ex: Développeur, Manager, RH...')}
+                        className={`w-full bg-slate-50 border rounded-2xl px-6 py-4 text-slate-900 focus:outline-none focus:border-primary-500 focus:bg-white focus:ring-4 focus:ring-primary-500/10 transition-all placeholder:text-slate-400 font-medium text-lg ${fieldErrors.fonction ? 'border-red-400 bg-red-50/20 ring-2 ring-red-400/20' : 'border-slate-200'}`} 
                       />
+                      {fieldErrors.fonction && <p className="text-red-500 text-sm font-medium flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-red-500 inline-block" />{fieldErrors.fonction}</p>}
                     </div>
                   </div>
 

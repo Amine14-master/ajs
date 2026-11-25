@@ -4,14 +4,18 @@
  * via Firebase Security Rules server-side.
  */
 
-// Phone: Algerian format (+213 or 0 followed by 5/6/7 + 8 digits)
-const PHONE_REGEX = /^(\+213|0)(5|6|7)\d{8}$/;
+// Phone: Algerian format or standard international format (+ or 00, country code, 7-15 digits)
+const ALGERIAN_PHONE_REGEX = /^(\+213|00213|0)(5|6|7|2|3|4)\d{8}$/;
+const INTERNATIONAL_PHONE_REGEX = /^(\+|00)?[1-9]\d{6,14}$/;
 
 // Email: standard email regex
 const EMAIL_REGEX = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/;
 
 // Name: 2-80 chars, letters, spaces, hyphens, apostrophes
 const NAME_REGEX = /^[\p{L}\s'\-]{2,80}$/u;
+
+// Function / Job title: 2-80 chars, letters, numbers, spaces, common punctuation (. , / & ( ) - ' +)
+const FONCTION_REGEX = /^[\p{L}\p{N}\s'\-./&()+]{2,80}$/u;
 
 // Max field lengths
 const MAX_NAME_LENGTH = 80;
@@ -30,12 +34,15 @@ export function sanitizeString(str) {
 }
 
 /**
- * Validate a phone number (Algerian format)
+ * Validate a phone number (Algerian or international format)
  */
 export function validatePhone(phone) {
+  if (!phone || typeof phone !== 'string') {
+    return { valid: false, error: 'Numéro de téléphone requis.' };
+  }
   const cleaned = phone.replace(/[\s\-().]/g, '');
-  if (!PHONE_REGEX.test(cleaned)) {
-    return { valid: false, error: 'Numéro de téléphone invalide. Format: 05/06/07 XX XX XX XX' };
+  if (!ALGERIAN_PHONE_REGEX.test(cleaned) && !INTERNATIONAL_PHONE_REGEX.test(cleaned)) {
+    return { valid: false, error: 'Numéro de téléphone invalide (ex: 0555123456 ou +44 7702 940993).' };
   }
   return { valid: true, cleaned };
 }
@@ -49,7 +56,7 @@ export function validateEmail(email) {
     return { valid: false, error: 'Adresse email trop longue.' };
   }
   if (!EMAIL_REGEX.test(trimmed)) {
-    return { valid: false, error: 'Adresse email invalide.' };
+    return { valid: false, error: 'Adresse email invalide (ex: nom@domaine.com).' };
   }
   return { valid: true, cleaned: trimmed };
 }
@@ -66,6 +73,23 @@ export function validateName(name) {
     return { valid: false, error: `Maximum ${MAX_NAME_LENGTH} caractères.` };
   }
   if (!NAME_REGEX.test(trimmed)) {
+    return { valid: false, error: 'Caractères non valides détectés.' };
+  }
+  return { valid: true, cleaned: trimmed };
+}
+
+/**
+ * Validate a job title / function field
+ */
+export function validateFonction(fonction) {
+  const trimmed = sanitizeString(fonction);
+  if (trimmed.length < 2) {
+    return { valid: false, error: 'Doit contenir au moins 2 caractères.' };
+  }
+  if (trimmed.length > MAX_NAME_LENGTH) {
+    return { valid: false, error: `Maximum ${MAX_NAME_LENGTH} caractères.` };
+  }
+  if (!FONCTION_REGEX.test(trimmed)) {
     return { valid: false, error: 'Caractères non valides détectés.' };
   }
   return { valid: true, cleaned: trimmed };
@@ -118,7 +142,7 @@ export function validateVisitorForm(data) {
     errors.wilaya = 'Veuillez sélectionner une wilaya.';
   }
   
-  const fonctionResult = validateName(data.fonction);
+  const fonctionResult = validateFonction(data.fonction);
   if (!fonctionResult.valid) errors.fonction = fonctionResult.error;
   
   return {

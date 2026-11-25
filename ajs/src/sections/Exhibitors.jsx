@@ -27,18 +27,6 @@ const cardVariants = {
   })
 };
 
-const getShortSector = (ex) => {
-  const name = (ex.companyName || ex.denomination || '').toLowerCase();
-  if (name.includes('djezzy')) return 'Télécom';
-  if (name.includes('techno')) return 'Papeterie';
-  if (name.includes('géant') || name.includes('geant')) return 'Électronique';
-  if (name.includes('sophal')) return 'Pharmacie';
-  if (name.includes('kids') || name.includes('mailyss')) return 'Petite Enfance';
-  if (name.includes('come')) return 'Services';
-  if (name.includes('ifact') || name.includes('itact')) return 'Formation';
-  return 'Exposant';
-};
-
 function ExhibitorLogo({ ex }) {
   const [imgFailed, setImgFailed] = useState(false);
   const name = ex.denomination || ex.companyName;
@@ -175,7 +163,6 @@ export default function Exhibitors({ limit }) {
         >
           {displayedExhibitors.map((ex, idx) => {
             const name = ex.denomination || ex.companyName;
-            const sector = getShortSector(ex);
             const CardContent = (
               <div className="relative w-full h-full rounded-[calc(2rem-1.5px)] bg-gradient-to-b from-white via-white/98 to-slate-50/90 p-4 sm:p-5 flex flex-col justify-between overflow-hidden shadow-[0_1px_2px_rgba(0,0,0,0.02),inset_0_1px_1px_rgba(255,255,255,1)]">
                 {/* Top Glowing Neon Accent Bar */}
@@ -185,15 +172,8 @@ export default function Exhibitors({ limit }) {
                 <div className="absolute top-0 inset-x-0 h-20 bg-gradient-to-b from-white/90 via-white/30 to-transparent pointer-events-none" />
                 <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
 
-                {/* Top Bar: Sector Tag + Action Arrow */}
-                <div className="relative z-10 w-full flex items-center justify-between gap-2">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100/90 group-hover:bg-primary-50 border border-slate-200/70 group-hover:border-primary-200/80 transition-colors duration-300">
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary-500 animate-pulse" />
-                    <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-600 group-hover:text-primary-700 transition-colors duration-300">
-                      {sector}
-                    </span>
-                  </div>
-
+                {/* Top Bar: Action Arrow */}
+                <div className="relative z-10 w-full flex items-center justify-end">
                   <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-100/90 group-hover:bg-primary-600 text-slate-400 group-hover:text-white border border-slate-200/70 group-hover:border-primary-600 flex items-center justify-center transition-all duration-300 shadow-xs group-hover:scale-110">
                     <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
                   </div>
