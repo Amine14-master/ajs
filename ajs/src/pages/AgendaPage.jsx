@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { Calendar, MapPin, Clock, CheckCircle2, Sparkles, User } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
+import SetifGallery from '../components/SetifGallery';
 
 export default function AgendaPage() {
   const { t } = useTranslation();
@@ -225,6 +226,8 @@ export default function AgendaPage() {
           </div>
         </motion.div>
 
+        {/* Sétif 2026 Gallery (images & vidéos) */}
+        <SetifGallery />
 
       </div>
     </div>
