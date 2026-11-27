@@ -2,11 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { db } from '../firebase';
 import { ref, onValue } from 'firebase/database';
 import { motion } from 'framer-motion';
-import { Calendar, MapPin, Clock, ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
-import Button from '../components/Button';
+import { Calendar, MapPin, Clock, CheckCircle2, Sparkles, User } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import SetifGallery from '../components/SetifGallery';
 
 export default function AgendaPage() {
   const { t } = useTranslation();
@@ -37,33 +35,18 @@ export default function AgendaPage() {
   }, []);
 
   const upcomingEvent = {
-    title: t('agenda_page.event_oran_title', 'Algeria Job Summit â€“ Ã‰dition Oran'),
-    date: t('agenda_page.event_oran_date', '10â€“12 janvier 2027'),
-    time: t('agenda_page.event_oran_time', '09:00 â€“ 18:00'),
-    location: t('agenda_page.event_oran_loc', 'Centre des Conventions d\'Oran â€“ CCO'),
-    description: t('agenda_page.event_oran_desc', 'Rejoignez-nous pour la prochaine Ã©dition majeure de l\'Algeria Job Summit Ã  Oran. Un carrefour incontournable pour les opportunitÃ©s professionnelles, l\'entrepreneuriat et l\'innovation dans l\'Ouest algÃ©rien.'),
+    title: t('agenda_page.event_oran_title', 'Algeria Job Summit – Édition Oran'),
+    date: t('agenda_page.event_oran_date', '10–12 janvier 2027'),
+    time: t('agenda_page.event_oran_time', '09:00 – 18:00'),
+    location: t('agenda_page.event_oran_loc', 'Centre des Conventions d\'Oran – CCO'),
+    description: t('agenda_page.event_oran_desc', 'Rejoignez-nous pour la prochaine édition majeure de l\'Algeria Job Summit à Oran. Un carrefour incontournable pour les opportunités professionnelles, l\'entrepreneuriat et l\'innovation dans l\'Ouest algérien.'),
     highlights: [
       t('agenda_page.event_oran_h1', 'Espace d\'exposition avec plus de 100 entreprises et institutions'),
-      t('agenda_page.event_oran_h2', 'Cycle de confÃ©rences et panels animÃ©s par des experts'),
-      t('agenda_page.event_oran_h3', 'Ateliers de coaching CV et prÃ©paration aux entretiens'),
-      t('agenda_page.event_oran_h4', 'Espace networking VIP pour dÃ©cideurs et recruteurs')
+      t('agenda_page.event_oran_h2', 'Cycle de conférences et panels animés par des experts'),
+      t('agenda_page.event_oran_h3', 'Ateliers de coaching CV et préparation aux entretiens'),
+      t('agenda_page.event_oran_h4', 'Espace networking VIP pour décideurs et recruteurs')
     ]
   };
-
-  const pastEvents = [
-    {
-      title: t('agenda_page.event_past1_title', 'Algeria Job Summit â€“ Ã‰dition Alger'),
-      date: t('agenda_page.event_past1_date', '12 â€“ 14 Mai 2024'),
-      location: t('agenda_page.event_past1_loc', 'Safex, Alger'),
-      status: t('agenda_page.status_done', 'TerminÃ©')
-    },
-    {
-      title: t('agenda_page.event_past2_title', 'AJS Tech & Innovation'),
-      date: t('agenda_page.event_past2_date', 'Octobre 2023'),
-      location: t('agenda_page.event_past2_loc', 'Oran, AlgÃ©rie'),
-      status: t('agenda_page.status_done', 'TerminÃ©')
-    }
-  ];
 
   return (
     <div className="pt-24 pb-20 min-h-screen bg-slate-50 relative overflow-hidden">
@@ -96,7 +79,7 @@ export default function AgendaPage() {
           </h1>
 
           <p className="text-lg md:text-xl text-slate-600 font-medium leading-relaxed max-w-2xl mx-auto">
-            {t('agenda_page.desc', 'DÃ©couvrez nos prochains Ã©vÃ©nements et prÃ©parez-vous Ã  transformer votre avenir professionnel avec l\'Algeria Job Summit.')}
+            {t('agenda_page.desc', 'Découvrez nos prochains événements et préparez-vous à transformer votre avenir professionnel avec l\'Algeria Job Summit.')}
           </p>
         </motion.div>
 
@@ -106,7 +89,7 @@ export default function AgendaPage() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="relative bg-white rounded-[2.5rem] shadow-xl border border-slate-200/80 overflow-hidden mb-24"
+          className="relative bg-white rounded-[2.5rem] shadow-xl border border-slate-200/80 overflow-hidden mb-16"
         >
           <div className="grid lg:grid-cols-12 gap-0">
             {/* Left Info Column */}
@@ -114,7 +97,7 @@ export default function AgendaPage() {
               <div>
                 <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-secondary-50 text-secondary-700 font-bold rounded-full text-xs uppercase tracking-wider mb-6 border border-secondary-200/80 shadow-xs">
                   <span className="w-2 h-2 rounded-full bg-secondary-500 animate-pulse" />
-                  {t('agenda_page.tag', 'Prochain Ã‰vÃ©nement')}
+                  {t('agenda_page.tag', 'Prochain Événement')}
                 </div>
                 
                 <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-4 tracking-tight leading-tight">
@@ -182,7 +165,7 @@ export default function AgendaPage() {
               <div>
                 <h3 className="text-2xl font-black text-white mb-6 flex items-center gap-2 border-b border-slate-800 pb-4">
                   <Sparkles className="text-secondary-400" size={20} />
-                  {t('agenda_page.program_title', 'Programme des Sessions')}
+                  {t('agenda_page.program_title', 'Au programme :')}
                 </h3>
                 
                 {programmeDays.length > 0 ? (
@@ -190,7 +173,7 @@ export default function AgendaPage() {
                     {programmeDays.map((day) => (
                       <div key={day.id} className="space-y-3">
                         <h4 className="text-base font-bold text-amber-400 border-b border-slate-800 pb-2 flex items-center justify-between">
-                          <span>{day.title}</span>
+                          <span>{day.title || day.name}</span>
                           <span className="text-slate-400 text-xs font-medium">{day.date}</span>
                         </h4>
                         <ul className="space-y-4">
@@ -201,8 +184,18 @@ export default function AgendaPage() {
                               </div>
                               <div className="min-w-0 flex-1">
                                 <span className="text-white font-bold text-sm block leading-snug">{event.title}</span>
-                                {event.speaker && <span className="text-slate-300 text-xs font-medium block mt-1">ðŸ—£ï¸ {event.speaker}</span>}
-                                {event.location && <span className="text-slate-400 text-xs font-medium block mt-0.5">ðŸ“ {event.location}</span>}
+                                {event.speaker && (
+                                  <span className="text-slate-300 text-xs font-medium flex items-center gap-1.5 mt-1">
+                                    <User size={13} className="text-secondary-400 shrink-0" />
+                                    <span>{event.speaker}</span>
+                                  </span>
+                                )}
+                                {event.location && (
+                                  <span className="text-slate-400 text-xs font-medium flex items-center gap-1.5 mt-0.5">
+                                    <MapPin size={13} className="text-amber-400 shrink-0" />
+                                    <span>{event.location}</span>
+                                  </span>
+                                )}
                               </div>
                             </li>
                           ))}
@@ -232,64 +225,6 @@ export default function AgendaPage() {
           </div>
         </motion.div>
 
-        {/* Timeline / Past Events */}
-        <div className="max-w-4xl mx-auto">
-          <motion.h3 
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-3xl font-black text-slate-900 mb-12 text-center tracking-tight"
-          >
-            {t('agenda_page.past_title', 'Ã‰vÃ©nements PrÃ©cÃ©dents')}
-          </motion.h3>
-          
-          <div className="relative border-l-4 border-sky-200 ml-6 md:ml-12 space-y-8 pb-8">
-            {pastEvents.map((event, idx) => (
-              <motion.div 
-                key={idx}
-                initial={{ opacity: 0, x: -25 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="relative pl-8 md:pl-12"
-              >
-                {/* Timeline dot */}
-                <div className="absolute -left-[15px] top-4 w-7 h-7 rounded-full bg-sky-100 border-4 border-white shadow-md flex items-center justify-center">
-                  <div className="w-2.5 h-2.5 rounded-full bg-primary-600"></div>
-                </div>
-                
-                <div className="bg-white p-6 md:p-8 rounded-3xl shadow-sm border border-slate-200/90 hover:shadow-md transition-shadow">
-                  <div className="inline-block px-3 py-1 bg-slate-100 text-slate-600 font-extrabold text-xs rounded-full uppercase tracking-wider mb-3">
-                    {event.status}
-                  </div>
-                  <h4 className="text-2xl font-black text-slate-900 mb-3">{event.title}</h4>
-                  <div className="flex flex-wrap items-center gap-6 text-slate-600 font-medium text-sm">
-                    <div className="flex items-center gap-2">
-                      <Calendar size={18} className="text-primary-600" />
-                      <span>{event.date}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <MapPin size={18} className="text-primary-600" />
-                      <span>{event.location}</span>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-          
-          <div className="text-center mt-12">
-            <Link 
-              to="/archive" 
-              className="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 px-8 rounded-full shadow-md hover:scale-105 transition-all text-sm uppercase tracking-wider"
-            >
-              {t('agenda_page.btn_archive', 'Explorer les Galeries Photos')}
-              <ArrowRight size={18} />
-            </Link>
-          </div>
-        </div>
-        {/* Sétif 2026 Gallery */}
-        <SetifGallery />
 
       </div>
     </div>
