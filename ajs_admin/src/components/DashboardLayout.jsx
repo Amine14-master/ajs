@@ -31,6 +31,27 @@ export default function DashboardLayout() {
     }
   }, [location.pathname]);
 
+  // Listen for modal toggle events to automatically hide/restore sidebar
+  useEffect(() => {
+    const handleHideSidebar = () => {
+      setIsSidebarOpen(false);
+    };
+
+    const handleRestoreSidebar = () => {
+      if (window.innerWidth >= 1024) {
+        setIsSidebarOpen(true);
+      }
+    };
+
+    window.addEventListener('ajs:hide-sidebar', handleHideSidebar);
+    window.addEventListener('ajs:restore-sidebar', handleRestoreSidebar);
+
+    return () => {
+      window.removeEventListener('ajs:hide-sidebar', handleHideSidebar);
+      window.removeEventListener('ajs:restore-sidebar', handleRestoreSidebar);
+    };
+  }, []);
+
   return (
     <div className="flex min-h-screen bg-bg-main text-text-main font-sans selection:bg-primary-500/30 selection:text-primary-300 relative overflow-hidden">
       {/* Drifting gradient mesh background */}

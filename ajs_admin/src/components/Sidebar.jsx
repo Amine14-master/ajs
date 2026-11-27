@@ -32,7 +32,7 @@ export default function Sidebar({ isOpen, setIsOpen }) {
 
   return (
     <aside className={cn(
-      "w-64 bg-white/95 lg:bg-white/75 backdrop-blur-xl border-r border-border-subtle h-screen flex flex-col shadow-[0_10px_30px_rgba(0,0,0,0.03)] z-50 transition-all duration-300 ease-in-out fixed left-0 top-0",
+      "w-64 bg-white/95 lg:bg-white/75 backdrop-blur-xl border-r border-border-subtle h-screen flex flex-col shadow-[0_10px_30px_rgba(0,0,0,0.03)] z-40 transition-all duration-300 ease-in-out fixed left-0 top-0",
       isOpen ? "translate-x-0" : "-translate-x-full"
     )}>
       <div className="p-6 border-b border-border-subtle flex items-center justify-between">

@@ -15,7 +15,11 @@ export default function ApprovalRequests() {
   const fetchRequests = async () => {
     setLoading(true);
     try {
-      const [exhSnap, spoSnap] = await Promise.all([get(ref(db, 'exhibitors')), get(ref(db, 'sponsors'))]);
+      const [exhSnap, spoSnap, spkSnap] = await Promise.all([
+        get(ref(db, 'exhibitors')), 
+        get(ref(db, 'sponsors')),
+        get(ref(db, 'speakers'))
+      ]);
       
       const data = [];
       if (exhSnap.exists()) {
@@ -31,6 +35,21 @@ export default function ApprovalRequests() {
           const val = child.val();
           if (val.status === 'pending') {
             data.push({ id: child.key, collection: 'sponsors', ...val });
+          }
+        });
+      }
+      if (spkSnap.exists()) {
+        spkSnap.forEach(child => {
+          const val = child.val();
+          if (val.status === 'pending') {
+            data.push({ 
+              id: child.key, 
+              collection: 'speakers', 
+              ...val, 
+              denomination: `${val.nom || ''} ${val.prenom || ''}`.trim() || 'Intervenant',
+              companyName: `${val.nom || ''} ${val.prenom || ''}`.trim() || 'Intervenant',
+              secteur_activite: val.thematique || val.format || 'Intervention'
+            });
           }
         });
       }

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { db } from '../firebase';
-import { ref, get, update, remove, push, set } from 'firebase/database';
+import { ref, get, update, remove, push, set, onValue } from 'firebase/database';
 import { Building2, Search, Download, Trash2, Edit, Plus } from 'lucide-react';
 import GlassCard from '../components/GlassCard';
 import EditCompanyModal from '../components/EditCompanyModal';
@@ -22,37 +22,48 @@ export default function CompaniesList() {
   const containerRef = useRef(null);
 
   useEffect(() => {
-    const fetchCompanies = async () => {
-      try {
-        const exhibitorsSnap = await get(ref(db, 'exhibitors'));
-        const sponsorsSnap = await get(ref(db, 'sponsors'));
-        
-        const data = [];
-        if (exhibitorsSnap.exists()) {
-          exhibitorsSnap.forEach((child) => {
-            const val = child.val();
-            data.push({ id: child.key, collection: 'Exposant', ...val });
-          });
-        }
-        if (sponsorsSnap.exists()) {
-          sponsorsSnap.forEach((child) => {
-            const val = child.val();
-            data.push({ id: child.key, collection: 'Sponsor', ...val });
-          });
-        }
-        
-        // Sort newest first
-        data.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-        
-        setCompanies(data);
-      } catch (error) {
-        console.error("Error fetching companies:", error);
-      } finally {
-        setLoading(false);
-      }
+    let exhibitorsData = [];
+    let sponsorsData = [];
+
+    const updateCombined = () => {
+      const data = [...exhibitorsData, ...sponsorsData];
+      data.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      setCompanies(data);
+      setLoading(false);
     };
 
-    fetchCompanies();
+    const unsubExhibitors = onValue(ref(db, 'exhibitors'), (snap) => {
+      const list = [];
+      if (snap.exists()) {
+        snap.forEach((child) => {
+          list.push({ id: child.key, collection: 'Exposant', ...child.val() });
+        });
+      }
+      exhibitorsData = list;
+      updateCombined();
+    }, (err) => {
+      console.error("Error fetching exhibitors:", err);
+      setLoading(false);
+    });
+
+    const unsubSponsors = onValue(ref(db, 'sponsors'), (snap) => {
+      const list = [];
+      if (snap.exists()) {
+        snap.forEach((child) => {
+          list.push({ id: child.key, collection: 'Sponsor', ...child.val() });
+        });
+      }
+      sponsorsData = list;
+      updateCombined();
+    }, (err) => {
+      console.error("Error fetching sponsors:", err);
+      setLoading(false);
+    });
+
+    return () => {
+      unsubExhibitors();
+      unsubSponsors();
+    };
   }, []);
 
   const filteredCompanies = companies.filter(c => 
@@ -137,18 +148,31 @@ export default function CompaniesList() {
 
   const handleSaveEdit = async (id, collection, updatedData) => {
     try {
-      const dbCollection = collection === 'Exposant' ? 'exhibitors' : 'sponsors';
+      const targetCollection = collection || (activeTab === 'Sponsor' ? 'Sponsor' : 'Exposant');
+      const dbCollection = targetCollection === 'Exposant' ? 'exhibitors' : 'sponsors';
       
       if (id) {
-        await update(ref(db, `${dbCollection}/${id}`), updatedData);
-        setCompanies(prev => prev.map(c => 
-          c.id === id ? { ...c, ...updatedData } : c
-        ));
+        const previousCollection = editingCompany?.collection;
+        if (previousCollection && previousCollection !== targetCollection) {
+          const oldDbCollection = previousCollection === 'Exposant' ? 'exhibitors' : 'sponsors';
+          const { id: _id, collection: _col, isNew: _isNew, ...existingFields } = editingCompany;
+          const mergedData = { ...existingFields, ...updatedData };
+          await set(ref(db, `${dbCollection}/${id}`), mergedData);
+          await remove(ref(db, `${oldDbCollection}/${id}`));
+          setCompanies(prev => prev.map(c =>
+            c.id === id ? { ...c, ...mergedData, collection: targetCollection } : c
+          ));
+        } else {
+          await update(ref(db, `${dbCollection}/${id}`), updatedData);
+          setCompanies(prev => prev.map(c => 
+            c.id === id ? { ...c, ...updatedData, collection: targetCollection } : c
+          ));
+        }
       } else {
         const newRef = push(ref(db, dbCollection));
         const newData = { ...updatedData, createdAt: Date.now() };
         await set(newRef, newData);
-        setCompanies(prev => [{ id: newRef.key, collection, ...newData }, ...prev].sort((a, b) => b.createdAt - a.createdAt));
+        setCompanies(prev => [{ id: newRef.key, collection: targetCollection, ...newData }, ...prev].sort((a, b) => b.createdAt - a.createdAt));
       }
       
       setEditingCompany(null);
@@ -319,13 +343,17 @@ export default function CompaniesList() {
                     </td>
                     <td className="p-4">
                       <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider ${
-                        company.status === 'approved' ? 'bg-green-500/10 text-green-600 border border-green-500/20' :
+                        company.status === 'approved' || company.status === 'accepted' ? 'bg-green-500/10 text-green-600 border border-green-500/20' :
                         company.status === 'scanné' ? 'bg-purple-500/10 text-purple-600 border border-purple-500/20' :
                         company.status === 'pending' ? 'bg-yellow-500/10 text-yellow-600 border border-yellow-500/20' :
                         company.status === 'declined' ? 'bg-red-500/10 text-red-600 border border-red-500/20' :
                         'bg-slate-500/10 text-slate-600 border border-slate-500/20'
                       }`}>
-                        {company.status || 'Inconnu'}
+                        {company.status === 'approved' || company.status === 'accepted' ? 'Accepté' :
+                         company.status === 'pending' ? 'En attente' :
+                         company.status === 'declined' ? 'Refusé' :
+                         company.status === 'scanné' ? 'Scanné' :
+                         (company.status || 'Inconnu')}
                       </span>
                     </td>
                     <td className="p-4">
@@ -374,7 +402,8 @@ export default function CompaniesList() {
 
       {editingCompany && (
         <EditCompanyModal 
-          company={editingCompany.isNew ? null : editingCompany} 
+          company={editingCompany} 
+          initialCollection={editingCompany.collection || activeTab}
           onClose={() => setEditingCompany(null)}
           onSave={handleSaveEdit}
         />

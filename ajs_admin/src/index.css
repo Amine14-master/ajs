@@ -110,3 +110,17 @@ html {
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8; 
 }
+
+/* Ensure modal overlays take precedence over sidebar and sidebar is cleanly hidden */
+body.modal-open aside {
+  transform: translateX(-100%) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+  transition: all 0.25s ease-in-out !important;
+}
+
+body.modal-open main {
+  margin-left: 0 !important;
+  transition: all 0.25s ease-in-out !important;
+}

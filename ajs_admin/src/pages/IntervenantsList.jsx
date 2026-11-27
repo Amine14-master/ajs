@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { db } from '../firebase';
-import { ref, get, update, remove } from 'firebase/database';
+import { ref, get, update, remove, onValue } from 'firebase/database';
 import { Search, Download, Check, X, Mic, ExternalLink, Loader2, Phone } from 'lucide-react';
 import GlassCard from '../components/GlassCard';
 import gsap from 'gsap';
@@ -15,28 +15,32 @@ export default function IntervenantsList() {
   const containerRef = useRef(null);
 
   useEffect(() => {
-    fetchSpeakers();
-  }, []);
-
-  const fetchSpeakers = async () => {
-    try {
-      const snapshot = await get(ref(db, 'speakers'));
-      const data = [];
-      if (snapshot.exists()) {
-        snapshot.forEach((childSnapshot) => {
-          data.push({ id: childSnapshot.key, ...childSnapshot.val() });
-        });
+    setLoading(true);
+    const speakersRef = ref(db, 'speakers');
+    const unsubscribe = onValue(speakersRef, (snapshot) => {
+      try {
+        const data = [];
+        if (snapshot.exists()) {
+          snapshot.forEach((childSnapshot) => {
+            data.push({ id: childSnapshot.key, ...childSnapshot.val() });
+          });
+        }
+        
+        // Sort newest first
+        data.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        setSpeakers(data);
+      } catch (error) {
+        console.error("Error processing speakers:", error);
+      } finally {
+        setLoading(false);
       }
-      
-      // Sort newest first
-      data.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      setSpeakers(data);
-    } catch (error) {
-      console.error("Error fetching speakers:", error);
-    } finally {
+    }, (error) => {
+      console.error("Error fetching speakers listener:", error);
       setLoading(false);
-    }
-  };
+    });
+
+    return () => unsubscribe();
+  }, []);
 
   const handleUpdateStatus = async (id, newStatus) => {
     setUpdating(id);
