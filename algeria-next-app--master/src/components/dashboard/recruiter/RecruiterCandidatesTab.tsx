@@ -58,7 +58,7 @@ export const RecruiterCandidatesTab: React.FC<RecruiterCandidatesTabProps> = ({
         <div>
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold mb-3 backdrop-blur-sm">
             <span className="material-symbols-outlined text-sm">person_search</span>
-            <span>Gestion des Candidatures & Recrutement Sommet</span>
+            <span>Gestion des Candidatures &amp; Recrutement</span>
           </span>
           <h2 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
             Gestion Complète de Tous les Candidats
@@ -265,7 +265,7 @@ export const RecruiterCandidatesTab: React.FC<RecruiterCandidatesTabProps> = ({
                     {app.status === "selected" && (
                       <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-[10px] font-extrabold flex items-center gap-1">
                         <span className="material-symbols-outlined text-[13px] text-emerald-600">verified</span>
-                        <span>Retenu au Sommet</span>
+                        <span>Retenu</span>
                       </span>
                     )}
                     {app.status === "rejected" && (
@@ -428,7 +428,7 @@ export const RecruiterCandidatesTab: React.FC<RecruiterCandidatesTabProps> = ({
                     <option value="applied">Reçue</option>
                     <option value="reviewing">En cours d&apos;examen</option>
                     <option value="interview">Convocation Entretien</option>
-                    <option value="selected">Retenu au Sommet</option>
+                    <option value="selected">Retenu (Accepté)</option>
                     <option value="rejected">Non Retenu</option>
                   </select>
                 </div>

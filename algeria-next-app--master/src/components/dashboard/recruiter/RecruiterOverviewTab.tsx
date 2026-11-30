@@ -54,7 +54,7 @@ export const RecruiterOverviewTab: React.FC<RecruiterOverviewTabProps> = ({
           <div>
             <h4 className="font-extrabold text-sm text-rose-950">Accès Entreprise Refusé</h4>
             <p className="text-xs text-rose-800/90 mt-1 leading-relaxed">
-              Votre demande d&apos;accès recruteur n&apos;a pas été validée. Veuillez contacter le support Algeria Job Summit pour plus d&apos;informations.
+              Votre demande d&apos;accès recruteur n&apos;a pas été validée. Veuillez contacter le support AJS Talents pour plus d&apos;informations.
             </p>
           </div>
         </div>
@@ -69,7 +69,7 @@ export const RecruiterOverviewTab: React.FC<RecruiterOverviewTabProps> = ({
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-white/90 border border-white/15 text-xs font-bold mb-3 backdrop-blur-sm">
               <span className="material-symbols-outlined text-sm text-[#ed952b]">stars</span>
-              <span>Espace Entreprise • Algeria Job Summit 2026</span>
+              <span>Espace Entreprise • AJS Talents</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
               Bonjour, {company?.companyName || "Entreprise"} 👋

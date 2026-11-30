@@ -85,7 +85,7 @@ export default function SchoolAdModal({
               rows={2}
               value={adDescription}
               onChange={(e) => setAdDescription(e.target.value)}
-              placeholder="Ex: Obtenez votre certification internationale et boostez vos opportunités d'embauche au Sommet."
+              placeholder="Ex: Obtenez votre certification internationale et boostez votre employabilité."
               className="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs sm:text-sm font-medium focus:bg-white focus:border-amber-500 focus:outline-none"
             />
           </div>

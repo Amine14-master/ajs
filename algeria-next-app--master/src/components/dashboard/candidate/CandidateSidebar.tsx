@@ -230,8 +230,8 @@ export default function CandidateSidebar({
             }`}
             title={sidebarCollapsed ? "Retour au portail" : undefined}
           >
-            <span className="material-symbols-outlined text-lg text-slate-500">public</span>
-            {!sidebarCollapsed && <span>Portail Sommet</span>}
+            <span className="material-symbols-outlined text-lg text-[#f97316]">public</span>
+            {!sidebarCollapsed && <span>Portail Emploi</span>}
           </Link>
           <button
             onClick={onSignOut}

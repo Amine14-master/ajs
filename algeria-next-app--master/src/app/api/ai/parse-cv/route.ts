@@ -273,12 +273,12 @@ export async function POST(req: Request) {
     try {
       const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
       const model = genAI.getGenerativeModel({
-        model: "gemini-1.5-flash",
+        model: "gemini-3.8-flash",
         generationConfig: { responseMimeType: "application/json" },
       });
 
-      const systemPrompt = `Tu es le moteur d'intelligence artificielle expert en ressources humaines et analyse de CV du salon national Algeria Job Summit (AJS).
-Ton rôle est d'analyser le CV ou la description fournie et d'extraire fidèlement les informations du candidat en JSON strictement valide.
+      const systemPrompt = `Tu es le moteur d'intelligence artificielle expert en ressources humaines et analyse de CV de la plateforme AJS Talents.
+Ton rôle est d'analyser le CV ou la description fournie et d'extraire fidèlement les informations réelles du candidat en JSON strictement valide.
 
 Voici le schéma JSON attendu :
 {
@@ -288,7 +288,34 @@ Voici le schéma JSON attendu :
   "phone": (string) Le numéro de téléphone algérien détecté au format 05xx / 06xx / 07xx (ex: "0550 12 34 56"),
   "location": (string) La Wilaya de résidence parmi les 58 Wilayas d'Algérie (ex: "Alger", "Oran", "Constantine", "Blida", "Sétif"),
   "bio": (string) Une présentation courte et valorisante (2-3 phrases maximum) rédigée à la première personne,
-  "skills": (tableau de strings) 5 à 10 compétences clés techniques ou managériales détectées
+  "linkedin": (string) Profil LinkedIn ou "",
+  "portfolio": (string) Portfolio ou GitHub ou "",
+  "skills": (tableau de strings) 5 à 10 compétences clés techniques ou managériales détectées,
+  "computerSkills": (tableau de strings) Logiciels, frameworks, ERP, outils bureautiques détectés,
+  "experiences": [
+    {
+      "title": (string) Intitulé du poste,
+      "company": (string) Entreprise,
+      "location": (string) Ville/Wilaya,
+      "period": (string) Dates (ex: "2021 – Présent"),
+      "description": (string) Missions et tâches résumées
+    }
+  ],
+  "education": [
+    {
+      "degree": (string) Diplôme,
+      "institution": (string) Université ou école,
+      "period": (string) Année ou période,
+      "details": (string) Spécialité ou mention
+    }
+  ],
+  "languages": [
+    { "language": (string) Nom de la langue, "level": (string) Niveau }
+  ],
+  "certifications": [
+    (string) Nom de la certification
+  ],
+  "interests": (string) Centres d'intérêt mentionnés
 }`;
 
       const promptMessage = `Voici le texte complet du CV extrait du document :\n\n${combinedText.slice(0, 15000)}`;
@@ -298,7 +325,12 @@ Voici le schéma JSON attendu :
         { text: promptMessage }
       ]);
       const response = await result.response;
-      const text = response.text().trim();
+      let text = response.text().trim();
+      if (text.startsWith("```json")) {
+        text = text.replace(/^```json/, "").replace(/```$/, "").trim();
+      } else if (text.startsWith("```")) {
+        text = text.replace(/^```/, "").replace(/```$/, "").trim();
+      }
       const parsed = JSON.parse(text);
 
       // Complement any missing fields with deterministic local parser
@@ -312,7 +344,15 @@ Voici le schéma JSON attendu :
         phone: parsed.phone || local.phone,
         location: parsed.location || local.location,
         bio: parsed.bio || local.bio,
+        linkedin: parsed.linkedin || "",
+        portfolio: parsed.portfolio || "",
         skills: Array.isArray(parsed.skills) && parsed.skills.length > 0 ? parsed.skills : local.skills,
+        computerSkills: Array.isArray(parsed.computerSkills) ? parsed.computerSkills : [],
+        experiences: Array.isArray(parsed.experiences) ? parsed.experiences : [],
+        education: Array.isArray(parsed.education) ? parsed.education : [],
+        languages: Array.isArray(parsed.languages) ? parsed.languages : [],
+        certifications: Array.isArray(parsed.certifications) ? parsed.certifications : [],
+        interests: parsed.interests || "",
       });
     } catch (geminiError: any) {
       console.warn("⚠️ [Gemini parse-cv notice - using local high-precision extractor]:", geminiError?.message || geminiError);

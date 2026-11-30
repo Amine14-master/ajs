@@ -66,8 +66,8 @@ export const RecruiterJobModal: React.FC<RecruiterJobModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between p-6 pb-4 border-b border-slate-100 shrink-0 bg-white">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-[#ed952b]">
-              Recrutement Sommet 2026
+            <span className="text-xs font-bold uppercase tracking-wider text-[#f97316]">
+              Nouvelle Offre d&apos;Emploi
             </span>
             <h3 className="text-xl font-extrabold text-slate-900 mt-0.5">
               Publier une Nouvelle Offre

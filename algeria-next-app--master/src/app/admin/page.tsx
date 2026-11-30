@@ -584,7 +584,7 @@ export default function AdminPortalPage() {
     },
     {
       id: "analytics",
-      label: "Analytiques Sommet 2026",
+      label: "Analytiques & KPIs",
       icon: "analytics",
     },
   ];
@@ -768,7 +768,7 @@ export default function AdminPortalPage() {
         </main>
 
         <footer className="mt-auto border-t border-slate-200/80 bg-white/50 backdrop-blur-xs py-4 px-6 text-center text-xs text-slate-400">
-          Algeria Job Summit 2026 • Plateforme Centrale d&apos;Administration et Modération
+          AJS Talents • Plateforme Centrale d&apos;Administration et Modération
         </footer>
       </div>
 

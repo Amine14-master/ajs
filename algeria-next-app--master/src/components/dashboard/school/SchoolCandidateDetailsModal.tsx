@@ -73,7 +73,7 @@ export default function SchoolCandidateDetailsModal({
                 </span>
               </div>
               <p className="text-xs font-semibold text-slate-500 mt-0.5">
-                {candInfo.title || "Profil Candidat Sommet de l'Emploi"}
+                {candInfo.title || "Profil Candidat AJS Talents"}
               </p>
             </div>
           </div>

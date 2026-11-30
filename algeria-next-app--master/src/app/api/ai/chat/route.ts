@@ -13,7 +13,7 @@ function generateLocalCoachReply(lastUserMessage: string, profile: any): string 
 2. **Adaptez vos mots-clés aux offres locales** : Reprenez les intitulés précis des offres d'emploi ciblées (logiciels, certifications).
 3. **Clarté et sobriété** : 1 à 2 pages claires, avec un titre percutant et vos compétences techniques en tête.
 
-N'hésitez pas à télécharger votre CV sur la plateforme pour que les recruteurs du sommet puissent le consulter directement !`;
+N'hésitez pas à télécharger votre CV sur la plateforme pour que les recruteurs puissent le consulter directement !`;
   }
 
   if (query.includes("entretien") || query.includes("interview") || query.includes("questions")) {
@@ -34,7 +34,7 @@ Gardez confiance, votre profil en ${title} a de réels atouts à faire valoir !`
 - Proposez une fourchette réaliste et justifiez-la par la valeur concrète que vous apportez à l'entreprise.`;
   }
 
-  return `Bonjour ${name} ! En tant que coach de l'Algeria Job Summit, je suis là pour vous accompagner.
+  return `Bonjour ${name} ! En tant que coach d'AJS Talents, je suis là pour vous accompagner.
 
 Pour maximiser vos opportunités sur le poste de ${title} :
 - Assurez-vous que vos compétences (${profile?.skills?.slice(0, 4)?.join(", ") || "clés"}) sont bien à jour sur votre profil.
@@ -69,10 +69,10 @@ export async function POST(req: Request) {
   if (process.env.GEMINI_API_KEY) {
     try {
       const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-      const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+      const model = genAI.getGenerativeModel({ model: "gemini-3.8-flash" });
 
       const systemPrompt = `Tu es "Coach Rakiza", un assistant IA bienveillant et expert en recrutement basé en Algérie.
-Ton rôle est d'aider les candidats du sommet de l'emploi à réussir.
+Ton rôle est d'aider les candidats de la plateforme d'emploi à réussir.
 Tu donnes des conseils pratiques, courts et encourageants (préparation d'entretien, amélioration du CV, compétences).
 
 Candidat :

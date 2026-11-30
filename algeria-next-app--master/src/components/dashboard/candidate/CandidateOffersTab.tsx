@@ -68,25 +68,26 @@ export default function CandidateOffersTab({
 
   return (
     <div className="space-y-6 animate-fade-in">
-      {/* HERO WELCOME & MATCHING STATS BANNER */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 text-white p-6 sm:p-8 shadow-xl shadow-blue-600/15 border border-white/20 backdrop-blur-xl">
-        <div className="absolute -right-10 -bottom-10 w-64 h-64 bg-white/10 rounded-full blur-2xl pointer-events-none" />
-        <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      {/* ── WELCOME & MATCHING STATS BAR (CLEAN & MINIMALIST) ── */}
+      <div className="relative overflow-hidden rounded-2xl bg-white text-slate-900 p-5 sm:p-6 border border-slate-200/80 shadow-2xs">
+        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#005d90] via-[#0077b6] to-amber-400" />
+
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
           <div className="space-y-2 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-3 py-1 rounded-full bg-white/20 text-white text-[11px] font-black uppercase tracking-wider backdrop-blur-md border border-white/25 flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-sm">auto_awesome</span>
+              <span className="px-3 py-1 rounded-full bg-sky-50 text-[#005d90] text-xs font-bold border border-sky-200 flex items-center gap-1.5">
+                <span className="material-symbols-outlined text-sm text-[#0077b6]">auto_awesome</span>
                 Algorithme de Matching IA Actif
               </span>
-              <span className="px-2.5 py-1 rounded-full bg-emerald-400/20 text-emerald-200 text-[10px] font-bold border border-emerald-400/30 flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold border border-emerald-200 flex items-center gap-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 58 Wilayas Connectées
               </span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
+            <h2 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 font-outfit">
               Bonjour {profile.firstName || "Candidat"}, explorez vos opportunités ciblées
             </h2>
-            <p className="text-xs sm:text-sm text-blue-100 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
               Notre système compare vos compétences et votre profil aux exigences de chaque poste et ordonne les opportunités du plus haut score de compatibilité au plus bas.
             </p>
           </div>
@@ -200,7 +201,7 @@ export default function CandidateOffersTab({
           </h4>
           <p className="text-xs sm:text-sm text-slate-500 mb-6 leading-relaxed">
             {processedOffers.length === 0
-              ? "Les entreprises partenaires publieront leurs offres au fur et à mesure. Vos candidatures et votre profil restent visibles sur la CVthèque du salon."
+              ? "Les entreprises partenaires publieront leurs offres au fur et à mesure. Vos candidatures et votre profil restent visibles sur la CVthèque nationale."
               : "Essayez de modifier votre recherche ou de réinitialiser les critères de contrat et de wilaya."}
           </p>
           {processedOffers.length > 0 && (

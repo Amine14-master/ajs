@@ -3,7 +3,7 @@
 import { useEffect, useState, useMemo } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { rtdb } from "@/lib/firebase";
-import { ref, onValue } from "firebase/database";
+import { ref, onValue, update } from "firebase/database";
 import { useRouter } from "next/navigation";
 import {
   updateCandidateProfile,
@@ -32,7 +32,13 @@ import {
   CandidateProfile,
   JobOffer,
   Application,
+  AtsCvPreviewModal,
+  CandidateExperience,
+  CandidateEducation,
+  CandidateLanguage,
 } from "@/components/dashboard/candidate";
+import { downloadAtsCvPdf } from "@/lib/atsPdfGenerator";
+import { AtsCvData } from "@/app/api/ai/generate-ats-cv/route";
 import { ALL_PRESET_SKILLS } from "@/lib/skillsData";
 
 export default function CandidateDashboard() {
@@ -66,6 +72,19 @@ export default function CandidateDashboard() {
   const [customSkill, setCustomSkill] = useState("");
   const [savingProfile, setSavingProfile] = useState(false);
   const [isParsingCv, setIsParsingCv] = useState(false);
+  const [editLinkedin, setEditLinkedin] = useState("");
+  const [editPortfolio, setEditPortfolio] = useState("");
+  const [editExperiences, setEditExperiences] = useState<CandidateExperience[]>([]);
+  const [editEducation, setEditEducation] = useState<CandidateEducation[]>([]);
+  const [editCertifications, setEditCertifications] = useState<string[]>([]);
+  const [editLanguages, setEditLanguages] = useState<CandidateLanguage[]>([]);
+  const [editComputerSkills, setEditComputerSkills] = useState<string[]>([]);
+  const [editInterests, setEditInterests] = useState("");
+
+  // ATS CV Generator & Preview states
+  const [atsCvData, setAtsCvData] = useState<AtsCvData | null>(null);
+  const [isGeneratingAtsCv, setIsGeneratingAtsCv] = useState(false);
+  const [showAtsPreviewModal, setShowAtsPreviewModal] = useState(false);
 
   // Applying feedback
   const [applyingId, setApplyingId] = useState<string | null>(null);
@@ -129,6 +148,16 @@ export default function CandidateDashboard() {
         }
 
         setProfile(data);
+        if (data.atsCvData) {
+          setAtsCvData(data.atsCvData);
+        } else if (typeof window !== "undefined") {
+          try {
+            const cachedAts = localStorage.getItem(`candidate_ats_cv_${user.uid}`);
+            if (cachedAts) setAtsCvData(JSON.parse(cachedAts));
+          } catch (e) {
+            console.warn("Storage sync ats error:", e);
+          }
+        }
         if (!data.skills || data.skills.length === 0) {
           openEditModal(data);
         }
@@ -144,7 +173,7 @@ export default function CandidateDashboard() {
         const initData = {
           firstName: "Talent",
           lastName: "Algérien",
-          title: "Candidat au Sommet 2026",
+          title: "Candidat AJS Talents",
           phone: "",
           location: "Alger",
           skills: [],
@@ -295,6 +324,21 @@ export default function CandidateDashboard() {
       setEditCvUrl(cv);
       setEditPhotoUrl(data.photoUrl || "");
       setEditSkills(data.skills || []);
+      setEditLinkedin(data.linkedin || "");
+      setEditPortfolio(data.portfolio || "");
+      setEditExperiences(data.experiences || []);
+      setEditEducation(data.education || []);
+      setEditCertifications(data.certifications || []);
+      setEditLanguages(
+        data.languages && data.languages.length > 0
+          ? data.languages
+          : [
+              { language: "Arabe", level: "Langue maternelle" },
+              { language: "Français", level: "Courant / Bilingue (C1/C2)" },
+            ]
+      );
+      setEditComputerSkills(data.computerSkills || []);
+      setEditInterests(data.interests || "");
     }
     setShowEditModal(true);
   };
@@ -391,6 +435,24 @@ export default function CandidateDashboard() {
         if (data.phone) setEditPhone(data.phone);
         if (data.location) setEditLocation(data.location);
         if (data.bio) setEditBio(data.bio);
+        if (data.linkedin) setEditLinkedin(data.linkedin);
+        if (data.portfolio) setEditPortfolio(data.portfolio);
+        if (data.experiences && Array.isArray(data.experiences) && data.experiences.length > 0) {
+          setEditExperiences(data.experiences);
+        }
+        if (data.education && Array.isArray(data.education) && data.education.length > 0) {
+          setEditEducation(data.education);
+        }
+        if (data.languages && Array.isArray(data.languages) && data.languages.length > 0) {
+          setEditLanguages(data.languages);
+        }
+        if (data.certifications && Array.isArray(data.certifications) && data.certifications.length > 0) {
+          setEditCertifications(data.certifications);
+        }
+        if (data.computerSkills && Array.isArray(data.computerSkills) && data.computerSkills.length > 0) {
+          setEditComputerSkills(data.computerSkills);
+        }
+        if (data.interests) setEditInterests(data.interests);
         if (data.skills && Array.isArray(data.skills)) {
           setEditSkills((prev) => Array.from(new Set([...prev, ...data.skills])));
         }
@@ -404,6 +466,79 @@ export default function CandidateDashboard() {
     } finally {
       setIsParsingCv(false);
     }
+  };
+
+  const handleGenerateAtsCv = async () => {
+    setIsGeneratingAtsCv(true);
+    showToast("✨ Création de votre CV-ATS par l'IA en cours...");
+    try {
+      const payload = {
+        profile: {
+          firstName: profile?.firstName || editFirstName || "Candidat",
+          lastName: profile?.lastName || editLastName || "",
+          title: profile?.title || editTitle || "",
+          phone: profile?.phone || editPhone || "",
+          email: user?.email || "",
+          location: profile?.location || editLocation || "",
+          bio: profile?.bio || editBio || "",
+          skills: profile?.skills?.length ? profile.skills : editSkills,
+          linkedin: profile?.linkedin || editLinkedin || "",
+          portfolio: profile?.portfolio || editPortfolio || "",
+          experiences: profile?.experiences || editExperiences || [],
+          education: profile?.education || editEducation || [],
+          certifications: profile?.certifications || editCertifications || [],
+          languages: profile?.languages || editLanguages || [],
+          computerSkills: profile?.computerSkills || editComputerSkills || [],
+          interests: profile?.interests || editInterests || "",
+          cvText: editCvText || "",
+        },
+      };
+
+      const res = await fetch("/api/ai/generate-ats-cv", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      const data = await res.json();
+      if (data.success && data.cvData) {
+        setAtsCvData(data.cvData);
+        if (typeof window !== "undefined" && user?.uid) {
+          try {
+            localStorage.setItem(`candidate_ats_cv_${user.uid}`, JSON.stringify(data.cvData));
+          } catch (e) {
+            console.warn(e);
+          }
+        }
+        if (user?.uid) {
+          try {
+            await update(ref(rtdb, `candidate_profiles/${user.uid}`), {
+              atsCvData: data.cvData,
+            });
+          } catch (e) {
+            console.warn(e);
+          }
+        }
+        showToast("✨ Votre CV-ATS officiel a été généré avec succès !");
+        setShowAtsPreviewModal(true);
+      } else {
+        showToast(`⚠️ Erreur : ${data.error || "Impossible de générer le CV ATS."}`);
+      }
+    } catch (err) {
+      console.error(err);
+      showToast("⚠️ Erreur réseau lors de la génération du CV ATS.");
+    } finally {
+      setIsGeneratingAtsCv(false);
+    }
+  };
+
+  const handleDownloadAtsPdf = () => {
+    if (!atsCvData) {
+      handleGenerateAtsCv();
+      return;
+    }
+    showToast("📥 Téléchargement de votre CV-ATS (PDF)...");
+    downloadAtsCvPdf(atsCvData);
   };
 
   const showToast = (msg: string) => {
@@ -440,6 +575,14 @@ export default function CandidateDashboard() {
         photoUrl: editPhotoUrl,
         skills: editSkills,
         cvUrl: editCvUrl,
+        linkedin: editLinkedin,
+        portfolio: editPortfolio,
+        experiences: editExperiences,
+        education: editEducation,
+        certifications: editCertifications,
+        languages: editLanguages,
+        computerSkills: editComputerSkills,
+        interests: editInterests,
       };
 
       try {
@@ -463,6 +606,14 @@ export default function CandidateDashboard() {
         cvUrl: editCvUrl,
         photoUrl: editPhotoUrl,
         skills: editSkills,
+        linkedin: editLinkedin,
+        portfolio: editPortfolio,
+        experiences: editExperiences,
+        education: editEducation,
+        certifications: editCertifications,
+        languages: editLanguages,
+        computerSkills: editComputerSkills,
+        interests: editInterests,
       }));
 
       setShowEditModal(false);
@@ -579,7 +730,7 @@ export default function CandidateDashboard() {
       await respondToInvitation(invitationId, status);
       showToast(
         status === "approved"
-          ? "🎉 Invitation acceptée ! L'entreprise sera informée pour planifier votre entretien au Sommet."
+          ? "🎉 Invitation acceptée ! L'entreprise sera informée pour planifier votre entretien."
           : "❌ Invitation déclinée."
       );
     } catch {
@@ -714,7 +865,7 @@ export default function CandidateDashboard() {
         return (
           <span className="px-3.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-bold flex items-center gap-1.5 border border-emerald-200">
             <span className="material-symbols-outlined text-sm">verified</span>
-            <span>Retenu(e) au Sommet</span>
+            <span>Retenu(e)</span>
           </span>
         );
       case "rejected":
@@ -804,6 +955,22 @@ export default function CandidateDashboard() {
         isParsingCv={isParsingCv}
         editBio={editBio}
         setEditBio={setEditBio}
+        editLinkedin={editLinkedin}
+        setEditLinkedin={setEditLinkedin}
+        editPortfolio={editPortfolio}
+        setEditPortfolio={setEditPortfolio}
+        editExperiences={editExperiences}
+        setEditExperiences={setEditExperiences}
+        editEducation={editEducation}
+        setEditEducation={setEditEducation}
+        editCertifications={editCertifications}
+        setEditCertifications={setEditCertifications}
+        editLanguages={editLanguages}
+        setEditLanguages={setEditLanguages}
+        editComputerSkills={editComputerSkills}
+        setEditComputerSkills={setEditComputerSkills}
+        editInterests={editInterests}
+        setEditInterests={setEditInterests}
       />
 
       {/* Header */}
@@ -891,6 +1058,11 @@ export default function CandidateDashboard() {
               <CandidateProfileTab
                 profile={profile}
                 onOpenEditModal={() => setShowEditModal(true)}
+                atsCvData={atsCvData}
+                onGenerateAtsCv={handleGenerateAtsCv}
+                onOpenAtsPreview={() => setShowAtsPreviewModal(true)}
+                onDownloadAtsPdf={handleDownloadAtsPdf}
+                isGeneratingAtsCv={isGeneratingAtsCv}
               />
             )}
           </div>
@@ -898,9 +1070,9 @@ export default function CandidateDashboard() {
           {/* Footer */}
           <footer className="mt-8 border-t border-slate-200/80 bg-white/70 backdrop-blur-md px-6 py-4 rounded-2xl flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3 text-center sm:text-left">
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-1 sm:gap-2">
-              <span className="font-extrabold text-slate-700">Algeria Job Summit 2026</span>
+              <span className="font-extrabold text-slate-700">AJS Talents</span>
               <span className="hidden sm:inline">—</span>
-              <span>Portail Officiel du Sommet</span>
+              <span>Portail Officiel des Talents</span>
             </div>
             <div className="flex flex-wrap items-center justify-center sm:justify-end gap-3 sm:gap-4 font-bold text-slate-600 mt-2 sm:mt-0">
               <Link href="/" className="hover:text-blue-600 transition-colors">
@@ -909,7 +1081,7 @@ export default function CandidateDashboard() {
               <Link href="/jobs" className="hover:text-blue-600 transition-colors">
                 Offres
               </Link>
-              <span>Support : contact@algeriajobsummit.com</span>
+              <span>Support : contact@ajstalents.dz</span>
             </div>
           </footer>
         </main>
@@ -936,6 +1108,15 @@ export default function CandidateDashboard() {
           isApplying={applyingId === selectedJobForModal.id}
         />
       )}
+
+      {/* ATS CV PREVIEW MODAL */}
+      <AtsCvPreviewModal
+        isOpen={showAtsPreviewModal}
+        onClose={() => setShowAtsPreviewModal(false)}
+        cvData={atsCvData}
+        onRegenerate={handleGenerateAtsCv}
+        isGenerating={isGeneratingAtsCv}
+      />
 
       {/* COACH RAKIZA CHATBOT */}
       <CandidateChatbot profile={profile} />

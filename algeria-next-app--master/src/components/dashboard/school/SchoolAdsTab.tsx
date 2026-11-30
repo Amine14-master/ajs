@@ -20,7 +20,7 @@ export default function SchoolAdsTab({
         <div>
           <h2 className="text-2xl font-black text-slate-900">Publicités & Campagnes Sponsorisées</h2>
           <p className="text-xs text-slate-500">
-            Diffusez vos bannières sur la plateforme du Sommet. Les publicités sont soumises à la validation de l&apos;équipe AJS.
+            Diffusez vos bannières sur la plateforme AJS Talents. Les publicités sont soumises à la validation de l&apos;équipe d&apos;administration.
           </p>
         </div>
         <button
@@ -43,7 +43,7 @@ export default function SchoolAdsTab({
               Processus de validation par l&apos;Administration AJS
             </h4>
             <p className="text-xs text-slate-600 max-w-2xl mt-0.5">
-              Chaque publicité soumise est vérifiée par les administrateurs du Sommet afin de garantir la qualité des contenus. Dès approbation, la bannière est automatiquement diffusée en live sur l&apos;emplacement choisi.
+              Chaque publicité soumise est vérifiée par nos administrateurs afin de garantir la qualité des contenus. Dès approbation, la bannière est automatiquement diffusée en live sur l&apos;emplacement choisi.
             </p>
           </div>
         </div>

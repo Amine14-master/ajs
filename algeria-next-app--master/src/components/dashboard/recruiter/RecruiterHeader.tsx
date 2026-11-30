@@ -58,7 +58,7 @@ export const RecruiterHeader: React.FC<RecruiterHeaderProps> = ({
           <div>
             <div className="flex items-center gap-2">
               <span className="font-extrabold text-slate-900 text-sm sm:text-base tracking-tight">
-                Algeria Job Summit
+                AJS Talents
               </span>
               <span className="hidden sm:inline-block px-2.5 py-0.5 rounded-full bg-gradient-to-r from-blue-50 to-indigo-50 text-blue-700 border border-blue-200/60 text-[10px] font-black uppercase tracking-wider">
                 Espace Recruteur

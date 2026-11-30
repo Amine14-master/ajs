@@ -60,7 +60,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
                     Console Centrale
                   </h4>
                   <p className="text-[11px] text-slate-500 truncate">
-                    {userEmail || "Admin Sommet"}
+                    {userEmail || "Admin Plateforme"}
                   </p>
                   <span className="inline-block mt-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-black uppercase">
                     ✔ Super Admin

@@ -7,8 +7,13 @@ import {
   CORE_FEATURED_SKILLS,
   ALL_PRESET_SKILLS as DEFAULT_ALL_PRESET_SKILLS,
 } from "@/lib/skillsData";
+import {
+  CandidateExperience,
+  CandidateEducation,
+  CandidateLanguage,
+} from "./types";
 
-interface CandidateEditProfileModalProps {
+export interface CandidateEditProfileModalProps {
   isOpen: boolean;
   onClose: () => void;
   onSubmit: (e: React.FormEvent) => void;
@@ -40,7 +45,42 @@ interface CandidateEditProfileModalProps {
   isParsingCv: boolean;
   editBio: string;
   setEditBio: (val: string) => void;
+  editLinkedin: string;
+  setEditLinkedin: (val: string) => void;
+  editPortfolio: string;
+  setEditPortfolio: (val: string) => void;
+  editExperiences: CandidateExperience[];
+  setEditExperiences: React.Dispatch<React.SetStateAction<CandidateExperience[]>>;
+  editEducation: CandidateEducation[];
+  setEditEducation: React.Dispatch<React.SetStateAction<CandidateEducation[]>>;
+  editCertifications: string[];
+  setEditCertifications: React.Dispatch<React.SetStateAction<string[]>>;
+  editLanguages: CandidateLanguage[];
+  setEditLanguages: React.Dispatch<React.SetStateAction<CandidateLanguage[]>>;
+  editComputerSkills: string[];
+  setEditComputerSkills: React.Dispatch<React.SetStateAction<string[]>>;
+  editInterests: string;
+  setEditInterests: (val: string) => void;
 }
+
+const COMMON_LANGUAGES = [
+  "Arabe",
+  "Français",
+  "Anglais",
+  "Tamazight",
+  "Espagnol",
+  "Allemand",
+  "Italien",
+  "Autre",
+];
+
+const LANGUAGE_LEVELS = [
+  "Langue maternelle",
+  "Courant / Bilingue (C1/C2)",
+  "Professionnel (B2)",
+  "Intermédiaire (B1)",
+  "Notions de base (A1/A2)",
+];
 
 export default function CandidateEditProfileModal({
   isOpen,
@@ -74,14 +114,32 @@ export default function CandidateEditProfileModal({
   isParsingCv,
   editBio,
   setEditBio,
+  editLinkedin,
+  setEditLinkedin,
+  editPortfolio,
+  setEditPortfolio,
+  editExperiences,
+  setEditExperiences,
+  editEducation,
+  setEditEducation,
+  editCertifications,
+  setEditCertifications,
+  editLanguages,
+  setEditLanguages,
+  editComputerSkills,
+  setEditComputerSkills,
+  editInterests,
+  setEditInterests,
 }: CandidateEditProfileModalProps) {
+  const [activeTab, setActiveTab] = useState<
+    "identity" | "experiences" | "education" | "skills" | "languages" | "import"
+  >("identity");
+
   const [selectedDomainId, setSelectedDomainId] = useState<string>("all");
   const [skillSearchQuery, setSkillSearchQuery] = useState<string>("");
   const [userCustomSkills, setUserCustomSkills] = useState<string[]>([]);
-  const [skillFeedback, setSkillFeedback] = useState<{
-    type: "success" | "warning" | "info";
-    msg: string;
-  } | null>(null);
+  const [newCertInput, setNewCertInput] = useState("");
+  const [newToolInput, setNewToolInput] = useState("");
 
   const allAvailableSkills = useMemo(() => {
     return Array.from(
@@ -94,657 +152,1091 @@ export default function CandidateEditProfileModal({
     );
   }, [presetSkills, editSkills, userCustomSkills]);
 
-  const displayedSkills = useMemo(() => {
-    const query = skillSearchQuery.trim().toLowerCase();
-    if (query) {
-      return allAvailableSkills.filter((s) => s.toLowerCase().includes(query));
-    }
+  const filteredSkills = useMemo(() => {
+    let list: string[] = [];
     if (selectedDomainId === "all") {
-      return allAvailableSkills;
-    }
-    const domain = SKILL_DOMAINS.find((d) => d.id === selectedDomainId);
-    return domain ? domain.skills : allAvailableSkills;
-  }, [allAvailableSkills, selectedDomainId, skillSearchQuery]);
-
-  const handleAddNewSkill = (e?: React.MouseEvent | React.KeyboardEvent) => {
-    if (e) {
-      e.preventDefault();
-      e.stopPropagation();
-    }
-    const trimmed = (customSkill || "").trim();
-    if (!trimmed) {
-      setSkillFeedback({
-        type: "warning",
-        msg: "Veuillez saisir l'intitulé d'une compétence avant de cliquer sur Ajouter.",
-      });
-      return;
+      list = allAvailableSkills;
+    } else {
+      const currentDomain = SKILL_DOMAINS.find((d) => d.id === selectedDomainId);
+      list = currentDomain ? currentDomain.skills : allAvailableSkills;
     }
 
-    const alreadySelected = editSkills.some((s) => s.toLowerCase() === trimmed.toLowerCase());
-    if (alreadySelected) {
-      setSkillFeedback({
-        type: "info",
-        msg: `La compétence "${trimmed}" est déjà sélectionnée dans votre profil.`,
-      });
-      return;
+    if (skillSearchQuery.trim()) {
+      const q = skillSearchQuery.toLowerCase().trim();
+      return list.filter((s) => s.toLowerCase().includes(q));
     }
 
-    const matchedExisting = allAvailableSkills.find(
-      (s) => s.toLowerCase() === trimmed.toLowerCase()
-    );
-    const finalSkillName = matchedExisting || trimmed;
+    return list.slice(0, 36);
+  }, [selectedDomainId, skillSearchQuery, allAvailableSkills]);
 
-    toggleSkill(finalSkillName);
-    setUserCustomSkills((prev) => Array.from(new Set([...prev, finalSkillName])));
-    setCustomSkill("");
+  // Handlers for Experiences
+  const handleAddExperience = () => {
+    setEditExperiences((prev) => [
+      ...prev,
+      {
+        id: `exp_${Date.now()}`,
+        title: "",
+        company: "",
+        location: editLocation || "Alger",
+        period: "",
+        description: "",
+      },
+    ]);
+  };
 
-    setSkillFeedback({
-      type: "success",
-      msg: `Compétence « ${finalSkillName} » ajoutée et activée avec succès !`,
+  const handleUpdateExperience = (
+    index: number,
+    field: keyof CandidateExperience,
+    val: string
+  ) => {
+    setEditExperiences((prev) => {
+      const next = [...prev];
+      next[index] = { ...next[index], [field]: val };
+      return next;
     });
+  };
+
+  const handleRemoveExperience = (index: number) => {
+    setEditExperiences((prev) => prev.filter((_, i) => i !== index));
+  };
+
+  // Handlers for Education
+  const handleAddEducation = () => {
+    setEditEducation((prev) => [
+      ...prev,
+      {
+        id: `edu_${Date.now()}`,
+        degree: "",
+        institution: "",
+        period: "",
+        details: "",
+      },
+    ]);
+  };
+
+  const handleUpdateEducation = (
+    index: number,
+    field: keyof CandidateEducation,
+    val: string
+  ) => {
+    setEditEducation((prev) => {
+      const next = [...prev];
+      next[index] = { ...next[index], [field]: val };
+      return next;
+    });
+  };
+
+  const handleRemoveEducation = (index: number) => {
+    setEditEducation((prev) => prev.filter((_, i) => i !== index));
+  };
+
+  // Handlers for Languages
+  const handleAddLanguage = () => {
+    setEditLanguages((prev) => [
+      ...prev,
+      { language: "Français", level: "Courant / Bilingue (C1/C2)" },
+    ]);
+  };
+
+  const handleUpdateLanguage = (
+    index: number,
+    field: keyof CandidateLanguage,
+    val: string
+  ) => {
+    setEditLanguages((prev) => {
+      const next = [...prev];
+      next[index] = { ...next[index], [field]: val };
+      return next;
+    });
+  };
+
+  const handleRemoveLanguage = (index: number) => {
+    setEditLanguages((prev) => prev.filter((_, i) => i !== index));
+  };
+
+  // Handlers for Certifications
+  const handleAddCertification = () => {
+    const trimmed = newCertInput.trim();
+    if (!trimmed) return;
+    if (!editCertifications.includes(trimmed)) {
+      setEditCertifications((prev) => [...prev, trimmed]);
+    }
+    setNewCertInput("");
+  };
+
+  const handleRemoveCertification = (index: number) => {
+    setEditCertifications((prev) => prev.filter((_, i) => i !== index));
+  };
+
+  // Handlers for Computer Skills / Tools
+  const handleAddTool = () => {
+    const trimmed = newToolInput.trim();
+    if (!trimmed) return;
+    if (!editComputerSkills.includes(trimmed)) {
+      setEditComputerSkills((prev) => [...prev, trimmed]);
+    }
+    setNewToolInput("");
+  };
+
+  const handleRemoveTool = (tool: string) => {
+    setEditComputerSkills((prev) => prev.filter((t) => t !== tool));
   };
 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-md flex items-start justify-center p-4 pt-16 sm:pt-20 pb-6 overflow-y-auto">
-      <div className="bg-white/95 backdrop-blur-2xl rounded-3xl max-w-4xl w-full shadow-2xl border border-slate-200/90 max-h-[86vh] flex flex-col overflow-hidden text-slate-900 animate-fade-in">
+    <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-md flex items-start justify-center p-3 sm:p-5 pt-14 sm:pt-16 pb-6 overflow-y-auto">
+      <div className="bg-white rounded-3xl max-w-4xl w-full shadow-2xl border border-slate-200/90 max-h-[88vh] flex flex-col overflow-hidden text-slate-900 animate-fade-in">
         {/* Modal Header */}
-        <div className="flex items-center justify-between p-6 sm:px-8 pb-4 border-b border-slate-100 shrink-0 bg-white/80 backdrop-blur-md">
+        <div className="flex items-center justify-between p-5 sm:px-8 pb-4 border-b border-slate-100 shrink-0 bg-white/90 backdrop-blur-md">
           <div>
-            <span className="text-xs font-black uppercase tracking-wider text-[#ed952b] block">
-              Espace Talent & Recrutement Sommet 2026
-            </span>
-            <h3 className="text-xl sm:text-2xl font-black text-slate-900 mt-0.5">
-              Mettre à jour mon Profil & Photo réelle
+            <div className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-[#0077b6]" />
+              <span className="text-xs font-black uppercase tracking-wider text-[#0077b6]">
+                Espace Candidat — Données Réelles du Profil
+              </span>
+            </div>
+            <h3 className="text-lg sm:text-2xl font-black text-slate-900 mt-0.5">
+              Compléter et Mettre à jour mes Informations
             </h3>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="w-9 h-9 rounded-2xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition-colors"
+            className="w-9 h-9 rounded-2xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition-colors cursor-pointer"
           >
             <span className="material-symbols-outlined">close</span>
           </button>
         </div>
 
-        {/* Modal Body & Footer inside Form */}
+        {/* Tab Navigation Navigation Bar */}
+        <div className="flex items-center gap-1.5 px-4 sm:px-8 py-2.5 bg-slate-50 border-b border-slate-200/80 overflow-x-auto shrink-0 scrollbar-thin">
+          <button
+            type="button"
+            onClick={() => setActiveTab("identity")}
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shrink-0 ${
+              activeTab === "identity"
+                ? "bg-[#0077b6] text-white shadow-sm"
+                : "text-slate-600 hover:bg-slate-200/70"
+            }`}
+          >
+            <span className="material-symbols-outlined text-sm">person</span>
+            <span>1. Identité & Liens</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab("experiences")}
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shrink-0 ${
+              activeTab === "experiences"
+                ? "bg-[#0077b6] text-white shadow-sm"
+                : "text-slate-600 hover:bg-slate-200/70"
+            }`}
+          >
+            <span className="material-symbols-outlined text-sm">work</span>
+            <span>2. Expériences ({editExperiences.length})</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab("education")}
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shrink-0 ${
+              activeTab === "education"
+                ? "bg-[#0077b6] text-white shadow-sm"
+                : "text-slate-600 hover:bg-slate-200/70"
+            }`}
+          >
+            <span className="material-symbols-outlined text-sm">school</span>
+            <span>3. Formations ({editEducation.length})</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab("skills")}
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shrink-0 ${
+              activeTab === "skills"
+                ? "bg-[#0077b6] text-white shadow-sm"
+                : "text-slate-600 hover:bg-slate-200/70"
+            }`}
+          >
+            <span className="material-symbols-outlined text-sm">psychology</span>
+            <span>4. Compétences ({editSkills.length})</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab("languages")}
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shrink-0 ${
+              activeTab === "languages"
+                ? "bg-[#0077b6] text-white shadow-sm"
+                : "text-slate-600 hover:bg-slate-200/70"
+            }`}
+          >
+            <span className="material-symbols-outlined text-sm">translate</span>
+            <span>5. Langues & Certifs</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab("import")}
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shrink-0 ${
+              activeTab === "import"
+                ? "bg-[#0077b6] text-white shadow-sm"
+                : "text-slate-600 hover:bg-slate-200/70"
+            }`}
+          >
+            <span className="material-symbols-outlined text-sm">upload_file</span>
+            <span>6. Import CV</span>
+          </button>
+        </div>
+
+        {/* Modal Form */}
         <form onSubmit={onSubmit} className="flex-1 flex flex-col overflow-hidden">
-          <div className="flex-1 overflow-y-auto p-6 sm:px-8 space-y-6">
-            {/* REAL PHOTO UPLOAD */}
-            <div className="bg-slate-50/80 p-5 rounded-2xl border border-slate-200/80 backdrop-blur-sm">
-              <label className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-2.5">
-                1. Votre Photo de Profil Professionnelle
-              </label>
-              <div className="flex items-center gap-5">
-                <div className="w-20 h-20 rounded-2xl overflow-hidden bg-slate-200 border-2 border-[#ed952b] shrink-0 flex items-center justify-center shadow-md">
-                  {editPhotoUrl ? (
-                    <img
-                      src={editPhotoUrl}
-                      alt="Profil"
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <span className="material-symbols-outlined text-4xl text-slate-400">
-                      add_a_photo
-                    </span>
-                  )}
-                </div>
-
-                <div className="flex-1 space-y-2">
-                  <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-[#ed952b] text-white text-xs font-bold cursor-pointer transition-all shadow-md active:scale-95">
-                    <span className="material-symbols-outlined text-sm">upload_file</span>
-                    <span>Télécharger une photo (PNG, JPG)</span>
-                    <input
-                      type="file"
-                      accept="image/*"
-                      onChange={handlePhotoFileUpload}
-                      className="hidden"
-                    />
+          <div className="flex-1 overflow-y-auto p-5 sm:p-8 space-y-6">
+            {/* ── TAB 1: IDENTITÉ & CONTACT ── */}
+            {activeTab === "identity" && (
+              <div className="space-y-5 animate-fade-in">
+                {/* Photo Upload */}
+                <div className="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200/80">
+                  <label className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-2">
+                    Photo de Profil Professionnelle
                   </label>
-                  <p className="text-[11px] text-slate-500">
-                    Votre photo sera affichée directement aux recruteurs lors des sélections et entretiens.
-                  </p>
+                  <div className="flex items-center gap-4">
+                    <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-slate-200 border-2 border-[#0077b6] shrink-0 flex items-center justify-center shadow-xs">
+                      {editPhotoUrl ? (
+                        <img
+                          src={editPhotoUrl}
+                          alt="Profil"
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <span className="material-symbols-outlined text-3xl text-slate-400">
+                          account_circle
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="flex-1 space-y-1.5">
+                      <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-[#0077b6] text-white text-xs font-bold cursor-pointer transition-all shadow-xs">
+                        <span className="material-symbols-outlined text-sm">upload_file</span>
+                        <span>Choisir une photo (JPG, PNG)</span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          onChange={handlePhotoFileUpload}
+                          className="hidden"
+                        />
+                      </label>
+                      <p className="text-[11px] text-slate-500">
+                        Image claire pour votre profil et vos candidatures aux entreprises.
+                      </p>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
 
-            {/* Names */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-1.5">
-                  Prénom
-                </label>
-                <input
-                  required
-                  value={editFirstName}
-                  onChange={(e) => setEditFirstName(e.target.value)}
-                  placeholder="Ex: Amine"
-                  className="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm font-medium focus:border-[#ed952b] focus:outline-none bg-slate-50/90 focus:bg-white transition-all"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-1.5">
-                  Nom
-                </label>
-                <input
-                  required
-                  value={editLastName}
-                  onChange={(e) => setEditLastName(e.target.value)}
-                  placeholder="Ex: Benali"
-                  className="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm font-medium focus:border-[#ed952b] focus:outline-none bg-slate-50/90 focus:bg-white transition-all"
-                />
-              </div>
-            </div>
-
-            {/* Profession Title */}
-            <div>
-              <label className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-1.5">
-                2. Intitulé du Poste Recherché ou Métier
-              </label>
-              <input
-                value={editTitle}
-                onChange={(e) => setEditTitle(e.target.value)}
-                placeholder="Ex: Ingénieur Fullstack, Responsable QHSE, Analyste Financier..."
-                className="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm font-medium focus:border-[#ed952b] focus:outline-none bg-slate-50/90 focus:bg-white transition-all"
-              />
-            </div>
-
-            {/* Skills Interactive Chip Picker & Domain Taxonomy */}
-            <div className="space-y-3 bg-gradient-to-br from-slate-50 to-blue-50/30 p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#ed952b] animate-ping" />
-                    <label className="text-xs font-black text-slate-800 uppercase tracking-wider">
-                      3. Sélectionnez vos Compétences (Indispensable pour l&apos;Algorithme IA)
+                {/* Names */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-1.5">
+                      Prénom <span className="text-red-500">*</span>
                     </label>
+                    <input
+                      required
+                      value={editFirstName}
+                      onChange={(e) => setEditFirstName(e.target.value)}
+                      placeholder="Ex: Amine"
+                      className="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm font-medium focus:border-[#0077b6] focus:outline-none bg-slate-50/90 focus:bg-white transition-all"
+                    />
                   </div>
-                  <p className="text-[11px] text-slate-500 font-medium mt-0.5">
-                    Sélectionnez votre domaine d&apos;activité pour afficher vos compétences clés ou recherchez directement.
+                  <div>
+                    <label className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-1.5">
+                      Nom de famille <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      required
+                      value={editLastName}
+                      onChange={(e) => setEditLastName(e.target.value)}
+                      placeholder="Ex: Boukhelifa"
+                      className="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm font-medium focus:border-[#0077b6] focus:outline-none bg-slate-50/90 focus:bg-white transition-all"
+                    />
+                  </div>
+                </div>
+
+                {/* Profession Title */}
+                <div>
+                  <label className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-1.5">
+                    Titre professionnel recherché / Métier <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    required
+                    value={editTitle}
+                    onChange={(e) => setEditTitle(e.target.value)}
+                    placeholder="Ex: Ingénieur DevOps, Développeur Full Stack, Comptable Senior, Responsable RH..."
+                    className="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm font-medium focus:border-[#0077b6] focus:outline-none bg-slate-50/90 focus:bg-white transition-all"
+                  />
+                  <p className="text-[11px] text-slate-500 mt-1">
+                    Ce titre apparaîtra en haut de votre CV et guidera l&apos;algorithme de recommandation d&apos;offres.
                   </p>
                 </div>
-                <div className="flex items-center gap-1.5 self-start sm:self-auto bg-amber-100/70 border border-amber-300/60 px-2.5 py-1 rounded-full text-[10px] font-extrabold text-amber-800">
-                  <span className="material-symbols-outlined text-xs text-[#ed952b]">smart_toy</span>
-                  <span>Matching IA Actif</span>
+
+                {/* Location & Phone */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-1.5">
+                      Wilaya de résidence <span className="text-red-500">*</span>
+                    </label>
+                    <select
+                      value={editLocation}
+                      onChange={(e) => setEditLocation(e.target.value)}
+                      className="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm font-medium focus:border-[#0077b6] focus:outline-none bg-slate-50/90 focus:bg-white transition-all cursor-pointer"
+                    >
+                      <option value="">Sélectionnez votre Wilaya</option>
+                      {ALGERIA_WILAYAS.map((w) => (
+                        <option key={w.code} value={w.name}>
+                          {w.code} - {w.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-1.5">
+                      Numéro de Téléphone <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      required
+                      value={editPhone}
+                      onChange={(e) => setEditPhone(e.target.value)}
+                      placeholder="Ex: 0550 12 34 56"
+                      className="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm font-medium focus:border-[#0077b6] focus:outline-none bg-slate-50/90 focus:bg-white transition-all"
+                    />
+                  </div>
+                </div>
+
+                {/* LinkedIn & Portfolio */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                  <div>
+                    <label className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-1.5">
+                      Profil LinkedIn (Optionnel)
+                    </label>
+                    <input
+                      value={editLinkedin}
+                      onChange={(e) => setEditLinkedin(e.target.value)}
+                      placeholder="Ex: linkedin.com/in/amine-boukhelifa"
+                      className="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm font-medium focus:border-[#0077b6] focus:outline-none bg-slate-50/90 focus:bg-white transition-all"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-1.5">
+                      Portfolio / GitHub / Site web (Optionnel)
+                    </label>
+                    <input
+                      value={editPortfolio}
+                      onChange={(e) => setEditPortfolio(e.target.value)}
+                      placeholder="Ex: github.com/amine ou mon-site.dz"
+                      className="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm font-medium focus:border-[#0077b6] focus:outline-none bg-slate-50/90 focus:bg-white transition-all"
+                    />
+                  </div>
                 </div>
               </div>
+            )}
 
-              {/* Active Selected Skills Bar */}
-              {editSkills.length > 0 ? (
-                <div className="p-3 bg-white rounded-xl border border-amber-200/90 shadow-sm">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-[11px] font-black text-amber-950 flex items-center gap-1.5">
-                      <span className="material-symbols-outlined text-sm text-[#ed952b]">check_circle</span>
-                      Vos compétences sélectionnées ({editSkills.length})
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        editSkills.forEach((s) => toggleSkill(s));
-                      }}
-                      className="text-[10px] font-bold text-slate-400 hover:text-red-500 transition-colors"
-                    >
-                      Tout effacer
-                    </button>
+            {/* ── TAB 2: EXPÉRIENCES PROFESSIONNELLES ── */}
+            {activeTab === "experiences" && (
+              <div className="space-y-4 animate-fade-in">
+                <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+                  <div>
+                    <h4 className="text-sm font-black text-slate-900 uppercase tracking-wide">
+                      Vos Expériences Professionnelles Réelles
+                    </h4>
+                    <p className="text-xs text-slate-500">
+                      Ajoutez uniquement vos vraies expériences. L&apos;IA ne rajoutera aucune entreprise inventée.
+                    </p>
                   </div>
-                  <div className="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto pr-1">
-                    {editSkills.map((skill) => (
-                      <span
-                        key={skill}
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-gradient-to-r from-[#ed952b] to-amber-500 text-white text-xs font-bold shadow-sm shadow-[#ed952b]/20"
-                      >
-                        <span>{skill}</span>
-                        <button
-                          type="button"
-                          onClick={() => toggleSkill(skill)}
-                          className="w-4 h-4 rounded-full bg-black/15 hover:bg-black/30 flex items-center justify-center text-[11px] transition-colors leading-none"
-                          title="Supprimer"
-                        >
-                          ✕
-                        </button>
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              ) : (
-                <div className="px-3.5 py-2 rounded-xl bg-amber-50/60 border border-amber-200/60 text-[11px] text-amber-900 font-semibold flex items-center gap-2">
-                  <span className="material-symbols-outlined text-base text-[#ed952b]">lightbulb</span>
-                  <span>Aucune compétence sélectionnée. Cliquez sur les compétences ci-dessous pour booster votre profil dans l&apos;algorithme IA !</span>
-                </div>
-              )}
-
-              {/* Search & Domain Filter Bar */}
-              <div className="space-y-2">
-                <div className="relative">
-                  <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-base">
-                    search
-                  </span>
-                  <input
-                    type="text"
-                    value={skillSearchQuery}
-                    onChange={(e) => setSkillSearchQuery(e.target.value)}
-                    placeholder="Filtrer ou chercher (ex: React, AutoCAD, QHSE, SAP, Finance, Droit...)..."
-                    className="w-full pl-9 pr-9 py-2 border border-slate-200 rounded-xl text-xs font-semibold focus:border-[#ed952b] focus:outline-none bg-white shadow-xs"
-                  />
-                  {skillSearchQuery && (
-                    <button
-                      type="button"
-                      onClick={() => setSkillSearchQuery("")}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-bold"
-                    >
-                      ✕
-                    </button>
-                  )}
-                </div>
-
-                {/* Domain Selector Horizontal Pills */}
-                <div className="flex items-center gap-1.5 overflow-x-auto pb-1.5 scrollbar-thin">
                   <button
                     type="button"
-                    onClick={() => {
-                      setSelectedDomainId("all");
-                      setSkillSearchQuery("");
-                    }}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 transition-all flex items-center gap-1.5 cursor-pointer ${
-                      selectedDomainId === "all" && !skillSearchQuery
-                        ? "bg-slate-900 text-white shadow-sm"
-                        : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-100"
-                    }`}
+                    onClick={handleAddExperience}
+                    className="px-3.5 py-2 rounded-xl bg-[#0077b6] hover:bg-[#005d90] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer"
                   >
-                    <span className="material-symbols-outlined text-sm">stars</span>
-                    <span>Tous les Domaines</span>
+                    <span className="material-symbols-outlined text-sm">add</span>
+                    <span>Ajouter une expérience</span>
                   </button>
-                  {SKILL_DOMAINS.map((domain) => {
-                    const active = selectedDomainId === domain.id && !skillSearchQuery;
-                    return (
+                </div>
+
+                {editExperiences.length === 0 ? (
+                  <div className="p-8 text-center bg-slate-50 rounded-2xl border border-dashed border-slate-200 space-y-3">
+                    <span className="material-symbols-outlined text-4xl text-slate-300">
+                      work_outline
+                    </span>
+                    <p className="text-xs text-slate-500 font-medium max-w-md mx-auto">
+                      Aucune expérience enregistrée. Si vous débutez (jeune diplômé), vous pouvez laisser cette section vide ou renseigner vos stages et projets professionnels.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={handleAddExperience}
+                      className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-[#0077b6] text-white text-xs font-bold transition-colors cursor-pointer"
+                    >
+                      + Ajouter mon premier poste ou stage
+                    </button>
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    {editExperiences.map((exp, idx) => (
+                      <div
+                        key={exp.id || idx}
+                        className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 relative group"
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs font-black uppercase text-[#0077b6] tracking-wider">
+                            Poste #{idx + 1}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveExperience(idx)}
+                            className="text-xs font-bold text-red-500 hover:text-red-700 transition-colors flex items-center gap-1 cursor-pointer"
+                          >
+                            <span className="material-symbols-outlined text-sm">delete</span>
+                            <span>Supprimer</span>
+                          </button>
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                          <div>
+                            <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                              Intitulé du poste *
+                            </label>
+                            <input
+                              value={exp.title}
+                              onChange={(e) =>
+                                handleUpdateExperience(idx, "title", e.target.value)
+                              }
+                              placeholder="Ex: Chef de projet IT"
+                              className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs font-semibold focus:border-[#0077b6] focus:outline-none bg-white"
+                            />
+                          </div>
+
+                          <div>
+                            <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                              Entreprise / Organisation *
+                            </label>
+                            <input
+                              value={exp.company}
+                              onChange={(e) =>
+                                handleUpdateExperience(idx, "company", e.target.value)
+                              }
+                              placeholder="Ex: SARL Algérie Telecom, Sonatrach..."
+                              className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs font-semibold focus:border-[#0077b6] focus:outline-none bg-white"
+                            />
+                          </div>
+
+                          <div>
+                            <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                              Ville / Wilaya
+                            </label>
+                            <input
+                              value={exp.location || ""}
+                              onChange={(e) =>
+                                handleUpdateExperience(idx, "location", e.target.value)
+                              }
+                              placeholder="Ex: Alger, Oran..."
+                              className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs font-semibold focus:border-[#0077b6] focus:outline-none bg-white"
+                            />
+                          </div>
+
+                          <div>
+                            <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                              Période (Dates) *
+                            </label>
+                            <input
+                              value={exp.period}
+                              onChange={(e) =>
+                                handleUpdateExperience(idx, "period", e.target.value)
+                              }
+                              placeholder="Ex: Janvier 2022 – Présent, ou 2020 – 2021"
+                              className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs font-semibold focus:border-[#0077b6] focus:outline-none bg-white"
+                            />
+                          </div>
+                        </div>
+
+                        <div>
+                          <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                            Missions, réalisations et tâches effectuées
+                          </label>
+                          <textarea
+                            rows={3}
+                            value={exp.description || ""}
+                            onChange={(e) =>
+                              handleUpdateExperience(idx, "description", e.target.value)
+                            }
+                            placeholder="Décrivez vos missions concrètes (ex: gestion d'une équipe de 5 personnes, développement d'une application web, réduction des coûts de 15%...)"
+                            className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs font-medium focus:border-[#0077b6] focus:outline-none bg-white resize-none"
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* ── TAB 3: FORMATIONS & DIPLÔMES ── */}
+            {activeTab === "education" && (
+              <div className="space-y-4 animate-fade-in">
+                <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+                  <div>
+                    <h4 className="text-sm font-black text-slate-900 uppercase tracking-wide">
+                      Vos Diplômes et Formations Académiques Réels
+                    </h4>
+                    <p className="text-xs text-slate-500">
+                      Renseignez vos diplômes réels (Universités, Écoles, Instituts nationaux).
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleAddEducation}
+                    className="px-3.5 py-2 rounded-xl bg-[#0077b6] hover:bg-[#005d90] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <span className="material-symbols-outlined text-sm">add</span>
+                    <span>Ajouter une formation</span>
+                  </button>
+                </div>
+
+                {editEducation.length === 0 ? (
+                  <div className="p-8 text-center bg-slate-50 rounded-2xl border border-dashed border-slate-200 space-y-3">
+                    <span className="material-symbols-outlined text-4xl text-slate-300">
+                      school
+                    </span>
+                    <p className="text-xs text-slate-500 font-medium max-w-md mx-auto">
+                      Aucune formation renseignée. Ajoutez vos diplômes (Bac, Licence, Master, Ingéniorat, Doctorat, BTS, etc.).
+                    </p>
+                    <button
+                      type="button"
+                      onClick={handleAddEducation}
+                      className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-[#0077b6] text-white text-xs font-bold transition-colors cursor-pointer"
+                    >
+                      + Ajouter mon diplôme principal
+                    </button>
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    {editEducation.map((edu, idx) => (
+                      <div
+                        key={edu.id || idx}
+                        className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3"
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs font-black uppercase text-[#0077b6] tracking-wider">
+                            Formation #{idx + 1}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveEducation(idx)}
+                            className="text-xs font-bold text-red-500 hover:text-red-700 transition-colors flex items-center gap-1 cursor-pointer"
+                          >
+                            <span className="material-symbols-outlined text-sm">delete</span>
+                            <span>Supprimer</span>
+                          </button>
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                          <div>
+                            <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                              Diplôme / Filière *
+                            </label>
+                            <input
+                              value={edu.degree}
+                              onChange={(e) =>
+                                handleUpdateEducation(idx, "degree", e.target.value)
+                              }
+                              placeholder="Ex: Master en Informatique, Licence Finance..."
+                              className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs font-semibold focus:border-[#0077b6] focus:outline-none bg-white"
+                            />
+                          </div>
+
+                          <div>
+                            <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                              Établissement / Université *
+                            </label>
+                            <input
+                              value={edu.institution}
+                              onChange={(e) =>
+                                handleUpdateEducation(idx, "institution", e.target.value)
+                              }
+                              placeholder="Ex: USTHB Alger, ESI, Université d'Oran 1..."
+                              className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs font-semibold focus:border-[#0077b6] focus:outline-none bg-white"
+                            />
+                          </div>
+
+                          <div>
+                            <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                              Année ou Période d&apos;études
+                            </label>
+                            <input
+                              value={edu.period}
+                              onChange={(e) =>
+                                handleUpdateEducation(idx, "period", e.target.value)
+                              }
+                              placeholder="Ex: 2020 – 2023, ou Promotion 2022"
+                              className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs font-semibold focus:border-[#0077b6] focus:outline-none bg-white"
+                            />
+                          </div>
+
+                          <div>
+                            <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                              Mention ou Détails (Optionnel)
+                            </label>
+                            <input
+                              value={edu.details || ""}
+                              onChange={(e) =>
+                                handleUpdateEducation(idx, "details", e.target.value)
+                              }
+                              placeholder="Ex: Mention Très Bien, Spécialité Systèmes Répartis"
+                              className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs font-semibold focus:border-[#0077b6] focus:outline-none bg-white"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* ── TAB 4: COMPÉTENCES & OUTILS ── */}
+            {activeTab === "skills" && (
+              <div className="space-y-5 animate-fade-in">
+                {/* Professional Summary / Bio */}
+                <div>
+                  <label className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-1.5">
+                    Résumé Professionnel / Objectif de Carrière (Bio)
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={editBio}
+                    onChange={(e) => setEditBio(e.target.value)}
+                    placeholder="Présentez votre parcours, vos forces et vos ambitions professionnelles en quelques phrases..."
+                    className="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium focus:border-[#0077b6] focus:outline-none bg-slate-50/90 focus:bg-white resize-none transition-all"
+                  />
+                </div>
+
+                {/* Computer Tools & Software */}
+                <div className="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200/80 space-y-3">
+                  <label className="block text-xs font-black text-slate-700 uppercase tracking-wider">
+                    Compétences Informatiques & Outils Logiciels
+                  </label>
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      value={newToolInput}
+                      onChange={(e) => setNewToolInput(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") {
+                          e.preventDefault();
+                          handleAddTool();
+                        }
+                      }}
+                      placeholder="Ex: Microsoft Excel avancé, Git, SAP, Python, Docker, Figma, Canva..."
+                      className="flex-1 px-3 py-2 border border-slate-200 rounded-xl text-xs font-semibold focus:border-[#0077b6] focus:outline-none bg-white"
+                    />
+                    <button
+                      type="button"
+                      onClick={handleAddTool}
+                      className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-[#0077b6] text-white text-xs font-bold transition-colors cursor-pointer"
+                    >
+                      Ajouter
+                    </button>
+                  </div>
+
+                  {editComputerSkills.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 pt-2">
+                      {editComputerSkills.map((tool) => (
+                        <span
+                          key={tool}
+                          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-sky-100 text-sky-900 border border-sky-200 text-xs font-bold"
+                        >
+                          <span>{tool}</span>
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveTool(tool)}
+                            className="text-sky-700 hover:text-red-600 transition-colors cursor-pointer"
+                          >
+                            ✕
+                          </button>
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Key Skills Chip Picker */}
+                <div className="space-y-3 bg-gradient-to-br from-slate-50 to-blue-50/30 p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                      <label className="text-xs font-black text-slate-800 uppercase tracking-wider block">
+                        Compétences Métiers & Techniques Clés ({editSkills.length} sélectionnées)
+                      </label>
+                      <p className="text-[11px] text-slate-500 font-medium mt-0.5">
+                        Cliquez pour sélectionner ou tapez une compétence personnalisée.
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Selected Chips */}
+                  {editSkills.length > 0 && (
+                    <div className="p-3 bg-white rounded-xl border border-amber-200/90 shadow-xs">
+                      <div className="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto pr-1">
+                        {editSkills.map((skill) => (
+                          <span
+                            key={skill}
+                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-gradient-to-r from-[#0077b6] to-sky-600 text-white text-xs font-bold shadow-xs"
+                          >
+                            <span>{skill}</span>
+                            <button
+                              type="button"
+                              onClick={() => toggleSkill(skill)}
+                              className="w-4 h-4 rounded-full bg-black/15 hover:bg-black/30 flex items-center justify-center text-[10px] leading-none"
+                            >
+                              ✕
+                            </button>
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Add Custom Skill */}
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      value={customSkill}
+                      onChange={(e) => setCustomSkill(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") {
+                          e.preventDefault();
+                          handleAddCustomSkill();
+                        }
+                      }}
+                      placeholder="Ajouter une autre compétence spécifique..."
+                      className="flex-1 px-3 py-2 border border-slate-200 rounded-xl text-xs font-semibold focus:border-[#0077b6] focus:outline-none bg-white"
+                    />
+                    <button
+                      type="button"
+                      onClick={handleAddCustomSkill}
+                      className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold transition-colors cursor-pointer"
+                    >
+                      + Ajouter
+                    </button>
+                  </div>
+
+                  {/* Search and Domain categories */}
+                  <div className="space-y-2 pt-1">
+                    <input
+                      type="text"
+                      value={skillSearchQuery}
+                      onChange={(e) => setSkillSearchQuery(e.target.value)}
+                      placeholder="Filtrer les compétences proposées..."
+                      className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs font-semibold focus:border-[#0077b6] focus:outline-none bg-white"
+                    />
+
+                    <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-thin">
                       <button
-                        key={domain.id}
                         type="button"
-                        onClick={() => {
-                          setSelectedDomainId(domain.id);
-                          setSkillSearchQuery("");
-                        }}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 transition-all flex items-center gap-1.5 cursor-pointer ${
-                          active
-                            ? "bg-[#3662e3] text-white shadow-sm"
-                            : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-100"
+                        onClick={() => setSelectedDomainId("all")}
+                        className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all shrink-0 ${
+                          selectedDomainId === "all"
+                            ? "bg-slate-900 text-white"
+                            : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-100"
                         }`}
                       >
-                        <span className="material-symbols-outlined text-sm">{domain.icon}</span>
-                        <span>{domain.label}</span>
+                        Tous
                       </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Skills Chips Grid */}
-              <div className="space-y-3 pt-1">
-                {/* When "all" is active and not searching: Show Featured 16 Core Skills first */}
-                {selectedDomainId === "all" && !skillSearchQuery && (
-                  <div className="p-3 bg-white/80 rounded-xl border border-amber-200/60 shadow-xs">
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-[11px] font-black text-slate-800 uppercase tracking-wide flex items-center gap-1.5">
-                        <span className="material-symbols-outlined text-sm text-[#ed952b]">verified</span>
-                        Compétences Indispensables & Fortement Recherchées (IA Priority)
-                      </span>
+                      {SKILL_DOMAINS.map((domain) => (
+                        <button
+                          key={domain.id}
+                          type="button"
+                          onClick={() => setSelectedDomainId(domain.id)}
+                          className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all shrink-0 ${
+                            selectedDomainId === domain.id
+                              ? "bg-slate-900 text-white"
+                              : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-100"
+                          }`}
+                        >
+                          {domain.label}
+                        </button>
+                      ))}
                     </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {CORE_FEATURED_SKILLS.map((skill) => {
-                        const selected = editSkills.includes(skill);
+
+                    <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto p-2 bg-white rounded-xl border border-slate-200">
+                      {filteredSkills.map((skill) => {
+                        const isSelected = editSkills.includes(skill);
                         return (
                           <button
                             key={skill}
                             type="button"
                             onClick={() => toggleSkill(skill)}
-                            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer border ${
-                              selected
-                                ? "bg-gradient-to-r from-[#ed952b] to-amber-500 border-amber-500 text-white shadow-xs scale-102"
-                                : "bg-amber-50/60 border-amber-200/80 text-amber-950 hover:bg-amber-100/80 hover:border-amber-400"
+                            className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all ${
+                              isSelected
+                                ? "bg-[#0077b6] text-white shadow-xs"
+                                : "bg-slate-100 hover:bg-slate-200 text-slate-700"
                             }`}
                           >
-                            <span className="material-symbols-outlined text-sm">
-                              {selected ? "check" : "add"}
-                            </span>
-                            <span>{skill}</span>
+                            {isSelected ? `✓ ${skill}` : `+ ${skill}`}
                           </button>
                         );
                       })}
                     </div>
                   </div>
-                )}
-
-                {/* Current Domain or Filtered Skills */}
-                <div className="bg-white/80 p-3 rounded-xl border border-slate-200/80">
-                  <div className="flex items-center justify-between mb-2.5">
-                    <span className="text-[11px] font-black text-slate-700 uppercase tracking-wide">
-                      {skillSearchQuery
-                        ? `Résultats pour "${skillSearchQuery}" (${displayedSkills.length})`
-                        : selectedDomainId === "all"
-                        ? "Toutes les compétences généralistes par secteur"
-                        : SKILL_DOMAINS.find((d) => d.id === selectedDomainId)?.label}
-                    </span>
-                    <span className="text-[10px] text-slate-400 font-semibold">
-                      {displayedSkills.length} disponible{displayedSkills.length > 1 ? "s" : ""}
-                    </span>
-                  </div>
-
-                  <div className="flex flex-wrap gap-2 max-h-52 overflow-y-auto pr-1">
-                    {displayedSkills.map((skill) => {
-                      const selected = editSkills.includes(skill);
-                      return (
-                        <button
-                          key={skill}
-                          type="button"
-                          onClick={() => toggleSkill(skill)}
-                          className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer border ${
-                            selected
-                              ? "bg-[#ed952b] border-[#ed952b] text-white shadow-xs"
-                              : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-white hover:border-[#ed952b]/50"
-                          }`}
-                        >
-                          <span className="material-symbols-outlined text-sm">
-                            {selected ? "check" : "add"}
-                          </span>
-                          <span>{skill}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
                 </div>
               </div>
+            )}
 
-              {/* Feedback banner right above input */}
-              {skillFeedback && (
-                <div
-                  className={`p-2.5 rounded-xl text-xs font-bold flex items-center justify-between transition-all animate-fade-in ${
-                    skillFeedback.type === "success"
-                      ? "bg-emerald-50 text-emerald-800 border border-emerald-300"
-                      : skillFeedback.type === "warning"
-                      ? "bg-amber-50 text-amber-800 border border-amber-300"
-                      : "bg-blue-50 text-blue-800 border border-blue-300"
-                  }`}
-                >
-                  <div className="flex items-center gap-1.5">
-                    <span className="material-symbols-outlined text-sm">
-                      {skillFeedback.type === "success" ? "check_circle" : "info"}
-                    </span>
-                    <span>{skillFeedback.msg}</span>
+            {/* ── TAB 5: LANGUES & CERTIFICATIONS ── */}
+            {activeTab === "languages" && (
+              <div className="space-y-5 animate-fade-in">
+                {/* Languages Section */}
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+                    <div>
+                      <h4 className="text-sm font-black text-slate-900 uppercase tracking-wide">
+                        Langues Maîtrisées
+                      </h4>
+                      <p className="text-xs text-slate-500">
+                        Indiquez vos langues et votre niveau réel.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleAddLanguage}
+                      className="px-3.5 py-2 rounded-xl bg-[#0077b6] hover:bg-[#005d90] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <span className="material-symbols-outlined text-sm">add</span>
+                      <span>Ajouter une langue</span>
+                    </button>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => setSkillFeedback(null)}
-                    className="text-xs hover:opacity-75 font-bold cursor-pointer"
-                  >
-                    ✕
-                  </button>
-                </div>
-              )}
 
-              {/* Add Custom Skill Field */}
-              <div className="pt-1 border-t border-slate-200/80 flex items-center gap-2">
-                <div className="relative flex-1">
-                  <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">
-                    edit
-                  </span>
-                  <input
-                    type="text"
-                    value={customSkill}
-                    onChange={(e) => {
-                      setCustomSkill(e.target.value);
-                      if (skillFeedback) setSkillFeedback(null);
-                    }}
-                    placeholder="Ajouter une autre compétence spécifique (ex: Sage, Échafaudage, Droit maritime...)..."
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter") {
-                        handleAddNewSkill(e);
-                      }
-                    }}
-                    className="w-full pl-9 pr-4 py-2.5 border border-slate-200 rounded-xl text-xs font-medium focus:border-[#ed952b] focus:outline-none bg-white"
-                  />
-                </div>
-                <button
-                  type="button"
-                  onClick={handleAddNewSkill}
-                  className="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 transition-colors flex items-center gap-1 shrink-0 cursor-pointer shadow-xs"
-                >
-                  <span className="material-symbols-outlined text-sm">add</span>
-                  <span>Ajouter</span>
-                </button>
-              </div>
-
-              {/* User Custom Added Skills strip */}
-              {userCustomSkills.length > 0 && (
-                <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                  <span className="text-[11px] font-black text-slate-500 uppercase flex items-center gap-1">
-                    <span className="material-symbols-outlined text-xs text-[#ed952b]">star</span>
-                    Vos ajouts personnalisés :
-                  </span>
-                  {userCustomSkills.map((sk) => {
-                    const isSelected = editSkills.includes(sk);
-                    return (
-                      <button
-                        key={sk}
-                        type="button"
-                        onClick={() => toggleSkill(sk)}
-                        className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all flex items-center gap-1 cursor-pointer border ${
-                          isSelected
-                            ? "bg-[#ed952b] text-white border-[#ed952b] shadow-xs"
-                            : "bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200"
-                        }`}
+                  <div className="space-y-2.5">
+                    {editLanguages.map((lang, idx) => (
+                      <div
+                        key={idx}
+                        className="flex flex-col sm:flex-row items-center gap-2 p-3 bg-slate-50 rounded-xl border border-slate-200"
                       >
-                        <span className="material-symbols-outlined text-xs">
-                          {isSelected ? "check" : "add"}
-                        </span>
-                        <span>{sk}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-
-            {/* Wilaya & Phone */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-1.5">
-                  Wilaya de Résidence
-                </label>
-                <div className="relative">
-                  <select
-                    value={editLocation}
-                    onChange={(e) => setEditLocation(e.target.value)}
-                    className="w-full px-4 pr-10 py-3 border border-slate-200 rounded-xl text-sm font-bold text-slate-800 focus:border-[#ed952b] focus:outline-none bg-slate-50/90 focus:bg-white appearance-none cursor-pointer transition-all"
-                  >
-                    <option value="">Sélectionnez votre Wilaya...</option>
-                    {ALGERIA_WILAYAS.map((w) => (
-                      <option key={w.code} value={w.name}>
-                        {w.code} - {w.name}
-                      </option>
-                    ))}
-                  </select>
-                  <span className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none text-xl">
-                    expand_more
-                  </span>
-                </div>
-              </div>
-              <div>
-                <label className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-1.5">
-                  Numéro de Téléphone
-                </label>
-                <input
-                  value={editPhone}
-                  onChange={(e) => setEditPhone(e.target.value)}
-                  placeholder="0560 XX XX XX"
-                  className="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm font-medium focus:border-[#ed952b] focus:outline-none bg-slate-50/90 focus:bg-white transition-all"
-                />
-              </div>
-            </div>
-
-            {/* CV NUMÉRIQUE & IA FILL */}
-            <div className="bg-slate-50/80 p-5 rounded-2xl border border-slate-200/80 backdrop-blur-sm">
-              <div className="flex items-center justify-between mb-3">
-                <label className="block text-xs font-black text-slate-700 uppercase tracking-wider">
-                  4. Votre CV Numérique (PDF, Image ou Texte)
-                </label>
-                {!editCvUrl && (
-                  <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600/10 hover:bg-blue-600/20 text-blue-700 text-xs font-bold transition-all shadow-xs active:scale-95">
-                    <span className="material-symbols-outlined text-sm">upload_file</span> Importer PDF / Image
-                    <input
-                      type="file"
-                      accept=".pdf,image/*"
-                      onChange={handleCvFileUpload}
-                      className="hidden"
-                      disabled={isParsingCv}
-                    />
-                  </label>
-                )}
-              </div>
-
-              {editCvUrl ? (
-                /* Sleek CV Active Card */
-                <div className="bg-white p-4 rounded-xl border border-blue-200/80 shadow-xs mb-3">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 border border-blue-100">
-                        <span className="material-symbols-outlined text-xl">description</span>
-                      </div>
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <span className="text-xs font-black text-slate-900">
-                            {editCvUrl.startsWith("data:") ? "CV Numérique importé" : "Lien CV externe"}
-                          </span>
-                          <span className="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-black">
-                            Enregistré
-                          </span>
+                        <div className="w-full sm:w-1/2">
+                          <select
+                            value={lang.language}
+                            onChange={(e) =>
+                              handleUpdateLanguage(idx, "language", e.target.value)
+                            }
+                            className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs font-semibold focus:border-[#0077b6] focus:outline-none bg-white"
+                          >
+                            {COMMON_LANGUAGES.map((l) => (
+                              <option key={l} value={l}>
+                                {l}
+                              </option>
+                            ))}
+                          </select>
                         </div>
-                        <p className="text-[11px] text-slate-500 mt-0.5">
-                          {editCvUrl.startsWith("data:")
-                            ? "Document prêt pour les recruteurs et le matching IA"
-                            : editCvUrl.slice(0, 45) + (editCvUrl.length > 45 ? "..." : "")}
-                        </p>
+
+                        <div className="w-full sm:w-1/2 flex items-center gap-2">
+                          <select
+                            value={lang.level}
+                            onChange={(e) =>
+                              handleUpdateLanguage(idx, "level", e.target.value)
+                            }
+                            className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs font-semibold focus:border-[#0077b6] focus:outline-none bg-white"
+                          >
+                            {LANGUAGE_LEVELS.map((lvl) => (
+                              <option key={lvl} value={lvl}>
+                                {lvl}
+                              </option>
+                            ))}
+                          </select>
+
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveLanguage(idx)}
+                            className="w-8 h-8 rounded-lg bg-red-100 hover:bg-red-200 text-red-600 flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+                            title="Supprimer"
+                          >
+                            <span className="material-symbols-outlined text-sm">delete</span>
+                          </button>
+                        </div>
                       </div>
-                    </div>
-
-                    <div className="flex items-center gap-2 self-end sm:self-center">
-                      <a
-                        href={editCvUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        download={editCvUrl.startsWith("data:") ? "Mon_CV" : undefined}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 text-xs font-bold transition-all border border-blue-200/60"
-                      >
-                        <span className="material-symbols-outlined text-sm">visibility</span>
-                        <span>Consulter</span>
-                      </a>
-
-                      <label className="cursor-pointer inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-all">
-                        <span className="material-symbols-outlined text-sm">cached</span>
-                        <span>Remplacer</span>
-                        <input
-                          type="file"
-                          accept=".pdf,image/*"
-                          onChange={handleCvFileUpload}
-                          className="hidden"
-                          disabled={isParsingCv}
-                        />
-                      </label>
-
-                      <button
-                        type="button"
-                        onClick={() => setEditCvUrl("")}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition-all border border-rose-200/60"
-                        title="Supprimer ce CV"
-                      >
-                        <span className="material-symbols-outlined text-sm">delete</span>
-                      </button>
-                    </div>
+                    ))}
                   </div>
                 </div>
-              ) : (
-                /* No CV: Input URL or dropzone */
-                <div className="space-y-3 mb-3">
-                  <div className="relative">
-                    <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
-                      link
-                    </span>
+
+                {/* Certifications Section */}
+                <div className="space-y-3 pt-3 border-t border-slate-100">
+                  <div>
+                    <h4 className="text-sm font-black text-slate-900 uppercase tracking-wide">
+                      Certifications & Formations Professionnelles (Optionnel)
+                    </h4>
+                    <p className="text-xs text-slate-500">
+                      Ex: Certification PMP, Scrum Master, CCNA Cisco, Google Cloud, QHSE...
+                    </p>
+                  </div>
+
+                  <div className="flex gap-2">
                     <input
-                      value={editCvUrl}
-                      onChange={(e) => setEditCvUrl(e.target.value)}
-                      placeholder="Collez une URL (Google Drive, LinkedIn...) ou importez un PDF ci-dessus"
-                      className="w-full pl-11 pr-4 py-3 border border-slate-200 rounded-xl text-sm font-medium focus:border-[#ed952b] focus:outline-none bg-white transition-all"
+                      type="text"
+                      value={newCertInput}
+                      onChange={(e) => setNewCertInput(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") {
+                          e.preventDefault();
+                          handleAddCertification();
+                        }
+                      }}
+                      placeholder="Ex: Certification Scrum Master PSM I (2023)"
+                      className="flex-1 px-3 py-2 border border-slate-200 rounded-xl text-xs font-semibold focus:border-[#0077b6] focus:outline-none bg-white"
+                    />
+                    <button
+                      type="button"
+                      onClick={handleAddCertification}
+                      className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-[#0077b6] text-white text-xs font-bold transition-colors cursor-pointer"
+                    >
+                      Ajouter
+                    </button>
+                  </div>
+
+                  {editCertifications.length > 0 && (
+                    <div className="space-y-2">
+                      {editCertifications.map((cert, idx) => (
+                        <div
+                          key={idx}
+                          className="flex items-center justify-between p-2.5 bg-slate-50 rounded-xl border border-slate-200 text-xs font-bold text-slate-800"
+                        >
+                          <span className="flex items-center gap-2">
+                            <span className="material-symbols-outlined text-[#0077b6] text-base">
+                              verified
+                            </span>
+                            {cert}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveCertification(idx)}
+                            className="text-slate-400 hover:text-red-500 transition-colors"
+                          >
+                            ✕
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Interests Section */}
+                <div className="pt-3 border-t border-slate-100">
+                  <label className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-1.5">
+                    Centres d&apos;Intérêt & Activités (Optionnel)
+                  </label>
+                  <input
+                    value={editInterests}
+                    onChange={(e) => setEditInterests(e.target.value)}
+                    placeholder="Ex: Veille technologique IA, échecs, randonnée, bénévolat associatif..."
+                    className="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium focus:border-[#0077b6] focus:outline-none bg-slate-50/90 focus:bg-white transition-all"
+                  />
+                </div>
+              </div>
+            )}
+
+            {/* ── TAB 6: IMPORT CV EXISTANT (OPTIONNEL) ── */}
+            {activeTab === "import" && (
+              <div className="space-y-4 animate-fade-in">
+                <div className="bg-gradient-to-br from-amber-50 to-orange-50/40 p-5 rounded-2xl border border-amber-200/80 space-y-3">
+                  <div className="flex items-center gap-2">
+                    <span className="material-symbols-outlined text-[#ed952b] text-xl">auto_awesome</span>
+                    <h4 className="text-sm font-black text-slate-900 uppercase tracking-wide">
+                      Pré-remplir mon profil via un CV existant (IA)
+                    </h4>
+                  </div>
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    Vous avez déjà un CV ? Téléversez-le pour extraire automatiquement votre métier, téléphone, wilaya, bio et compétences, puis complétez vos expériences dans les onglets ci-dessus.
+                  </p>
+
+                  <div className="flex flex-col sm:flex-row items-center gap-3 pt-2">
+                    <label className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-[#ed952b] text-white text-xs font-bold cursor-pointer transition-all shadow-xs">
+                      <span className="material-symbols-outlined text-sm">upload_file</span>
+                      <span>Choisir mon fichier CV (PDF)</span>
+                      <input
+                        type="file"
+                        accept=".pdf"
+                        onChange={handleCvFileUpload}
+                        className="hidden"
+                      />
+                    </label>
+
+                    {editCvUrl && (
+                      <span className="text-xs font-bold text-emerald-600 flex items-center gap-1">
+                        <span className="material-symbols-outlined text-sm">check_circle</span>
+                        CV chargé avec succès
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="pt-2">
+                    <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                      Ou collez le texte de votre CV ici :
+                    </label>
+                    <textarea
+                      rows={3}
+                      value={editCvText}
+                      onChange={(e) => setEditCvText(e.target.value)}
+                      placeholder="Collez ici le texte de votre CV..."
+                      className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs font-medium focus:border-[#ed952b] focus:outline-none bg-white resize-none"
                     />
                   </div>
 
-                  <textarea
-                    value={editCvText}
-                    onChange={(e) => setEditCvText(e.target.value)}
-                    placeholder="Ou décrivez votre parcours ici (diplômes, expériences, compétences) pour que l'IA remplisse votre profil automatiquement..."
-                    rows={3}
-                    className="w-full p-4 border border-slate-200 rounded-xl text-sm focus:border-[#ed952b] focus:outline-none bg-white resize-none transition-all"
-                  />
-                </div>
-              )}
-
-              {/* IA Profil Fill Button */}
-              {(editCvUrl || editCvText.trim().length > 10) && (
-                <div className="mt-2 space-y-1.5">
                   <button
                     type="button"
                     onClick={handleAnalyzeCv}
                     disabled={isParsingCv}
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-[#ed952b] via-amber-600 to-[#ed952b] hover:brightness-105 disabled:opacity-50 text-white text-xs font-black transition-all shadow-md shadow-amber-500/20 active:scale-[0.99]"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#ed952b] hover:bg-amber-600 disabled:opacity-50 text-white text-xs font-black transition-all shadow-xs cursor-pointer"
                   >
                     {isParsingCv ? (
                       <>
-                        <span className="material-symbols-outlined animate-spin text-[16px]">progress_activity</span>
-                        <span>Analyse IA de votre profil en cours...</span>
+                        <span className="material-symbols-outlined animate-spin text-sm">progress_activity</span>
+                        <span>Analyse en cours...</span>
                       </>
                     ) : (
                       <>
-                        <span className="material-symbols-outlined text-[16px]">auto_awesome</span>
-                        <span>Remplir mon profil avec l&apos;IA</span>
+                        <span className="material-symbols-outlined text-sm">auto_awesome</span>
+                        <span>Extraire les informations avec l&apos;IA</span>
                       </>
                     )}
                   </button>
-                  <p className="text-[11px] text-slate-500 text-center font-medium">
-                    💡 L&apos;IA détecte votre métier, wilaya, téléphone, résumé et compétences clés pour compléter votre profil en un clic.
-                  </p>
                 </div>
-              )}
-            </div>
-
-            {/* Bio */}
-            <div>
-              <label className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-1.5">
-                5. Présentation abrégée (Bio)
-              </label>
-              <textarea
-                rows={3}
-                value={editBio}
-                onChange={(e) => setEditBio(e.target.value)}
-                placeholder="Présentez vos points forts et expériences en quelques phrases..."
-                className="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm font-medium focus:border-[#ed952b] focus:outline-none bg-slate-50/90 focus:bg-white resize-none transition-all"
-              />
-            </div>
+              </div>
+            )}
           </div>
 
-          {/* Sticky Footer Buttons */}
-          <div className="flex items-center justify-end gap-3 p-5 sm:px-8 border-t border-slate-100 bg-slate-50/80 backdrop-blur-md shrink-0">
+          {/* Sticky Footer: Only Save & Close. (NO ATS Generation Button here!) */}
+          <div className="flex items-center justify-between p-4 sm:px-8 border-t border-slate-100 bg-slate-50/90 backdrop-blur-md shrink-0">
             <button
               type="button"
               onClick={onClose}
-              className="px-5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-200 text-xs font-bold transition-colors"
+              className="px-4 py-2.5 rounded-xl text-slate-600 hover:bg-slate-200 text-xs font-bold transition-colors cursor-pointer"
             >
               Fermer
             </button>
+
             <button
               type="submit"
               disabled={savingProfile}
-              className="bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:brightness-105 text-white font-extrabold py-2.5 px-8 rounded-xl text-xs transition-all shadow-lg shadow-blue-500/25 disabled:opacity-50 flex items-center gap-2"
+              className="bg-gradient-to-r from-[#005d90] to-[#0077b6] hover:brightness-105 text-white font-extrabold py-2.5 px-6 sm:px-8 rounded-xl text-xs sm:text-sm transition-all shadow-md shadow-sky-600/20 disabled:opacity-50 flex items-center gap-2 cursor-pointer active:scale-95"
             >
-              {savingProfile ? "Enregistrement..." : "Enregistrer les modifications"}
+              {savingProfile ? (
+                <>
+                  <span className="material-symbols-outlined animate-spin text-sm">progress_activity</span>
+                  <span>Enregistrement...</span>
+                </>
+              ) : (
+                <>
+                  <span className="material-symbols-outlined text-sm">check</span>
+                  <span>Enregistrer mon profil</span>
+                </>
+              )}
             </button>
           </div>
         </form>

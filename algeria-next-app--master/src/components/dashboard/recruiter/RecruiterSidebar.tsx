@@ -219,7 +219,7 @@ export const RecruiterSidebar: React.FC<RecruiterSidebarProps> = ({
                 <div className="w-6 h-6 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-xs">
                   <span className="material-symbols-outlined text-xs">auto_awesome</span>
                 </div>
-                <span className="text-[11px] font-black text-slate-900">Matching IA Sommet</span>
+                <span className="text-[11px] font-black text-slate-900">Matching IA Talents</span>
                 <span className="px-1.5 py-0.5 bg-emerald-500/10 text-emerald-700 text-[9px] font-extrabold rounded-full border border-emerald-200/60">
                   Actif
                 </span>
@@ -238,10 +238,10 @@ export const RecruiterSidebar: React.FC<RecruiterSidebarProps> = ({
             className={`w-full flex items-center rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 transition-colors ${
               sidebarCollapsed ? "justify-center p-2.5" : "gap-2.5 px-4 py-2.5"
             }`}
-            title={sidebarCollapsed ? "Portail Sommet" : undefined}
+            title={sidebarCollapsed ? "Portail Emploi" : undefined}
           >
-            <span className="material-symbols-outlined text-lg text-slate-500">public</span>
-            {!sidebarCollapsed && <span>Portail Sommet</span>}
+            <span className="material-symbols-outlined text-lg text-[#f97316]">public</span>
+            {!sidebarCollapsed && <span>Portail Emploi</span>}
           </Link>
           <button
             onClick={onSignOut}

@@ -390,7 +390,7 @@ export const RecruiterJobApplicantsModal: React.FC<RecruiterJobApplicantsModalPr
                       <option value="applied">Reçue</option>
                       <option value="reviewing">En cours d&apos;examen</option>
                       <option value="interview">Convocation Entretien</option>
-                      <option value="selected">Retenu au Sommet</option>
+                      <option value="selected">Retenu</option>
                       <option value="rejected">Non Retenu</option>
                     </select>
                   </div>

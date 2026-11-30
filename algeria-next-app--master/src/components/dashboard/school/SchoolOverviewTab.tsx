@@ -42,7 +42,7 @@ export default function SchoolOverviewTab({
               Bienvenue sur votre Espace d&apos;Administration
             </h2>
             <p className="text-sm text-blue-100 leading-relaxed">
-              L&apos;Intelligence Artificielle du Sommet recommande directement vos formations aux candidats qui postulent à des offres nécessitant vos compétences. Gérez vos cursus, vos inscriptions et vos campagnes promotionnelles en direct.
+              L&apos;Intelligence Artificielle recommande directement vos formations aux candidats qui postulent à des offres nécessitant vos compétences. Gérez vos cursus, vos inscriptions et vos campagnes promotionnelles en direct.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3 shrink-0">
@@ -182,7 +182,7 @@ export default function SchoolOverviewTab({
                     </div>
                     <p className="text-xs font-bold text-blue-600">{req.courseTitle}</p>
                     <p className="text-[11px] text-slate-500">
-                      Poste visé : {req.jobTitle || "Candidature Sommet"} • {req.candidateEmail}
+                      Poste visé : {req.jobTitle || "Candidature"} • {req.candidateEmail}
                     </p>
                   </div>
 

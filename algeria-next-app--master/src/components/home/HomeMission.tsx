@@ -10,74 +10,71 @@ export function HomeMission() {
       title: "Pour les Candidats & Diplômés",
       role: "Candidat",
       icon: "person",
-      color: "from-amber-500 to-orange-600",
-      accentBg: "bg-orange-50",
-      textColor: "text-orange-700",
-      borderColor: "border-orange-200",
+      color: "from-[#f97316] to-[#ea580c]",
+      accentBg: "bg-[#fff7ed]",
+      textColor: "text-[#c2410c]",
+      borderColor: "border-[#fed7aa]",
       link: "/candidat",
       linkText: "Découvrir l'Espace Candidat",
       points: [
-        "Postulez à des offres vérifiées en CDI, CDD, stages et alternance",
+        "Postulez en 1 clic à des offres vérifiées en CDI, CDD, stages et freelance",
         "Matching intelligent par IA selon vos compétences et votre wilaya",
-        "Participez aux ateliers de préparation et rencontrez les DRH au salon",
+        "Créez votre CV au format ATS et suivez vos candidatures en direct",
       ],
     },
     {
       title: "Pour les Entreprises & Recruteurs",
       role: "Recruteur",
       icon: "corporate_fare",
-      color: "from-blue-600 to-cyan-600",
-      accentBg: "bg-blue-50",
-      textColor: "text-blue-700",
-      borderColor: "border-blue-200",
+      color: "from-[#2196c8] to-[#14648e]",
+      accentBg: "bg-[#e0f5fc]",
+      textColor: "text-[#14648e]",
+      borderColor: "border-[#b8e8f9]",
       link: "/recruteur",
-      linkText: "Espace Recruteur & Stands",
+      linkText: "Découvrir l'Espace Recruteur",
       points: [
-        "Accédez à un vivier de plus de 50 000 profils qualifiés",
+        "Accédez à un vivier de plus de 50 000 profils qualifiés dans 58 wilayas",
         "Publiez vos offres avec pré-sélection automatisée par algorithme IA",
-        "Exposez votre marque employeur au salon physique et virtuel",
+        "Planifiez vos entretiens et gérez vos recrutements en ligne",
       ],
     },
     {
-      title: "Pour les Écoles & Universités",
-      role: "Écoles & Instituts",
+      title: "Pour les Écoles & Centres",
+      role: "Formations",
       icon: "school",
-      color: "from-emerald-600 to-teal-600",
-      accentBg: "bg-emerald-50",
-      textColor: "text-emerald-700",
-      borderColor: "border-emerald-200",
+      color: "from-[#f97316] via-[#E8961E] to-[#2196c8]",
+      accentBg: "bg-[#fff7ed]",
+      textColor: "text-[#c2410c]",
+      borderColor: "border-[#fed7aa]",
       link: "/espace-ecole",
-      linkText: "Espace Établissements",
+      linkText: "Espace Formations & Écoles",
       points: [
         "Promouvez vos filières, masters et certifications professionnelles",
-        "Nouez des partenariats directs avec les 480+ entreprises recruteuses",
-        "Orientez les étudiants vers les compétences les plus demandées",
+        "Recommandation IA auprès des candidats qui cherchent à monter en compétences",
+        "Recevez et gérez directement les demandes d'inscription en ligne",
       ],
     },
   ];
 
   return (
     <section className="relative py-20 bg-white border-y border-slate-100 overflow-hidden">
-      {/* Subtle backdrop elements */}
-      <div className="absolute top-0 right-1/4 w-96 h-96 bg-blue-50/70 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-10 w-96 h-96 bg-amber-50/70 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#e0f5fc]/70 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 left-10 w-96 h-96 bg-[#fff7ed]/80 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#2196c8]/10 border border-[#2196c8]/20 text-[#14648e] text-xs font-bold tracking-wider uppercase mb-4">
-            <span className="material-symbols-outlined text-sm text-[#2196c8]">flag</span>
-            <span>Notre Mission & Vocation</span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#fff7ed] border border-[#fed7aa] text-[#c2410c] text-xs font-bold tracking-wider uppercase mb-4">
+            <span className="material-symbols-outlined text-sm text-[#f97316]">flag</span>
+            <span>Notre Mission</span>
           </div>
-          <h2 className="font-outfit text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-            Le Carrefour Stratégique de l&apos;Emploi et de la Formation en Algérie
+          <h2 className="font-outfit text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#0f172a] tracking-tight leading-tight">
+            La Plateforme Digitale de l&apos;Emploi et du Recrutement en Algérie
           </h2>
           <p className="text-base sm:text-lg text-slate-600 mt-4 leading-relaxed font-normal">
-            Algeria Job Summit est la plateforme de référence créée pour moderniser le marché du travail algérien, rapprocher les compétences locales des leaders économiques, et accélérer l&apos;insertion professionnelle dans les 58 wilayas.
+            AJS Talents connecte rapidement les candidats qualifiés, les entreprises qui recrutent et les centres de formation à travers les 58 wilayas.
           </p>
         </div>
 
-        {/* 3 Pillars Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
           {pillars.map((pillar, idx) => (
             <motion.div
@@ -89,9 +86,7 @@ export function HomeMission() {
               whileHover={{ y: -6 }}
               className="bg-white rounded-3xl p-7 sm:p-8 border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group relative overflow-hidden"
             >
-              <div
-                className={`absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r ${pillar.color}`}
-              />
+              <div className={`absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r ${pillar.color}`} />
 
               <div>
                 <div className="flex items-center justify-between mb-6">
@@ -109,14 +104,14 @@ export function HomeMission() {
                   </span>
                 </div>
 
-                <h3 className="font-outfit text-xl font-bold text-slate-900 mb-3 group-hover:text-[#2196c8] transition-colors">
+                <h3 className="font-outfit text-xl font-bold text-[#0f172a] mb-3 group-hover:text-[#2196c8] transition-colors">
                   {pillar.title}
                 </h3>
 
                 <ul className="space-y-3 mb-8">
                   {pillar.points.map((pt, pIdx) => (
                     <li key={pIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                      <span className="material-symbols-outlined text-emerald-500 text-base shrink-0 mt-0.5">
+                      <span className="material-symbols-outlined text-[#f97316] text-base shrink-0 mt-0.5">
                         check_circle
                       </span>
                       <span>{pt}</span>
@@ -127,7 +122,7 @@ export function HomeMission() {
 
               <Link
                 href={pillar.link}
-                className={`w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all border ${pillar.borderColor} ${pillar.accentBg} ${pillar.textColor} hover:bg-slate-900 hover:text-white hover:border-slate-900 shadow-2xs`}
+                className={`w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all border ${pillar.borderColor} ${pillar.accentBg} ${pillar.textColor} hover:bg-[#0f172a] hover:text-white hover:border-[#0f172a] shadow-2xs`}
               >
                 <span>{pillar.linkText}</span>
                 <span className="material-symbols-outlined text-base">arrow_forward</span>
@@ -136,30 +131,29 @@ export function HomeMission() {
           ))}
         </div>
 
-        {/* Impact Highlights Bar */}
-        <div className="mt-14 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-[#0a1628] via-[#0f223f] to-[#14648e] text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 border border-cyan-500/20">
+        <div className="mt-14 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-[#0f172a] via-[#14648e] to-[#2196c8] text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 border border-[#38b0e0]/25">
           <div className="max-w-xl text-center md:text-left">
-            <span className="text-amber-300 font-bold text-xs uppercase tracking-wider flex items-center justify-center md:justify-start gap-1.5 mb-1">
-              <span className="w-2 h-2 rounded-full bg-amber-400" />
-              Événement National & Plateforme Continue
+            <span className="text-[#fed7aa] font-bold text-xs uppercase tracking-wider flex items-center justify-center md:justify-start gap-1.5 mb-1">
+              <span className="w-2 h-2 rounded-full bg-[#f97316]" />
+              Plateforme Continue 24/7
             </span>
             <h4 className="font-outfit text-lg sm:text-xl font-extrabold text-white">
-              Une passerelle continue entre le sommet physique et le digital
+              Un écosystème complet pour l&apos;emploi et les carrières
             </h4>
-            <p className="text-xs sm:text-sm text-slate-300 mt-1">
-              Tous les entretiens, ateliers et CVthèques restent accessibles 365 jours par an pour maximiser le recrutement en Algérie.
+            <p className="text-xs sm:text-sm text-sky-100 mt-1">
+              Offres vérifiées, CVthèque intelligente et suivi des candidatures accessibles toute l&apos;année pour réussir vos recrutements.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
               href="/auth/register"
-              className="bg-gradient-to-r from-[#E8961E] to-[#ea580c] hover:from-[#f58220] hover:to-[#E8961E] text-white font-extrabold py-3 px-6 rounded-full text-xs sm:text-sm transition-all shadow-md shadow-orange-500/30"
+              className="bg-gradient-to-r from-[#f97316] to-[#ea580c] hover:brightness-105 text-white font-extrabold py-3 px-6 rounded-full text-xs sm:text-sm transition-all shadow-md shadow-[#f97316]/30"
             >
-              Rejoindre la Plateforme
+              Créer un compte gratuit
             </Link>
             <Link
               href="/jobs"
-              className="bg-white/10 hover:bg-white/20 text-white font-bold py-3 px-5 rounded-full text-xs sm:text-sm border border-white/20 transition-all backdrop-blur-md"
+              className="bg-white/10 hover:bg-white/20 text-white font-bold py-3 px-5 rounded-full text-xs sm:text-sm border border-white/25 transition-all backdrop-blur-md"
             >
               Explorer les Offres
             </Link>

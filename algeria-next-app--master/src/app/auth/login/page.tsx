@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { getUserRole } from "@/lib/db";
 import { getFirebaseErrorMessage } from "@/lib/authErrors";
+import { BrandLogo } from "@/components/BrandLogo";
 
 export default function LoginPage() {
   return (
@@ -170,28 +171,28 @@ function LoginForm() {
   const tabConfig = {
     candidate: {
       title: "Espace Candidat",
-      subtitle: "Accédez à vos candidatures, alertes emplois et profil IA",
+      subtitle: "Accédez à vos candidatures, alertes emplois et CV ATS",
       icon: "person",
       activeColor: "bg-white text-slate-900 shadow-md",
-      iconColor: "text-[#ed952b]",
+      iconColor: "text-[#f97316]",
       themeGradient: "from-[#14648e] via-[#2196c8] to-[#1a7bab]",
-      buttonGradient: "from-[#E8961E] via-[#f58220] to-[#ea580c]",
+      buttonGradient: "from-[#f97316] to-[#ea580c]",
       badgeText: "Candidats & Jeunes Diplômés",
       benefits: [
         {
           icon: "bolt",
-          title: "Postulation Simplifiée",
-          desc: "Postulez en 1 clic à des centaines d'offres en Algérie et suivez chaque étape.",
+          title: "Postulation en 1 Clic",
+          desc: "Postulez rapidement à des centaines d'offres en Algérie et suivez chaque étape.",
         },
         {
           icon: "psychology",
           title: "Matching IA Personnalisé",
-          desc: "Recevez les offres les plus pertinentes selon vos diplômes et votre wilaya.",
+          desc: "Recevez les offres les plus pertinentes selon vos compétences et votre wilaya.",
         },
         {
-          icon: "badge",
-          title: "Pass Salons & Rencontres",
-          desc: "Votre profil vous ouvre les portes des job-datings en présentiel au salon d'Alger.",
+          icon: "description",
+          title: "Générateur de CV ATS",
+          desc: "Créez et téléchargez votre CV optimisé pour les recruteurs directement depuis votre espace.",
         },
       ],
     },
@@ -200,9 +201,9 @@ function LoginForm() {
       subtitle: "Gérez vos annonces, préqualifiez les CV et recrutez vos équipes",
       icon: "business",
       activeColor: "bg-white text-slate-900 shadow-md",
-      iconColor: "text-blue-600",
-      themeGradient: "from-[#0a1b3a] via-[#102d5e] to-[#1d4ed8]",
-      buttonGradient: "from-blue-600 to-indigo-600",
+      iconColor: "text-[#2196c8]",
+      themeGradient: "from-[#0f172a] via-[#14648e] to-[#2196c8]",
+      buttonGradient: "from-[#2196c8] to-[#14648e]",
       badgeText: "Entreprises & DRH",
       benefits: [
         {
@@ -212,40 +213,40 @@ function LoginForm() {
         },
         {
           icon: "post_add",
-          title: "Diffusion Multicanale",
-          desc: "Publiez vos offres instantanément et touchez les candidats de tout le territoire.",
+          title: "Diffusion Nationale",
+          desc: "Publiez vos offres instantanément et touchez les candidats des 58 wilayas.",
         },
         {
-          icon: "storefront",
-          title: "Stand & Visibilité au Sommet",
-          desc: "Bénéficiez d'une marque employeur forte auprès des jeunes talents.",
+          icon: "auto_awesome",
+          title: "Score de Compatibilité IA",
+          desc: "Identifiez immédiatement les profils les mieux adaptés à vos critères.",
         },
       ],
     },
     training_center: {
       title: "Espace Écoles & Centres",
-      subtitle: "Administrez vos formations, certifications et partenariats",
+      subtitle: "Administrez vos formations, certifications et demandes",
       icon: "school",
       activeColor: "bg-white text-slate-900 shadow-md",
       iconColor: "text-[#14648e]",
-      themeGradient: "from-[#0c3954] via-[#14648e] to-[#2196c8]",
-      buttonGradient: "from-[#14648e] to-[#2196c8]",
+      themeGradient: "from-[#0e4d70] via-[#14648e] to-[#2196c8]",
+      buttonGradient: "from-[#f97316] to-[#ea580c]",
       badgeText: "Universités & Instituts",
       benefits: [
         {
           icon: "school",
           title: "Promotion des Cursus",
-          desc: "Exposez vos programmes diplômants auprès d'étudiants en recherche d'orientation.",
+          desc: "Présentez vos programmes diplômants auprès de candidats en recherche d'évolution.",
         },
         {
           icon: "handshake",
-          title: "Partenariats B2B Entreprises",
-          desc: "Connectez vos promotions aux recruteurs pour leurs stages et premiers emplois.",
+          title: "Passerelles Emploi",
+          desc: "Alignez vos formations sur les compétences les plus recherchées par les recruteurs.",
         },
         {
           icon: "verified",
           title: "Accréditation Reconnue",
-          desc: "Renforcez la notoriété de vos formations dans un cadre institutionnel sérieux.",
+          desc: "Renforcez la visibilité de vos formations certifiantes en ligne.",
         },
       ],
     },
@@ -254,54 +255,52 @@ function LoginForm() {
   const currentConfig = tabConfig[activeTab];
 
   return (
-    <div className="min-h-screen flex bg-slate-50">
+    <div className="min-h-screen flex bg-[#f9fafb]">
       {/* ── LEFT BRAND BANNER (DESKTOP) ── */}
       <div
         className={`hidden lg:flex lg:w-5/12 bg-gradient-to-br ${currentConfig.themeGradient} text-white p-12 flex-col justify-between relative overflow-hidden transition-all duration-500`}
       >
-        {/* Glow Effects */}
-        <div className="absolute top-1/4 right-0 w-96 h-96 bg-[#ed952b]/15 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-10 w-80 h-80 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-1/4 right-0 w-96 h-96 bg-[#f97316]/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-10 w-80 h-80 bg-[#56c2ed]/15 rounded-full blur-3xl pointer-events-none" />
 
         {/* Top Logo */}
-        <Link href="/" className="flex items-center gap-3 relative z-10 w-fit">
-          <img src="/logo.png" alt="Algeria Job Summit" className="h-10 w-auto object-contain" />
+        <Link href="/" className="relative z-10 w-fit">
+          <BrandLogo dark subtitle="Emploi & Recrutement" />
         </Link>
 
         {/* Middle Value Proposition */}
         <div className="relative z-10 my-auto">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs text-amber-300 font-semibold mb-6 backdrop-blur-sm">
-            <span className="material-symbols-outlined text-sm">verified</span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/20 text-xs text-[#fed7aa] font-bold mb-6 backdrop-blur-sm">
+            <span className="material-symbols-outlined text-sm text-[#f97316]">verified</span>
             <span>{currentConfig.badgeText}</span>
           </div>
 
           <h2 className="font-outfit text-3xl sm:text-4xl font-extrabold leading-tight mb-4">
-            Bienvenue sur le Réseau Pro de l&apos;Emploi en Algérie
+            Bienvenue sur votre Portail Emploi &amp; Recrutement
           </h2>
-          <p className="text-slate-300 text-sm leading-relaxed mb-8">
-            Connectez-vous pour accéder à votre espace dédié et tirer le meilleur parti de l&apos;écosystème Algeria Job Summit.
+          <p className="text-sky-100/90 text-sm leading-relaxed mb-8">
+            Connectez-vous pour accéder à votre espace personnel et gérer vos candidatures, offres ou formations.
           </p>
 
           <ul className="space-y-4">
             {currentConfig.benefits.map((b, idx) => (
               <li key={idx} className="flex items-start gap-3.5">
-                <div className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center shrink-0 mt-0.5 border border-white/10">
-                  <span className="material-symbols-outlined text-amber-300 text-lg">
+                <div className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0 mt-0.5 border border-white/15">
+                  <span className="material-symbols-outlined text-[#fed7aa] text-lg">
                     {b.icon}
                   </span>
                 </div>
                 <div>
                   <h4 className="font-outfit font-bold text-white text-sm">{b.title}</h4>
-                  <p className="text-xs text-slate-300 leading-relaxed mt-0.5">{b.desc}</p>
+                  <p className="text-xs text-sky-100/85 leading-relaxed mt-0.5">{b.desc}</p>
                 </div>
               </li>
             ))}
           </ul>
         </div>
 
-        {/* Bottom Footer Quote */}
-        <div className="relative z-10 text-xs text-slate-400 border-t border-white/10 pt-6">
-          © {new Date().getFullYear()} Algeria Job Summit. Tous droits réservés.
+        <div className="relative z-10 text-xs text-sky-200/80 border-t border-white/15 pt-6">
+          © {new Date().getFullYear()} AJS Talents — Recrutement &amp; Emploi en Algérie.
         </div>
       </div>
 

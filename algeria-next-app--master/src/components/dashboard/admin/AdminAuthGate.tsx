@@ -40,7 +40,7 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
             </div>
             <div className="text-left">
               <span className="font-bold text-slate-900 text-lg block leading-tight">
-                Algeria Job Summit
+                AJS Talents
               </span>
               <span className="text-[11px] font-bold text-[#3662e3] tracking-widest uppercase">
                 Portail Administration Sécurisé

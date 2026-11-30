@@ -53,7 +53,7 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
           </div>
           <div>
             <span className="font-extrabold text-slate-900 text-sm sm:text-base tracking-tight">
-              Algeria Job Summit
+              AJS Talents
             </span>
             <span className="hidden sm:inline-block ml-2 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-black uppercase">
               Console Admin
@@ -71,7 +71,7 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
           {activeTab === "advertisements" && "Publicités & Sponsoring Écoles"}
           {activeTab === "jobs" && "Modération & Offres Publiées"}
           {activeTab === "candidates" && "Supervision Cvthèque Nationale"}
-          {activeTab === "analytics" && "Statistiques & KPIs Sommet 2026"}
+          {activeTab === "analytics" && "Statistiques & KPIs Recrutement"}
         </span>
       </div>
 
@@ -82,7 +82,7 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
             <span className="material-symbols-outlined text-base">admin_panel_settings</span>
           </div>
           <span className="text-xs font-bold text-slate-800 hidden sm:inline">
-            {adminEmail || "Administrateur Sommet"}
+            {adminEmail || "Administrateur"}
           </span>
         </div>
       </div>

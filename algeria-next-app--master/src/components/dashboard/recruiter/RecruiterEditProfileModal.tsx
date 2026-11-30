@@ -114,7 +114,7 @@ export const RecruiterEditProfileModal: React.FC<RecruiterEditProfileModalProps>
                     />
                   </label>
                   <p className="text-[11px] text-slate-500">
-                    Importez un logo haute qualité. Il apparaîtra sur vos offres et au Sommet.
+                    Importez un logo haute qualité. Il apparaîtra sur vos offres d&apos;emploi.
                   </p>
                 </div>
               </div>
@@ -220,7 +220,7 @@ export const RecruiterEditProfileModal: React.FC<RecruiterEditProfileModalProps>
                 rows={3}
                 value={editDescription}
                 onChange={(e) => setEditDescription(e.target.value)}
-                placeholder="Présentez vos activités et votre présence au Sommet..."
+                placeholder="Présentez votre entreprise et vos besoins en recrutement..."
                 className="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm font-medium focus:border-[#ed952b] focus:outline-none bg-slate-50 focus:bg-white resize-none"
               />
             </div>

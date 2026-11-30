@@ -7,6 +7,7 @@ import Link from "next/link";
 import { registerCandidate, registerRecruiter, registerTrainingCenter } from "@/lib/db";
 import { getFirebaseErrorMessage } from "@/lib/authErrors";
 import { ALGERIA_WILAYAS } from "@/lib/searchUtils";
+import { BrandLogo } from "@/components/BrandLogo";
 
 export default function RegisterPage() {
   return (
@@ -83,7 +84,7 @@ function RegisterForm() {
     }
 
     if (cleanEmail === "joe@gmail.com") {
-      setError("Cette adresse email est strictement réservée à l'administration centrale du Sommet.");
+      setError("Cette adresse email est strictement réservée à l'administration centrale de la plateforme.");
       setLoading(false);
       return;
     }
@@ -125,7 +126,7 @@ function RegisterForm() {
     } catch (err: any) {
       if (err?.code === "auth/email-already-in-use") {
         setError(
-          "❌ Cette adresse email est déjà enregistrée sur Algeria Job Summit. Chaque compte est strictement lié à un rôle unique (Candidat, Recruteur ou Établissement). Si vous possédez déjà un compte, veuillez vous connecter dans l'espace correspondant."
+          "❌ Cette adresse email est déjà enregistrée sur AJS Talents. Chaque compte est strictement lié à un rôle unique (Candidat, Recruteur ou Établissement). Si vous possédez déjà un compte, veuillez vous connecter dans l'espace correspondant."
         );
       } else {
         setError(getFirebaseErrorMessage(err));
@@ -138,10 +139,10 @@ function RegisterForm() {
   const roleConfig = {
     candidate: {
       tag: "Compte Candidat",
-      title: "Rejoignez le Premier Vivier de Talents",
+      title: "Trouvez votre Prochain Emploi",
       gradient: "from-[#14648e] via-[#2196c8] to-[#1a7bab]",
-      buttonGradient: "from-[#E8961E] via-[#f58220] to-[#ea580c]",
-      accentColor: "text-[#E8961E]",
+      buttonGradient: "from-[#f97316] to-[#ea580c]",
+      accentColor: "text-[#fed7aa]",
       benefits: [
         {
           icon: "bolt",
@@ -151,21 +152,21 @@ function RegisterForm() {
         {
           icon: "groups",
           title: "Réseau de 480+ Entreprises",
-          desc: "Accédez aux recruteurs de Sonatrach, Cevital, Ooredoo, Sanofi et des centaines d'autres.",
+          desc: "Accédez aux offres de Sonatrach, Cevital, Ooredoo, Sanofi et des centaines d'autres.",
         },
         {
-          icon: "verified",
-          title: "Visibilité Nationale",
-          desc: "Développez votre carrière et accédez aux journées de job-dating en présentiel au salon d'Alger.",
+          icon: "description",
+          title: "CV ATS & Suivi en Direct",
+          desc: "Générez votre CV optimisé ATS gratuitement et suivez l'avancement de vos candidatures.",
         },
       ],
     },
     recruiter: {
       tag: "Compte Recruteur",
-      title: "Recrutez Vos Futurs Talents avec l'AJS",
-      gradient: "from-[#0a1b3a] via-[#102d5e] to-[#1d4ed8]",
-      buttonGradient: "from-blue-600 to-indigo-600",
-      accentColor: "text-blue-400",
+      title: "Recrutez Vos Futurs Talents sur AJS Talents",
+      gradient: "from-[#0f172a] via-[#14648e] to-[#2196c8]",
+      buttonGradient: "from-[#2196c8] to-[#14648e]",
+      accentColor: "text-[#fed7aa]",
       benefits: [
         {
           icon: "groups",
@@ -178,28 +179,28 @@ function RegisterForm() {
           desc: "Diffusez vos offres, filtrez par critères précis et téléchargez les CV en un clic.",
         },
         {
-          icon: "storefront",
-          title: "Stand & Marque Employeur",
-          desc: "Exposez au salon physique d'Alger et boostez votre attractivité auprès des jeunes diplômés.",
+          icon: "auto_awesome",
+          title: "Présélection Automatisée par IA",
+          desc: "Identifiez les meilleurs profils rapidement grâce au score de compatibilité intelligent.",
         },
       ],
     },
     training_center: {
       tag: "Compte Établissement",
       title: "Faites Rayonner vos Formations",
-      gradient: "from-[#0c3954] via-[#14648e] to-[#2196c8]",
-      buttonGradient: "from-[#14648e] to-[#2196c8]",
-      accentColor: "text-sky-300",
+      gradient: "from-[#0e4d70] via-[#14648e] to-[#2196c8]",
+      buttonGradient: "from-[#f97316] to-[#ea580c]",
+      accentColor: "text-[#fed7aa]",
       benefits: [
         {
           icon: "school",
           title: "Visibilité Étudiants & Pros",
-          desc: "Présentez vos diplômes, certifications et bootcamps à un public en quête d'orientation.",
+          desc: "Présentez vos diplômes, certifications et bootcamps à un public en quête d'évolution.",
         },
         {
           icon: "handshake",
-          title: "Partenariats Écoles-Entreprises",
-          desc: "Nouez des partenariats stratégiques pour faciliter les stages et PFE de vos promotions.",
+          title: "Passerelles Écoles-Entreprises",
+          desc: "Connectez vos cursus aux compétences les plus recherchées sur le marché de l'emploi.",
         },
         {
           icon: "verified",
@@ -213,23 +214,23 @@ function RegisterForm() {
   const currentRole = roleConfig[role];
 
   return (
-    <div className="min-h-screen flex bg-slate-50">
+    <div className="min-h-screen flex bg-[#f9fafb]">
       {/* ── LEFT BRAND BANNER (DESKTOP) ── */}
       <div
         className={`hidden lg:flex lg:w-5/12 bg-gradient-to-br ${currentRole.gradient} text-white p-12 flex-col justify-between relative overflow-hidden transition-all duration-500`}
       >
-        <div className="absolute top-1/3 left-0 w-80 h-80 bg-[#ed952b]/15 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-10 right-10 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-1/3 left-0 w-80 h-80 bg-[#f97316]/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-10 right-10 w-72 h-72 bg-[#56c2ed]/15 rounded-full blur-3xl pointer-events-none" />
 
         {/* Brand */}
-        <Link href="/" className="flex items-center gap-3 relative z-10 w-fit">
-          <img src="/logo.png" alt="Algeria Job Summit" className="h-10 w-auto object-contain" />
+        <Link href="/" className="relative z-10 w-fit">
+          <BrandLogo dark subtitle="Emploi & Recrutement" />
         </Link>
 
         {/* Benefits List */}
         <div className="relative z-10 my-auto">
           <span
-            className={`inline-block px-3.5 py-1 rounded-full bg-white/10 ${currentRole.accentColor} text-xs font-bold tracking-wide uppercase mb-6 backdrop-blur-sm border border-white/15`}
+            className={`inline-block px-3.5 py-1 rounded-full bg-white/15 ${currentRole.accentColor} text-xs font-bold tracking-wide uppercase mb-6 backdrop-blur-sm border border-white/20`}
           >
             {currentRole.tag}
           </span>
@@ -240,14 +241,14 @@ function RegisterForm() {
           <ul className="space-y-4">
             {currentRole.benefits.map((item, idx) => (
               <li key={idx} className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0 mt-0.5 border border-white/10">
+                <div className="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0 mt-0.5 border border-white/15">
                   <span className={`material-symbols-outlined ${currentRole.accentColor} text-lg`}>
                     {item.icon}
                   </span>
                 </div>
                 <div>
                   <h4 className="font-outfit font-bold text-white text-sm">{item.title}</h4>
-                  <p className="text-xs text-slate-300 leading-relaxed mt-0.5">{item.desc}</p>
+                  <p className="text-xs text-sky-100/85 leading-relaxed mt-0.5">{item.desc}</p>
                 </div>
               </li>
             ))}
@@ -255,8 +256,8 @@ function RegisterForm() {
         </div>
 
         {/* Copyright */}
-        <div className="relative z-10 text-xs text-slate-400 border-t border-white/10 pt-6">
-          © {new Date().getFullYear()} Algeria Job Summit. Tous droits réservés.
+        <div className="relative z-10 text-xs text-sky-200/80 border-t border-white/15 pt-6">
+          © {new Date().getFullYear()} AJS Talents — Recrutement &amp; Emploi en Algérie.
         </div>
       </div>
 

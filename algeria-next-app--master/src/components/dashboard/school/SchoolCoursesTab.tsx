@@ -28,7 +28,7 @@ export default function SchoolCoursesTab({
         <div>
           <h2 className="text-2xl font-black text-slate-900">Gestion de vos Formations</h2>
           <p className="text-xs text-slate-500">
-            Publiez, modifiez ou retirez vos cursus. L&apos;IA du Sommet utilise ces compétences pour matcher avec les offres d&apos;emploi.
+            Publiez, modifiez ou retirez vos cursus. L&apos;IA de la plateforme utilise ces compétences pour matcher avec les offres d&apos;emploi.
           </p>
         </div>
         <button
@@ -65,7 +65,7 @@ export default function SchoolCoursesTab({
           <span className="material-symbols-outlined text-5xl text-slate-300">school</span>
           <h4 className="text-base font-bold text-slate-700">Aucune formation répertoriée</h4>
           <p className="text-xs text-slate-500 max-w-md mx-auto">
-            Commencez par ajouter votre premier programme pour permettre aux candidats du Sommet de vous contacter.
+            Commencez par ajouter votre premier programme pour permettre aux candidats de vous contacter.
           </p>
           <button
             onClick={() => handleOpenCourseModal()}

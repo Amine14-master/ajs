@@ -1,7 +1,82 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* ── AJS Core Brand Palette ── */
+  /* ── AJS Talents — Official AJS Sky-Blue & Orange Recruitment Palette ── */
+  --color-background: #f9fafb;
+  --color-on-background: #0f172a;
+  --color-surface: #ffffff;
+  --color-surface-dim: #eef4f7;
+  --color-surface-bright: #ffffff;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f8fbfd;
+  --color-surface-container: #f1f7fb;
+  --color-surface-container-high: #e0f5fc;
+  --color-surface-container-highest: #d2eef9;
+  --color-surface-variant: #e0f5fc;
+  --color-on-surface: #0f172a;
+  --color-on-surface-variant: #475569;
+  --color-inverse-surface: #0f172a;
+  --color-inverse-on-surface: #f8fbfd;
+  --color-outline: #cbd5e1;
+  --color-outline-variant: #e2e8f0;
+  --color-surface-tint: #2196c8;
+
+  /* AJS Primary Sky Blue */
+  --color-primary: #2196c8;
+  --color-primary-strong: #1a7bab;
+  --color-primary-deep: #14648e;
+  --color-primary-container: #e0f5fc;
+  --color-primary-soft: #eef8fc;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #0e4d70;
+  --color-inverse-primary: #87d5f3;
+
+  --color-secondary: #1a7bab;
+  --color-secondary-strong: #14648e;
+  --color-secondary-container: #e0f5fc;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #0e4d70;
+  --color-brand-turquoise: #38b0e0;
+  --color-brand-blue: #2196c8;
+
+  /* AJS Vibrant Orange Accent */
+  --color-accent: #f97316;
+  --color-accent-strong: #ea580c;
+  --color-accent-gold: #e8961e;
+  --color-accent-text: #c2410c;
+  --color-accent-container: #fff7ed;
+  --color-accent-border: #fed7aa;
+  --color-on-accent: #ffffff;
+  --color-tertiary: #e8961e;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #fff7ed;
+  --color-on-tertiary-container: #9a3412;
+
+  --color-success: #15803d;
+  --color-success-container: #edf9f0;
+  --color-warning: #e8961e;
+  --color-warning-container: #fff7ed;
+  --color-error: #dc2626;
+  --color-on-error: #ffffff;
+  --color-error-container: #fef2f2;
+  --color-on-error-container: #991b1b;
+
+  --color-primary-fixed: #e0f5fc;
+  --color-primary-fixed-dim: #b8e8f9;
+  --color-on-primary-fixed: #083752;
+  --color-on-primary-fixed-variant: #14648e;
+
+  --color-secondary-fixed: #e0f5fc;
+  --color-secondary-fixed-dim: #b8e8f9;
+  --color-on-secondary-fixed: #083752;
+  --color-on-secondary-fixed-variant: #1a7bab;
+
+  --color-tertiary-fixed: #ffedd5;
+  --color-tertiary-fixed-dim: #fed7aa;
+  --color-on-tertiary-fixed: #9a3412;
+  --color-on-tertiary-fixed-variant: #c2410c;
+
+  /* AJS Blue Scale */
   --color-primary-50: #e0f5fc;
   --color-primary-100: #b8e8f9;
   --color-primary-200: #87d5f3;
@@ -13,79 +88,164 @@
   --color-primary-800: #0e4d70;
   --color-primary-900: #083752;
 
+  /* AJS Orange Secondary Scale */
   --color-secondary-50: #fff7ed;
   --color-secondary-100: #ffedd5;
   --color-secondary-200: #fed7aa;
-  --color-secondary-300: #fdba74;
   --color-secondary-400: #fb923c;
-  --color-secondary-500: #E8961E;
+  --color-secondary-500: #f97316;
   --color-secondary-600: #ea580c;
-  --color-secondary-700: #c2410c;
-  --color-secondary-800: #9a3412;
 
-  --color-accent-orange: #E8961E;
-  --color-accent-orange-hover: #f58220;
-  --color-accent-cyan: #2196c8;
-  --color-accent-gold: #fbbf24;
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #0f172a;
+  --color-slate-950: #020617;
 
-  /* ── White-Blue & Luminous Brand Palette ── */
-  --color-whiteblue-50: #f0f7fc;
-  --color-whiteblue-100: #e0f2fe;
-  --color-whiteblue-200: #bae6fd;
-  --color-whiteblue-300: #7dd3fc;
-  --color-whiteblue-400: #38bdf8;
-  --color-whiteblue-500: #0ea5e9;
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
 
-  --color-navy-950: #0f2d4a;
-  --color-navy-900: #143e66;
-  --color-navy-850: #1a4f80;
-  --color-navy-800: #14648e;
-  --color-navy-700: #1a7bab;
-  --color-navy-600: #2196c8;
+  --color-blue-50: #eef8fc;
+  --color-blue-100: #e0f5fc;
+  --color-blue-200: #b8e8f9;
+  --color-blue-300: #87d5f3;
+  --color-blue-400: #38b0e0;
+  --color-blue-500: #2196c8;
+  --color-blue-600: #1a7bab;
+  --color-blue-700: #14648e;
+  --color-blue-800: #0e4d70;
+  --color-blue-900: #083752;
+  --color-blue-950: #0f172a;
 
-  --color-emerald-500: #10b981;
-  --color-emerald-600: #059669;
+  --color-sky-50: #f0f9ff;
+  --color-sky-100: #e0f5fc;
+  --color-sky-200: #b8e8f9;
+  --color-sky-300: #87d5f3;
+  --color-sky-400: #56c2ed;
+  --color-sky-500: #2196c8;
+  --color-sky-600: #1a7bab;
+  --color-sky-700: #14648e;
+  --color-sky-800: #0e4d70;
+  --color-sky-900: #083752;
+  --color-sky-950: #0f172a;
 
-  /* Legacy & Semantic Theme Aliases */
-  --color-primary: #2196c8;
-  --color-primary-container: #1a7bab;
-  --color-primary-fixed: #e0f5fc;
-  --color-primary-fixed-dim: #b8e8f9;
-  --color-on-primary: #ffffff;
-  --color-on-primary-fixed: #083752;
-  --color-on-primary-container: #ffffff;
-  
-  --color-secondary: #E8961E;
-  --color-secondary-container: #fb923c;
-  --color-secondary-fixed: #ffedd5;
-  --color-on-secondary: #ffffff;
-  
-  --color-background: #f8fafc;
-  --color-on-background: #0f172a;
-  --color-surface: #ffffff;
-  --color-surface-dim: #f1f5f9;
-  --color-surface-white: #ffffff;
-  --color-border-subtle: #e2e8f0;
+  --color-cyan-50: #ecfeff;
+  --color-cyan-100: #cffafe;
+  --color-cyan-200: #a5f3fc;
+  --color-cyan-300: #67e8f9;
+  --color-cyan-400: #38b0e0;
+  --color-cyan-500: #2196c8;
+  --color-cyan-600: #1a7bab;
+  --color-cyan-700: #14648e;
+  --color-cyan-800: #0e4d70;
+  --color-cyan-900: #083752;
 
-  /* Typography */
-  --font-outfit: var(--font-outfit), system-ui, sans-serif;
-  --font-sora: var(--font-sora), system-ui, sans-serif;
-  --font-inter: var(--font-inter), system-ui, sans-serif;
+  --color-indigo-50: #eef7fc;
+  --color-indigo-100: #d9eef8;
+  --color-indigo-200: #b8e1f3;
+  --color-indigo-300: #87cde8;
+  --color-indigo-400: #4ba9d1;
+  --color-indigo-500: #2196c8;
+  --color-indigo-600: #1a7bab;
+  --color-indigo-700: #14648e;
+  --color-indigo-800: #0e4d70;
+  --color-indigo-900: #0f172a;
+
+  --color-amber-50: #fffbeb;
+  --color-amber-100: #fef3c7;
+  --color-amber-200: #fde68a;
+  --color-amber-300: #fcd34d;
+  --color-amber-400: #fbbf24;
+  --color-amber-500: #f59e0b;
+  --color-amber-600: #d97706;
+  --color-amber-700: #b45309;
+  --color-amber-800: #92400e;
+  --color-amber-900: #78350f;
+
+  --color-orange-50: #fff7ed;
+  --color-orange-100: #ffedd5;
+  --color-orange-200: #fed7aa;
+  --color-orange-300: #fdba74;
+  --color-orange-400: #fb923c;
+  --color-orange-500: #f97316;
+  --color-orange-600: #ea580c;
+  --color-orange-700: #c2410c;
+  --color-orange-800: #9a3412;
+  --color-orange-900: #7c2d12;
+
+  --color-teal-50: #f0fdfa;
+  --color-teal-100: #ccfbf1;
+  --color-teal-200: #99f6e4;
+  --color-teal-300: #5eead4;
+  --color-teal-400: #2dd4bf;
+  --color-teal-500: #14b8a6;
+  --color-teal-600: #0d9488;
+  --color-teal-700: #0f766e;
+  --color-teal-800: #115e59;
+  --color-teal-900: #134e4a;
 }
 
-/* ── Base Styles ── */
-body {
-  font-family: var(--font-inter);
-  background: #f8fafc;
-  color: #0f172a;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  body {
+    font-family: var(--font-inter), system-ui, sans-serif;
+    background: var(--color-background);
+    color: var(--color-on-surface);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-outfit), var(--font-inter), sans-serif;
+    color: var(--color-on-surface);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea,
+  [tabindex]:not([tabindex="-1"]) {
+    &:focus-visible {
+      outline: 3px solid var(--color-primary);
+      outline-offset: 3px;
+    }
+  }
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-outfit), var(--font-sora), sans-serif;
-  letter-spacing: -0.025em;
+.font-outfit {
+  font-family: var(--font-outfit), var(--font-inter), sans-serif;
+}
+
+.font-inter {
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+.font-sora {
+  font-family: var(--font-sora), var(--font-outfit), sans-serif;
 }
 
 /* ── Material Symbols ── */
@@ -97,270 +257,28 @@ h1, h2, h3, h4, h5, h6 {
   font-variation-settings: 'FILL' 1;
 }
 
-/* ── Custom Ultra-Modern Scrollbar ── */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: #f0f7fc;
-}
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #38b0e0, #14648e);
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #56c2ed, #E8961E);
+/* ── Clean Surface Layers ── */
+.surface-level-0 {
+  background-color: var(--color-background);
 }
 
-/* ── Keyframe Animations ── */
-@keyframes aurora {
-  0%, 100% { background-position: 0% 50%; }
-  25% { background-position: 50% 0%; }
-  50% { background-position: 100% 50%; }
-  75% { background-position: 50% 100%; }
+.surface-level-1 {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-outline-variant);
+  box-shadow: 0 2px 8px -2px rgb(15 23 42 / 0.04);
 }
 
-@keyframes shimmer-sweep {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
+.surface-level-1:hover {
+  border-color: rgb(33 150 200 / 0.4);
+  box-shadow: 0 12px 24px -6px rgb(33 150 200 / 0.1), 0 4px 8px -2px rgb(249 115 22 / 0.06);
 }
 
-@keyframes glow-pulse {
-  0%, 100% { 
-    box-shadow: 0 0 20px rgba(33, 150, 200, 0.15), 0 0 50px rgba(232, 150, 30, 0.08); 
-  }
-  50% { 
-    box-shadow: 0 0 35px rgba(33, 150, 200, 0.3), 0 0 80px rgba(232, 150, 30, 0.18); 
-  }
+.surface-level-2 {
+  background-color: var(--color-surface-container);
 }
 
-@keyframes text-shimmer {
-  0% { background-position: -200% center; }
-  100% { background-position: 200% center; }
-}
-
-@keyframes border-glow {
-  0%, 100% { border-color: rgba(33, 150, 200, 0.25); }
-  50% { border-color: rgba(232, 150, 30, 0.5); }
-}
-
-@keyframes float-subtle {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  33% { transform: translateY(-6px) rotate(0.4deg); }
-  66% { transform: translateY(4px) rotate(-0.3deg); }
-}
-
-@keyframes gradient-shift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-@keyframes blob {
-  0% { transform: translate(0px, 0px) scale(1); }
-  33% { transform: translate(30px, -40px) scale(1.08); }
-  66% { transform: translate(-25px, 20px) scale(0.94); }
-  100% { transform: translate(0px, 0px) scale(1); }
-}
-
-/* ── Utility Classes & Visual Enhancements ── */
-.animate-blob {
-  animation: blob 8s infinite ease-in-out;
-}
-.animation-delay-2000 {
-  animation-delay: 2s;
-}
-.animation-delay-4000 {
-  animation-delay: 4s;
-}
-
-.float-subtle {
-  animation: float-subtle 5s ease-in-out infinite;
-}
-
-/* ── Shimmer Sweep for Cards ── */
-.shimmer-card {
-  position: relative;
-  overflow: hidden;
-}
-.shimmer-card::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 60%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.08) 35%,
-    rgba(255, 255, 255, 0.18) 50%,
-    rgba(255, 255, 255, 0.08) 65%,
-    transparent 100%
-  );
-  animation: shimmer-sweep 3.5s ease-in-out infinite;
-  pointer-events: none;
-  z-index: 2;
-}
-
-/* ── Glow Card Effect ── */
-.glow-card {
-  animation: glow-pulse 3s ease-in-out infinite;
-}
-
-/* ── Text Shimmer Gradient ── */
-.text-shimmer {
-  background: linear-gradient(
-    90deg,
-    #14648e 0%,
-    #2196c8 25%,
-    #E8961E 50%,
-    #2196c8 75%,
-    #14648e 100%
-  );
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: text-shimmer 4s linear infinite;
-}
-
-.gradient-text-animated {
-  background: linear-gradient(
-    135deg,
-    #2196c8,
-    #14648e,
-    #E8961E,
-    #2196c8
-  );
-  background-size: 300% 300%;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: gradient-shift 6s ease-in-out infinite;
-}
-
-/* ── Glowing Border ── */
-.border-glow {
-  animation: border-glow 2.5s ease-in-out infinite;
-}
-
-/* ── Magnetic & Fluid Hover ── */
-.magnetic-hover {
-  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.magnetic-hover:hover {
-  transform: translateY(-3px) scale(1.02);
-  box-shadow: 0 16px 36px -8px rgba(33, 150, 200, 0.28);
-}
-
-.hover-lift {
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.hover-lift:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(33, 150, 200, 0.15);
-}
-
-/* ── Frosted Glass System ── */
-.glass {
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
-}
-
-.glass-card {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(226, 232, 240, 0.8);
-  box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.06);
-}
-
-.glass-panel {
-  background: rgba(255, 255, 255, 0.65);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  box-shadow: 0 16px 40px -12px rgba(33, 150, 200, 0.08);
-}
-
-.glass-dark {
-  background: rgba(10, 22, 40, 0.82);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 20px 48px -12px rgba(0, 0, 0, 0.45);
-}
-
-/* ── Aurora & Mesh Backgrounds ── */
-.aurora-bg {
-  background: linear-gradient(
-    135deg,
-    rgba(33, 150, 200, 0.08) 0%,
-    rgba(20, 100, 142, 0.04) 25%,
-    rgba(232, 150, 30, 0.06) 50%,
-    rgba(56, 176, 224, 0.05) 75%,
-    rgba(33, 150, 200, 0.08) 100%
-  );
-  background-size: 300% 300%;
-  animation: aurora 16s ease-in-out infinite;
-}
-
-.bg-mesh {
-  position: relative;
-  overflow: hidden;
-}
-.bg-mesh::before, .bg-mesh::after {
-  content: '';
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  z-index: 0;
-  pointer-events: none;
-}
-.bg-mesh::before {
-  background: radial-gradient(circle at 30% 30%, rgba(33, 150, 200, 0.15) 0%, transparent 45%);
-}
-.bg-mesh::after {
-  background: radial-gradient(circle at 75% 70%, rgba(232, 150, 30, 0.12) 0%, transparent 45%);
-}
-
-/* ── Subtle Dot Pattern ── */
-.dot-pattern {
-  background-image: radial-gradient(rgba(33, 150, 200, 0.12) 1.2px, transparent 1.2px);
-  background-size: 24px 24px;
-}
-
-.crosshatch-pattern {
-  background-image: 
-    linear-gradient(45deg, rgba(33, 150, 200, 0.04) 25%, transparent 25%),
-    linear-gradient(-45deg, rgba(33, 150, 200, 0.04) 25%, transparent 25%);
-  background-size: 36px 36px;
-}
-
-/* ── Gradient Borders ── */
-.gradient-border-ajs {
-  position: relative;
-  border-radius: 1.25rem;
-}
-.gradient-border-ajs::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(135deg, rgba(33,150,200,0.5), rgba(232,150,30,0.4), rgba(33,150,200,0.5));
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
+.surface-container-high {
+  background-color: var(--color-surface-container-high);
 }
 
 /* ── Hide Scrollbar ── */

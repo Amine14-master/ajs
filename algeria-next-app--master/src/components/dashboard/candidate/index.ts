@@ -8,3 +8,4 @@ export { default as CandidateNotificationsTab } from "./CandidateNotificationsTa
 export { default as CandidateProfileTab } from "./CandidateProfileTab";
 export { CandidateTrainingsTab } from "./CandidateTrainingsTab";
 export { CandidateFormationDetailModal } from "./CandidateFormationDetailModal";
+export { default as AtsCvPreviewModal } from "./AtsCvPreviewModal";

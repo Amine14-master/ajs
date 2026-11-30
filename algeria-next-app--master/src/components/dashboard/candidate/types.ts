@@ -1,3 +1,26 @@
+export interface CandidateExperience {
+  id?: string;
+  title: string;
+  company: string;
+  location?: string;
+  period: string;
+  description?: string;
+  bullets?: string[];
+}
+
+export interface CandidateEducation {
+  id?: string;
+  degree: string;
+  institution: string;
+  period: string;
+  details?: string;
+}
+
+export interface CandidateLanguage {
+  language: string;
+  level: string;
+}
+
 export interface CandidateProfile {
   firstName: string;
   lastName: string;
@@ -8,6 +31,15 @@ export interface CandidateProfile {
   cvUrl: string;
   photoUrl?: string;
   bio?: string;
+  linkedin?: string;
+  portfolio?: string;
+  experiences?: CandidateExperience[];
+  education?: CandidateEducation[];
+  certifications?: string[];
+  languages?: CandidateLanguage[];
+  computerSkills?: string[];
+  interests?: string;
+  atsCvData?: any;
 }
 
 export interface JobOffer {

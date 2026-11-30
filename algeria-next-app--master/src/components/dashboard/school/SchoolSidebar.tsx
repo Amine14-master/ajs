@@ -161,8 +161,8 @@ export default function SchoolSidebar({
               sidebarCollapsed ? "justify-center p-2.5" : "gap-3 px-3.5 py-2.5"
             }`}
           >
-            <span className="material-symbols-outlined text-lg">public</span>
-            {!sidebarCollapsed && <span>Portail Sommet</span>}
+            <span className="material-symbols-outlined text-lg text-[#f97316]">public</span>
+            {!sidebarCollapsed && <span>Portail Emploi</span>}
           </Link>
           <button
             onClick={onSignOut}

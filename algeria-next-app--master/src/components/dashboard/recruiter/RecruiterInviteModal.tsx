@@ -33,8 +33,8 @@ export const RecruiterInviteModal: React.FC<RecruiterInviteModalProps> = ({
       <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200">
         <div className="flex items-center justify-between mb-5 pb-4 border-b border-slate-100">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-[#3662e3]">
-              Invitation au Sommet
+            <span className="text-xs font-bold uppercase tracking-wider text-[#2196c8]">
+              Invitation d&apos;Entretien
             </span>
             <h3 className="text-xl font-extrabold text-slate-900 mt-0.5">
               Proposer une offre à {candidate.firstName} {candidate.lastName}
@@ -58,7 +58,7 @@ export const RecruiterInviteModal: React.FC<RecruiterInviteModalProps> = ({
               onChange={(e) => setInviteJobId(e.target.value)}
               className="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm font-medium focus:border-[#3662e3] focus:outline-none bg-white cursor-pointer"
             >
-              <option value="">-- Invitation d&apos;entretien générale au Sommet --</option>
+              <option value="">-- Invitation d&apos;entretien générale --</option>
               {jobs.map((job) => (
                 <option key={job.id} value={job.id}>
                   {job.title} ({job.contractType} - {job.location})

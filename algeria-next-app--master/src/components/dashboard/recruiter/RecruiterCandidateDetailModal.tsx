@@ -112,7 +112,7 @@ export const RecruiterCandidateDetailModal: React.FC<RecruiterCandidateDetailMod
                 <option value="applied">Candidature Reçue</option>
                 <option value="reviewing">En cours d&apos;examen</option>
                 <option value="interview">Convocation Entretien</option>
-                <option value="selected">Retenu au Sommet (Accepté)</option>
+                <option value="selected">Retenu (Accepté)</option>
                 <option value="rejected">Non Retenu (Refusé)</option>
               </select>
             </div>

@@ -84,7 +84,7 @@ export default function CandidateApplicationsTab({
                   ) : inv.status === "approved" ? (
                     <span className="px-4 py-2 rounded-xl bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-black flex items-center gap-1.5">
                       <span className="material-symbols-outlined text-sm">verified</span>
-                      ✅ Acceptée — Rendez-vous au Sommet
+                      ✅ Acceptée — Entretien Confirmé
                     </span>
                   ) : (
                     <span className="px-4 py-2 rounded-xl bg-rose-100 text-rose-800 border border-rose-300 text-xs font-bold">
@@ -117,7 +117,7 @@ export default function CandidateApplicationsTab({
             Mes Candidatures Transmises
           </h3>
           <p className="text-xs text-slate-500">
-            Suivi en temps réel des étapes et retours des entreprises du Sommet.
+            Suivi en temps réel des étapes et retours des entreprises recruteuses.
           </p>
         </div>
 

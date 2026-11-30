@@ -53,7 +53,7 @@ export const RecruiterProfileTab: React.FC<RecruiterProfileTabProps> = ({
               <span>{company.location || "Algérie"}</span>
             </p>
             <p className="text-xs text-slate-600 mt-2 max-w-xl leading-relaxed">
-              {company.description || "Présentation officielle de l'entreprise au Algeria Job Summit 2026."}
+              {company.description || "Présentation officielle de l'entreprise sur AJS Talents."}
             </p>
           </div>
         </div>

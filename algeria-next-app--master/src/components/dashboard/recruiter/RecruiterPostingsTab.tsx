@@ -23,7 +23,7 @@ export const RecruiterPostingsTab: React.FC<RecruiterPostingsTabProps> = ({
         <div>
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30 text-xs font-bold mb-3 backdrop-blur-sm">
             <span className="material-symbols-outlined text-sm">work</span>
-            <span>Campagnes de Recrutement Sommet 2026</span>
+            <span>Campagnes de Recrutement Actives</span>
           </span>
           <h2 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
             Mes Offres d&apos;Emploi & Candidatures
@@ -130,7 +130,7 @@ export const RecruiterPostingsTab: React.FC<RecruiterPostingsTabProps> = ({
             </div>
             <h4 className="font-extrabold text-sm text-slate-700">Aucune offre active</h4>
             <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
-              Publiez votre première offre d&apos;emploi pour lancer votre recrutement pour le Sommet.
+              Publiez votre première offre d&apos;emploi pour lancer votre campagne de recrutement.
             </p>
             <button
               onClick={onOpenPostJobModal}

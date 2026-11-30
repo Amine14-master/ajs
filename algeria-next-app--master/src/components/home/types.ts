@@ -12,6 +12,13 @@ export interface LiveJob {
   createdAt?: number;
   posted?: string;
   skills?: string[];
+  workMode?: string;
+  experience?: string;
+  education?: string;
+  category?: string;
+  badge?: string;
+  monogram?: string;
+  monogramBg?: string;
 }
 
 export interface StatItem {

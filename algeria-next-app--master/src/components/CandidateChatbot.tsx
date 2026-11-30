@@ -75,7 +75,7 @@ export default function CandidateChatbot({ profile }: { profile: ProfileContext 
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-6 right-6 w-14 h-14 bg-gradient-to-tr from-[#3662e3] to-[#5b80f1] rounded-full shadow-2xl flex items-center justify-center text-white z-[100] group border border-white/20"
+        className="fixed bottom-6 right-6 w-14 h-14 bg-gradient-to-tr from-[#2196c8] to-[#f97316] rounded-full shadow-2xl flex items-center justify-center text-white z-[100] group border-2 border-white"
       >
         {isOpen ? (
           <span className="material-symbols-outlined text-2xl">close</span>
@@ -96,14 +96,14 @@ export default function CandidateChatbot({ profile }: { profile: ProfileContext 
             style={{ height: "500px", maxHeight: "70vh" }}
           >
             {/* Header */}
-            <div className="bg-gradient-to-r from-[#1e40af] to-[#3662e3] p-4 text-white flex justify-between items-center shrink-0">
+            <div className="bg-gradient-to-r from-[#14648e] via-[#2196c8] to-[#1a7bab] p-4 text-white flex justify-between items-center shrink-0">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
+                <div className="w-10 h-10 bg-[#f97316] rounded-full flex items-center justify-center shadow-sm">
                   <span className="material-symbols-outlined text-xl">smart_toy</span>
                 </div>
                 <div>
-                  <h3 className="font-bold text-sm">Coach Rakiza</h3>
-                  <p className="text-[10px] text-blue-100 flex items-center gap-1.5">
+                  <h3 className="font-bold text-sm">Coach Carrière IA</h3>
+                  <p className="text-[10px] text-sky-100 flex items-center gap-1.5">
                     <span className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span> En ligne
                   </p>
                 </div>
@@ -122,7 +122,7 @@ export default function CandidateChatbot({ profile }: { profile: ProfileContext 
                 <div key={idx} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                   <div className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm ${
                     msg.role === 'user' 
-                      ? 'bg-[#3662e3] text-white rounded-br-sm shadow-sm' 
+                      ? 'bg-[#2196c8] text-white rounded-br-sm shadow-sm' 
                       : 'bg-white border border-slate-200/80 text-slate-700 rounded-bl-sm shadow-sm'
                   }`}>
                     <div dangerouslySetInnerHTML={{ __html: msg.content.replace(/\\n/g, '<br/>') }} />
@@ -149,12 +149,12 @@ export default function CandidateChatbot({ profile }: { profile: ProfileContext 
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Posez votre question..."
-                  className="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-[#3662e3] transition-colors"
+                  className="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-[#2196c8] transition-colors"
                 />
                 <button 
                   type="submit" 
                   disabled={isLoading || !input.trim()}
-                  className="bg-[#3662e3] hover:bg-[#254cc0] text-white w-10 h-10 rounded-xl flex items-center justify-center disabled:opacity-50 transition-colors shrink-0 shadow-sm"
+                  className="bg-[#f97316] hover:bg-[#ea580c] text-white w-10 h-10 rounded-xl flex items-center justify-center disabled:opacity-50 transition-colors shrink-0 shadow-sm"
                 >
                   <span className="material-symbols-outlined text-sm">send</span>
                 </button>

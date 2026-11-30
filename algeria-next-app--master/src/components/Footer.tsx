@@ -1,135 +1,91 @@
 "use client";
 
+import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { BrandLogo } from "./BrandLogo";
 
 export default function Footer() {
   const pathname = usePathname();
+  const [newsletterEmail, setNewsletterEmail] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
+
   if (pathname?.startsWith("/dashboard") || pathname?.startsWith("/admin")) {
     return null;
   }
 
+  const handleSubscribe = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (newsletterEmail.trim()) {
+      setSubscribed(true);
+      setNewsletterEmail("");
+    }
+  };
+
   const socialLinks = [
-    { icon: "fa-facebook", material: "public", href: "https://www.facebook.com/CarrefourEmploiFormationDz", label: "Facebook" },
-    { icon: "fa-x", material: "close", href: "https://www.algeriajobsummit.com", label: "X" },
-    { icon: "fa-linkedin", material: "work", href: "https://www.linkedin.com/company/carrefour-emploi-et-formation-dz/", label: "LinkedIn" },
-    { icon: "fa-instagram", material: "photo_camera", href: "https://www.algeriajobsummit.com", label: "Instagram" },
-    { icon: "fa-tiktok", material: "music_note", href: "https://www.algeriajobsummit.com", label: "TikTok" },
+    { material: "public", href: "https://www.facebook.com/CarrefourEmploiFormationDz", label: "Facebook" },
+    { material: "work", href: "https://www.linkedin.com/company/carrefour-emploi-et-formation-dz/", label: "LinkedIn" },
   ];
 
   return (
-    <footer className="bg-gradient-to-b from-[#f0f7fc] via-[#f6fbfe] to-[#e8f3fa] text-slate-800 relative mt-auto border-t border-sky-200/80 overflow-hidden">
-      {/* Top Gradient Accent Bar */}
-      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#2196c8] via-[#E8961E] to-[#f58220]" />
+    <footer className="w-full bg-gradient-to-b from-[#f8fbfd] via-[#eef7fc] to-white text-[#0f172a] relative mt-auto border-t-4 border-[#2196c8] overflow-hidden">
+      <div className="h-1 w-full bg-gradient-to-r from-[#2196c8] via-[#f97316] to-[#2196c8]" />
 
-      {/* Floating Social Sidebar on Right (hidden on mobile to prevent overlay) */}
-      <div className="hidden sm:flex absolute right-4 sm:right-6 bottom-6 sm:bottom-12 flex-col items-center gap-2.5 z-20">
-        {socialLinks.map((social, idx) => (
-          <a
-            key={idx}
-            href={social.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={social.label}
-            className="w-9 h-9 rounded-xl bg-white text-slate-700 hover:bg-[#2196c8] hover:text-white shadow-xs border border-sky-100 flex items-center justify-center transition-all duration-200 hover:scale-110 font-bold text-xs"
-          >
-            <span className="material-symbols-outlined text-base">
-              {social.material}
-            </span>
-          </a>
-        ))}
-        {/* WhatsApp Green Button matching photo */}
-        <a
-          href="https://wa.me/213560037022"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="WhatsApp"
-          className="w-11 h-11 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-md flex items-center justify-center transition-all duration-200 hover:scale-110 mt-1"
-        >
-          <span className="material-symbols-outlined text-2xl">chat</span>
-        </a>
-      </div>
+      {/* Main Footer Container */}
+      <div className="max-w-[1140px] mx-auto px-4 sm:px-6 py-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
+          {/* Column 1: Brand & Contact Info (5 cols) */}
+          <div className="lg:col-span-5 flex flex-col gap-4">
+            <Link href="/" className="w-fit">
+              <BrandLogo subtitle="Emploi & Recrutement en Algérie" />
+            </Link>
 
-      {/* Main Footer Grid */}
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-14">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pr-0 sm:pr-14">
-          
-          {/* Column 1: Brand & Contact Info (6 cols) */}
-          <div className="lg:col-span-6 flex flex-col gap-6">
-            <div>
-              <Link href="/" className="inline-flex items-center gap-3 group mb-4">
-                <div className="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/70 shadow-sm flex items-center justify-center group-hover:bg-slate-800 transition-all">
-                  <img src="/logo.png" alt="Algeria Job Summit" className="h-9 w-auto object-contain group-hover:scale-105 transition-transform duration-300" />
-                </div>
-              </Link>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-sm font-normal">
+              Plateforme nationale de recrutement et de recherche d&apos;emploi. Connectez vos compétences aux entreprises qui recrutent à travers les 58 wilayas.
+            </p>
 
-              <p className="text-sm text-slate-600 leading-relaxed max-w-md font-normal">
-                Connecter les chercheurs d&apos;emploi, les universités et les employeurs à travers les 58 wilayas d&apos;Algérie. Créateur d&apos;opportunités d&apos;envergure nationale depuis 2007.
-              </p>
-            </div>
-
-            {/* CONTACTEZ-NOUS */}
-            <div className="pt-2">
-              <h6 className="font-outfit text-xs font-extrabold uppercase tracking-widest text-slate-900 mb-5 relative pb-2 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-8 after:h-0.5 after:bg-[#E8961E]">
-                CONTACTEZ-NOUS
-              </h6>
-              <ul className="space-y-3.5">
-                <li className="flex items-center gap-3.5 group">
-                  <div className="w-10 h-10 rounded-xl bg-sky-100/80 border border-sky-200/80 flex items-center justify-center shrink-0 shadow-2xs">
-                    <span className="material-symbols-outlined text-lg text-[#14648e]">
-                      mail
-                    </span>
-                  </div>
-                  <a
-                    href="mailto:contact@algeriajobsummit.com"
-                    className="text-sm text-slate-700 hover:text-[#2196c8] transition-colors font-medium"
-                  >
-                    contact@algeriajobsummit.com
-                  </a>
-                </li>
-
-                <li className="flex items-center gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-orange-100/70 border border-orange-200/70 flex items-center justify-center shrink-0 shadow-2xs">
-                    <span className="material-symbols-outlined text-lg text-[#E8961E]">
-                      phone
-                    </span>
-                  </div>
-                  <span className="text-sm text-slate-700 font-medium">
-                    0560 03 70 22 / 0549 17 03 89
-                  </span>
-                </li>
-
-                <li className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-100/70 border border-emerald-200/70 flex items-center justify-center shrink-0 shadow-2xs mt-0.5">
-                    <span className="material-symbols-outlined text-lg text-emerald-700">
-                      location_on
-                    </span>
-                  </div>
-                  <span className="text-sm text-slate-600 leading-relaxed max-w-sm">
-                    Bureau organisateur : SARL Culture Communication, Résidence El Moustakbel Ain Allah, Delly Brahim, Alger
-                  </span>
-                </li>
-              </ul>
+            {/* Social & WhatsApp Buttons */}
+            <div className="flex items-center gap-2.5 pt-1">
+              {socialLinks.map((social, idx) => (
+                <a
+                  key={idx}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  className="w-9 h-9 rounded-xl bg-white text-[#2196c8] hover:bg-[#2196c8] hover:text-white border border-slate-200 shadow-2xs flex items-center justify-center transition-colors duration-200"
+                >
+                  <span className="material-symbols-outlined text-base">{social.material}</span>
+                </a>
+              ))}
+              <a
+                href="https://wa.me/213560037022"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold shadow-2xs transition-colors"
+              >
+                <span className="material-symbols-outlined text-base">chat</span>
+                <span>WhatsApp</span>
+              </a>
             </div>
           </div>
 
-          {/* Column 2: LIENS RAPIDES (3 cols) */}
-          <div className="lg:col-span-3">
-            <h6 className="font-outfit text-xs font-extrabold uppercase tracking-widest text-slate-900 mb-6 relative pb-2 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-8 after:h-0.5 after:bg-[#E8961E]">
-              LIENS RAPIDES
+          {/* Column 2: Candidats (2 cols) */}
+          <div className="lg:col-span-2">
+            <h6 className="font-outfit text-xs font-black uppercase tracking-wider text-[#0f172a] mb-3.5 flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-[#f97316]" />
+              <span>Candidats</span>
             </h6>
-            <ul className="space-y-3">
+            <ul className="space-y-2.5">
               {[
-                { label: "Accueil", href: "/" },
                 { label: "Offres d'emploi", href: "/jobs" },
+                { label: "Déposer un CV", href: "/auth/register?role=candidate" },
                 { label: "Espace Candidat", href: "/candidat" },
-                { label: "Espace Recruteur", href: "/recruteur" },
-                { label: "Espace Écoles & Centres", href: "/espace-ecole" },
               ].map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-sm text-slate-600 hover:text-[#2196c8] font-medium transition-all duration-200 inline-block hover:translate-x-1"
+                    className="text-xs sm:text-sm text-slate-600 hover:text-[#2196c8] font-medium transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -138,23 +94,22 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: ACCÈS & SERVICES (3 cols) */}
-          <div className="lg:col-span-3">
-            <h6 className="font-outfit text-xs font-extrabold uppercase tracking-widest text-slate-900 mb-6 relative pb-2 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-8 after:h-0.5 after:bg-[#E8961E]">
-              ACCÈS & SERVICES
+          {/* Column 3: Entreprises (2 cols) */}
+          <div className="lg:col-span-2">
+            <h6 className="font-outfit text-xs font-black uppercase tracking-wider text-[#0f172a] mb-3.5 flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-[#2196c8]" />
+              <span>Recruteurs</span>
             </h6>
-            <ul className="space-y-3">
+            <ul className="space-y-2.5">
               {[
-                { label: "Se Connecter", href: "/auth/login" },
-                { label: "Créer un Compte", href: "/auth/register" },
-                { label: "Publier une Offre", href: "/recruteur" },
-                { label: "Référencer un Centre", href: "/espace-ecole" },
-                { label: "Assistance & Contact", href: "mailto:contact@algeriajobsummit.com" },
+                { label: "Espace Recruteur", href: "/recruteur" },
+                { label: "Publier une offre", href: "/auth/register?role=recruiter" },
+                { label: "Formations & Écoles", href: "/espace-ecole" },
               ].map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-sm text-slate-600 hover:text-[#2196c8] font-medium transition-all duration-200 inline-block hover:translate-x-1"
+                    className="text-xs sm:text-sm text-slate-600 hover:text-[#f97316] font-medium transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -163,34 +118,61 @@ export default function Footer() {
             </ul>
           </div>
 
+          {/* Column 4: Alertes Emploi (3 cols) */}
+          <div className="lg:col-span-3 flex flex-col gap-3">
+            <h6 className="font-outfit text-xs font-black uppercase tracking-wider text-[#0f172a] flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-[#f97316]" />
+              <span>Alertes Emploi</span>
+            </h6>
+            <p className="text-xs text-slate-600 leading-relaxed font-normal">
+              Recevez directement par email les nouvelles offres d&apos;emploi correspondant à votre profil.
+            </p>
+
+            <form
+              onSubmit={handleSubscribe}
+              className="flex items-center bg-white rounded-full p-1 border border-slate-200 shadow-2xs focus-within:border-[#2196c8] focus-within:ring-2 focus-within:ring-[#2196c8]/15 transition-colors"
+            >
+              <input
+                type="email"
+                value={newsletterEmail}
+                onChange={(e) => setNewsletterEmail(e.target.value)}
+                placeholder="Votre e-mail..."
+                className="w-full bg-transparent px-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none"
+                required
+              />
+              <button
+                type="submit"
+                className="bg-gradient-to-r from-[#f97316] to-[#ea580c] hover:brightness-105 text-white px-3.5 py-1.5 rounded-full text-xs font-extrabold transition-all cursor-pointer shrink-0 shadow-2xs"
+              >
+                OK
+              </button>
+            </form>
+            {subscribed && (
+              <span className="text-[11px] font-bold text-emerald-700" aria-live="polite">
+                Alerte emploi activée !
+              </span>
+            )}
+          </div>
         </div>
       </div>
 
-      {/* Divider */}
-      <div className="border-t border-slate-200/80" />
-
-      {/* Bottom Bar */}
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-5">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex sm:hidden items-center gap-3 mb-2">
-            {socialLinks.map((social, idx) => (
-              <a
-                key={idx}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={social.label}
-                className="w-9 h-9 rounded-xl bg-white text-slate-700 hover:bg-[#2196c8] hover:text-white shadow-2xs border border-sky-100 flex items-center justify-center transition-all duration-200"
-              >
-                <span className="material-symbols-outlined text-base">
-                  {social.material}
-                </span>
-              </a>
-            ))}
+      {/* Bottom Legal Bar */}
+      <div className="border-t border-sky-100 bg-white/80">
+        <div className="max-w-[1140px] mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+          <p>© {new Date().getFullYear()} AJS Talents — Recrutement &amp; Carrières en Algérie.</p>
+          <div className="flex items-center gap-3 font-medium">
+            <Link href="/candidat" className="hover:text-[#2196c8] transition-colors">
+              Candidats
+            </Link>
+            <span>•</span>
+            <Link href="/jobs" className="hover:text-[#f97316] transition-colors">
+              Offres d&apos;emploi
+            </Link>
+            <span>•</span>
+            <a href="mailto:contact@ajstalents.dz" className="hover:text-[#2196c8] transition-colors">
+              contact@ajstalents.dz
+            </a>
           </div>
-          <p className="text-xs text-slate-500 text-center sm:text-left">
-            © {new Date().getFullYear()} <strong className="text-slate-800 font-bold">Algeria Job Summit</strong>. Tous droits réservés.
-          </p>
         </div>
       </div>
     </footer>

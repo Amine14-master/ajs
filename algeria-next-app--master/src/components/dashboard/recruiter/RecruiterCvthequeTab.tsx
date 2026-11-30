@@ -31,7 +31,7 @@ export const RecruiterCvthequeTab: React.FC<RecruiterCvthequeTabProps> = ({
         <div>
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-blue-500/20 to-indigo-500/20 text-blue-300 border border-blue-500/30 text-xs font-bold mb-3 backdrop-blur-sm">
             <span className="material-symbols-outlined text-sm">manage_search</span>
-            <span>Cvthèque Nationale • Algeria Job Summit 2026</span>
+            <span>Cvthèque Nationale • AJS Talents</span>
           </span>
           <h2 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
             Moteur de Recherche & Sourcing des Talents
@@ -128,7 +128,7 @@ export const RecruiterCvthequeTab: React.FC<RecruiterCvthequeTabProps> = ({
                       {cand.firstName} {cand.lastName}
                     </h3>
                     <p className="text-xs text-blue-600 font-bold truncate mt-0.5">
-                      {cand.title || "Talent Certifié Sommet"}
+                      {cand.title || "Profil Qualifié"}
                     </p>
                     <p className="text-xs text-slate-500 flex items-center gap-1 mt-0.5 truncate">
                       <span className="material-symbols-outlined text-[13px] text-slate-400">

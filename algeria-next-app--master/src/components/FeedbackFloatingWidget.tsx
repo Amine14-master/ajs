@@ -51,13 +51,13 @@ export function FeedbackFloatingWidget() {
 
   return (
     <>
-      {/* ── 1. Floating "Votre Avis" Vertical Tab on Right (EmploiPartner Style) ── */}
+      {/* ── 1. Floating "Votre Avis" Vertical Tab on Right ── */}
       <div className="hidden md:block fixed top-1/2 -right-10 -translate-y-1/2 z-40">
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-[#E8961E] to-[#f58220] hover:from-[#f58220] hover:to-[#E8961E] text-white text-xs font-bold rounded-t-xl shadow-lg -rotate-90 origin-bottom transition-all hover:scale-105 cursor-pointer border border-white/20"
-          title="Donnez votre avis sur l'Algeria Job Summit"
+          className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-[#f97316] to-[#ea580c] hover:from-[#ea580c] hover:to-[#d48318] text-white text-xs font-bold rounded-t-xl shadow-lg -rotate-90 origin-bottom transition-all hover:scale-105 cursor-pointer border border-white/20"
+          title="Donnez votre avis sur AJS Talents"
           aria-label="Donnez votre avis"
         >
           <span className="material-symbols-outlined text-base">chat_bubble</span>
@@ -68,11 +68,11 @@ export function FeedbackFloatingWidget() {
       {/* ── 2. Floating Contact Assistance / WhatsApp (EmploiPartner Style) ── */}
       <div className="fixed bottom-6 right-5 z-40 flex flex-col items-end gap-2.5">
         <a
-          href="https://wa.me/213560037022?text=Bonjour,%20je%20souhaite%20des%20informations%20sur%20l'Algeria%20Job%20Summit"
+          href="https://wa.me/213560037022?text=Bonjour,%20je%20souhaite%20des%20informations%20sur%20AJS%20Talents"
           target="_blank"
           rel="noopener noreferrer"
           className="p-3.5 bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-full shadow-xl hover:shadow-2xl hover:scale-110 transition-all duration-300 flex items-center justify-center group relative border-2 border-white"
-          title="Assistance WhatsApp AJS"
+          title="Assistance WhatsApp AJS Talents"
           aria-label="Contacter le support via WhatsApp"
         >
           <span className="material-symbols-outlined text-2xl">chat</span>

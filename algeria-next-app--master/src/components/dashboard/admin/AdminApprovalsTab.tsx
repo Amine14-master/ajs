@@ -46,7 +46,7 @@ export const AdminApprovalsTab: React.FC<AdminApprovalsTabProps> = ({
             Gestion des Entreprises & Approbations
           </h3>
           <p className="text-xs text-slate-500">
-            Gérez et validez l&apos;accès des recruteurs inscrits au Algeria Job Summit.
+            Gérez et validez l&apos;accès des recruteurs inscrits sur AJS Talents.
           </p>
         </div>
 

@@ -10,108 +10,106 @@ interface HomeCategoriesProps {
 }
 
 export function HomeCategories({ categories }: HomeCategoriesProps) {
+  const topWilayas = [
+    { name: "Alger (16)", count: "4 210", query: "Alger" },
+    { name: "Oran (31)", count: "2 340", query: "Oran" },
+    { name: "Constantine (25)", count: "1 180", query: "Constantine" },
+    { name: "Ouargla / Hassi M. (30)", count: "920", query: "Ouargla" },
+    { name: "Sétif (19)", count: "890", query: "Sétif" },
+    { name: "Blida (09)", count: "670", query: "Blida" },
+    { name: "Béjaïa (06)", count: "540", query: "Béjaïa" },
+    { name: "Annaba (23)", count: "390", query: "Annaba" },
+  ];
+
   return (
-    <section className="bg-gradient-to-b from-white via-[#f1f8fc]/70 to-white py-24 border-y border-slate-200/80 relative overflow-hidden">
-      {/* Ambient background decoration */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-[#2196c8]/5 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute inset-0 bg-[radial-gradient(rgba(33,150,200,0.06)_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
-
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Enhanced Title Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-center max-w-3xl mx-auto mb-16 relative"
-        >
-          {/* Subtle luminous halo behind header */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-32 bg-gradient-to-r from-[#2196c8]/15 via-sky-300/10 to-[#E8961E]/15 rounded-full blur-3xl pointer-events-none -z-10" />
-
-          {/* Graphic Badge */}
-          <div className="flex justify-center mb-4">
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-[#2196c8]/30 shadow-[0_4px_20px_rgba(33,150,200,0.12)]">
-              <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-[#2196c8] to-[#56c2ed] text-white flex items-center justify-center shadow-xs">
-                <span className="material-symbols-outlined text-xs">explore</span>
-              </div>
-              <span className="text-xs font-black tracking-wider uppercase bg-gradient-to-r from-[#14648e] to-[#2196c8] bg-clip-text text-transparent">
-                Secteurs d&apos;Activité Clés
-              </span>
-              <span className="w-1.5 h-1.5 rounded-full bg-[#2196c8]/40" />
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-widest hidden sm:inline">
-                8 Domaines Phares
-              </span>
-            </div>
-          </div>
-
-          {/* Heading */}
-          <h2 className="font-outfit text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-            Explorez les Métiers{" "}
-            <span className="relative inline-block">
-              <span className="bg-gradient-to-r from-[#2196c8] via-[#1a7bab] to-[#E8961E] bg-clip-text text-transparent">
-                les Plus Recherchés
-              </span>
-              <svg
-                className="absolute -bottom-2 left-0 w-full h-2.5 text-[#2196c8]/40 -z-10"
-                viewBox="0 0 100 20"
-                preserveAspectRatio="none"
-                fill="none"
-              >
-                <path d="M0 15 Q 50 0 100 15" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
-              </svg>
-            </span>
+    <section className="max-w-[1140px] mx-auto px-4 sm:px-6 py-12 sm:py-16 w-full">
+      {/* ── Section Title ── */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#f97316]">
+            <span className="w-2 h-2 rounded-full bg-[#f97316]" />
+            Secteurs d&apos;activité
+          </span>
+          <h2 className="font-outfit text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight mt-1">
+            Explorez par métier &amp; par wilaya
           </h2>
+        </div>
 
-          <p className="text-sm sm:text-base text-slate-600 mt-3 font-normal max-w-2xl mx-auto leading-relaxed">
-            Accédez aux opportunités les plus convoitées par les grandes entreprises et startups leaders du marché algérien.
-          </p>
+        <Link
+          href="/jobs"
+          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#2196c8] hover:text-[#f97316] transition-colors shrink-0 group"
+        >
+          <span>Toutes les catégories</span>
+          <span className="material-symbols-outlined text-base group-hover:translate-x-0.5 transition-transform">
+            arrow_forward
+          </span>
+        </Link>
+      </div>
 
-          {/* Rich Visual Metric Chips */}
-          <div className="flex flex-wrap items-center justify-center gap-2.5 mt-5">
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/80 backdrop-blur-xs border border-slate-200/90 shadow-2xs text-xs font-semibold text-slate-700 hover:border-[#2196c8]/50 transition-colors">
-              <span className="material-symbols-outlined text-sm text-[#2196c8]">trending_up</span>
-              <span>Forte Demande 2026</span>
-            </div>
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/80 backdrop-blur-xs border border-slate-200/90 shadow-2xs text-xs font-semibold text-slate-700 hover:border-amber-400/50 transition-colors">
-              <span className="material-symbols-outlined text-sm text-[#E8961E]">stars</span>
-              <span>Profils Juniors & Experts</span>
-            </div>
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/80 backdrop-blur-xs border border-slate-200/90 shadow-2xs text-xs font-semibold text-slate-700 hover:border-emerald-400/50 transition-colors">
-              <span className="material-symbols-outlined text-sm text-emerald-600">handshake</span>
-              <span>Recrutements Immédiats</span>
-            </div>
-          </div>
-        </motion.div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {categories.map((cat, idx) => (
+      {/* ── 8 Clean Sector Cards (Alternating AJS Blue & Orange Icon Badges) ── */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-8">
+        {categories.map((cat, idx) => {
+          const isOrange = idx % 2 === 1;
+          return (
             <motion.div
               key={cat.label}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.35, delay: idx * 0.04 }}
-              whileHover={{ y: -6, scale: 1.02 }}
+              transition={{ duration: 0.3, delay: idx * 0.03 }}
+              whileHover={{ y: -3, transition: { duration: 0.2 } }}
             >
               <Link
-                href={`/jobs?q=${encodeURIComponent(cat.label)}`}
-                className="group bg-white rounded-3xl p-6 border border-slate-200/80 hover:border-[#2196c8]/60 hover:shadow-[0_20px_35px_-12px_rgba(33,150,200,0.18)] transition-all duration-300 flex items-center gap-4 h-full relative overflow-hidden"
+                href={`/jobs?q=${encodeURIComponent(cat.label.split("&")[0].trim())}`}
+                className={`bg-white rounded-2xl p-4 border shadow-2xs transition-all flex items-center gap-3 group ${
+                  isOrange
+                    ? "border-slate-200/90 hover:border-[#f97316]/60 hover:shadow-[0_10px_25px_-8px_rgba(249,115,22,0.18)]"
+                    : "border-slate-200/90 hover:border-[#2196c8]/60 hover:shadow-[0_10px_25px_-8px_rgba(33,150,200,0.18)]"
+                }`}
               >
-                <div className={`w-14 h-14 rounded-2xl ${cat.bg} flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300 shadow-xs`}>
-                  <span className={`material-symbols-outlined text-2xl ${cat.iconColor}`}>
-                    {cat.icon}
-                  </span>
+                <div
+                  className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-all duration-200 group-hover:scale-105 ${
+                    isOrange
+                      ? "bg-[#fff7ed] text-[#f97316] border border-[#fed7aa] group-hover:bg-[#f97316] group-hover:text-white"
+                      : "bg-[#e0f5fc] text-[#2196c8] border border-[#b8e8f9] group-hover:bg-[#2196c8] group-hover:text-white"
+                  }`}
+                >
+                  <span className="material-symbols-outlined text-xl">{cat.icon}</span>
                 </div>
                 <div className="min-w-0">
-                  <h3 className="font-outfit font-bold text-slate-900 group-hover:text-[#2196c8] transition-colors text-base truncate">
+                  <h3 className="font-outfit font-bold text-[#0f172a] group-hover:text-[#14648e] transition-colors text-xs sm:text-sm truncate">
                     {cat.label}
                   </h3>
-                  <span className="inline-block px-2.5 py-0.5 mt-1 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold group-hover:bg-[#e0f5fc] group-hover:text-[#14648e] transition-colors">
+                  <span
+                    className={`text-[11px] font-bold block mt-0.5 ${
+                      isOrange ? "text-[#ea580c]" : "text-[#2196c8]"
+                    }`}
+                  >
                     {cat.count}
                   </span>
                 </div>
               </Link>
             </motion.div>
+          );
+        })}
+      </div>
+
+      {/* ── Compact Wilayas Quick-Chips Row ── */}
+      <div className="p-4 sm:p-5 bg-white rounded-2xl border border-slate-200/90 shadow-2xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div className="flex items-center gap-2 shrink-0">
+          <span className="material-symbols-outlined text-[#f97316] text-lg">location_on</span>
+          <span className="text-xs font-extrabold text-[#0f172a]">Offres par wilaya :</span>
+        </div>
+        <div className="flex flex-wrap gap-1.5 w-full">
+          {topWilayas.map((wilaya, idx) => (
+            <Link
+              key={idx}
+              href={`/jobs?wilaya=${encodeURIComponent(wilaya.query)}`}
+              className="px-3 py-1.5 rounded-full bg-slate-50 hover:bg-[#fff7ed] hover:text-[#c2410c] border border-slate-200/80 hover:border-[#f97316]/50 text-slate-700 text-xs font-semibold transition-colors flex items-center gap-1.5"
+            >
+              <span>{wilaya.name}</span>
+              <span className="text-[10px] text-[#f97316] font-bold">({wilaya.count})</span>
+            </Link>
           ))}
         </div>
       </div>

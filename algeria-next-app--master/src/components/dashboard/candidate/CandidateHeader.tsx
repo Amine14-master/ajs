@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { CandidateProfile, CandidateTab } from "./types";
+import { BrandLogo } from "@/components/BrandLogo";
 
 interface CandidateHeaderProps {
   mobileMenuOpen: boolean;
@@ -49,17 +50,15 @@ export default function CandidateHeader({
         </button>
 
         <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="px-2.5 py-1.5 rounded-xl bg-slate-900/95 border border-slate-700/60 shadow-sm flex items-center justify-center shrink-0 group-hover:bg-slate-800 transition-all">
-            <img src="/logo.png" alt="Algeria Job Summit" className="h-6 sm:h-7 w-auto object-contain" />
-          </div>
           <div className="hidden sm:block">
-            <div className="flex items-center gap-1.5">
-              <span className="font-extrabold text-slate-900 text-sm tracking-tight">Algeria Job Summit</span>
-              <span className="px-2 py-0.5 rounded-md bg-gradient-to-r from-blue-500/10 to-indigo-500/10 text-blue-700 border border-blue-200/60 text-[10px] font-black uppercase tracking-wider">
-                Candidat
-              </span>
-            </div>
+            <BrandLogo />
           </div>
+          <div className="sm:hidden">
+            <BrandLogo compact />
+          </div>
+          <span className="px-2 py-0.5 rounded-md bg-[#fff7ed] text-[#c2410c] border border-[#fed7aa] text-[10px] font-black uppercase tracking-wider">
+            Candidat
+          </span>
         </Link>
       </div>
 

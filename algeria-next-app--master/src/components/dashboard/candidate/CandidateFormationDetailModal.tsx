@@ -23,7 +23,7 @@ export function CandidateFormationDetailModal({
   const price = courseDetails?.price || request.coursePrice || "Sur devis / Prise en charge";
   const mode = courseDetails?.mode || request.courseMode || "Présentiel & Hybride";
   const location = courseDetails?.location || request.courseLocation || request.candidateWilaya || "Algérie";
-  const description = courseDetails?.description || request.courseDescription || request.message || "Programme professionnalisant conçu en partenariat avec les recruteurs du sommet.";
+  const description = courseDetails?.description || request.courseDescription || request.message || "Programme professionnalisant conçu en adéquation avec les besoins des recruteurs.";
   const skills = courseDetails?.skills || request.courseSkills || request.candidateSkills || [];
 
   const getStatusBadge = (status: string) => {
@@ -211,7 +211,7 @@ export function CandidateFormationDetailModal({
             </h5>
             <p className="text-slate-600">
               Pour toute question administrative ou aménagement d&apos;horaires, contactez directement l&apos;école{" "}
-              <strong className="text-slate-900">{centerName}</strong> via la messagerie du sommet ou auprès de leur stand au salon.
+              <strong className="text-slate-900">{centerName}</strong> via la messagerie de la plateforme.
             </p>
           </div>
         </div>

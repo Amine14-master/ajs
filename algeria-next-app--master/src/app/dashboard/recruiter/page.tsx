@@ -226,7 +226,7 @@ export default function RecruiterDashboard() {
           companyName: "",
           status: "pending",
           location: "Alger",
-          description: "Société participant au Algeria Job Summit 2026.",
+          description: "Société participant à AJS Talents.",
           sector: "IT & Logiciels / IA",
         };
         setCompany(init);
@@ -509,7 +509,7 @@ export default function RecruiterDashboard() {
     setInviteModalCandidate(candidate);
     setInviteJobId(jobs[0]?.id || "");
     setInviteMessage(
-      `Bonjour ${candidate.firstName}, votre profil sur la CVthèque nous intéresse beaucoup pour nos opportunités lors du Sommet.`
+      `Bonjour ${candidate.firstName}, votre profil sur la CVthèque nous intéresse beaucoup pour nos opportunités de recrutement.`
     );
   };
 
@@ -663,7 +663,7 @@ export default function RecruiterDashboard() {
         applied: "Candidature Reçue",
         reviewing: "En cours d'examen",
         interview: "Convocation Entretien",
-        selected: "Retenu au Sommet (Accepté)",
+        selected: "Retenu (Accepté)",
         rejected: "Non Retenu (Refusé)",
       };
       showToast(`✅ Statut mis à jour : ${statusLabels[newStatus] || newStatus}`);
@@ -1061,7 +1061,7 @@ export default function RecruiterDashboard() {
         {/* Responsive Dashboard Footer */}
         <footer className="mt-auto border-t border-slate-200/80 bg-white/70 backdrop-blur-sm px-6 py-4 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3 text-center sm:text-left">
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-1 sm:gap-2">
-            <span className="font-bold text-slate-700">Algeria Job Summit 2026</span>
+            <span className="font-bold text-slate-700">AJS Talents</span>
             <span className="hidden sm:inline">—</span>
             <span>Espace Recruteur</span>
           </div>
@@ -1072,7 +1072,7 @@ export default function RecruiterDashboard() {
             <Link href="/jobs" className="hover:text-[#ed952b] transition-colors">
               Offres
             </Link>
-            <span>Support: contact@algeriajobsummit.com</span>
+            <span>Support: contact@ajstalents.dz</span>
           </div>
         </footer>
       </div>

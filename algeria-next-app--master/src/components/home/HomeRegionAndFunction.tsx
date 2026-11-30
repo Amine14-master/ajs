@@ -2,174 +2,165 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { motion } from "motion/react";
 import { useLanguage } from "@/context/LanguageContext";
 
 export function HomeRegionAndFunction() {
-  const { language, t, isRtl } = useLanguage();
-  const [activeTab, setActiveTab] = useState<"wilayas" | "functions">("wilayas");
+  const { isRtl } = useLanguage();
+  const [showAllWilayas, setShowAllWilayas] = useState(false);
+  const [showAllSectors, setShowAllSectors] = useState(false);
 
-  const regions = [
-    { name: { fr: "Alger", en: "Algiers", ar: "الجزائر العاصمة" }, count: "450+ offres", highlight: true },
-    { name: { fr: "Oran", en: "Oran", ar: "وهران" }, count: "210+ offres", highlight: true },
-    { name: { fr: "Constantine", en: "Constantine", ar: "قسنطينة" }, count: "185+ offres", highlight: true },
-    { name: { fr: "Sétif", en: "Setif", ar: "سطيف" }, count: "140+ offres", highlight: true },
-    { name: { fr: "Blida", en: "Blida", ar: "البليدة" }, count: "130+ offres" },
-    { name: { fr: "Hassi Messaoud / Ouargla", en: "Hassi Messaoud / Ouargla", ar: "حاسي مسعود / ورقلة" }, count: "165+ offres", highlight: true },
-    { name: { fr: "Annaba", en: "Annaba", ar: "عنابة" }, count: "95+ offres" },
-    { name: { fr: "Béjaïa", en: "Bejaia", ar: "بجاية" }, count: "90+ offres" },
-    { name: { fr: "Tlemcen", en: "Tlemcen", ar: "تلمسان" }, count: "75+ offres" },
-    { name: { fr: "Batna", en: "Batna", ar: "باتنة" }, count: "65+ offres" },
-    { name: { fr: "Mostaganem", en: "Mostaganem", ar: "مستغانم" }, count: "55+ offres" },
-    { name: { fr: "Tizi Ouzou", en: "Tizi Ouzou", ar: "تيزي وزو" }, count: "50+ offres" },
-    { name: { fr: "Biskra", en: "Biskra", ar: "بسكرة" }, count: "45+ offres" },
-    { name: { fr: "Bordj Bou Arreridj", en: "Bordj Bou Arreridj", ar: "برج بوعريريج" }, count: "40+ offres" },
-    { name: { fr: "Boumerdès", en: "Boumerdes", ar: "بومرداس" }, count: "60+ offres" },
-    { name: { fr: "Tipaza", en: "Tipaza", ar: "تيبازة" }, count: "35+ offres" },
+  const initialWilayas = [
+    { name: "Alger (16)", count: "4 210", query: "Alger" },
+    { name: "Oran (31)", count: "2 340", query: "Oran" },
+    { name: "Constantine (25)", count: "1 180", query: "Constantine" },
+    { name: "Ouargla / Hassi Messaoud (30)", count: "920", query: "Ouargla" },
+    { name: "Sétif (19)", count: "890", query: "Sétif" },
+    { name: "Blida (09)", count: "670", query: "Blida" },
+    { name: "Béjaïa (06)", count: "540", query: "Béjaïa" },
+    { name: "Tlemcen (13)", count: "420", query: "Tlemcen" },
+    { name: "Annaba (23)", count: "390", query: "Annaba" },
+    { name: "Boumerdès (35)", count: "310", query: "Boumerdès" },
+    { name: "Ghardaïa (47)", count: "180", query: "Ghardaïa" },
   ];
 
-  const functions = [
-    { name: { fr: "Informatique & Technologies", en: "IT & Software", ar: "الإعلام الآلي وتكنولوجيا المعلومات" }, count: "340 offres", icon: "computer", highlight: true },
-    { name: { fr: "Commercial, Vente & Export", en: "Sales, Commerce & Export", ar: "المبيعات والتجارة والتصدير" }, count: "280 offres", icon: "point_of_sale", highlight: true },
-    { name: { fr: "Ingénierie & BTP", en: "Engineering & Construction", ar: "الهندسة والبناء والأشغال" }, count: "245 offres", icon: "engineering", highlight: true },
-    { name: { fr: "Comptabilité, Audit & Finance", en: "Accounting & Finance", ar: "المحاسبة والمالية والتدقيق" }, count: "165 offres", icon: "account_balance", highlight: true },
-    { name: { fr: "Ressources Humaines & Paie", en: "HR & Payroll", ar: "الموارد البشرية وتسيير الأجور" }, count: "115 offres", icon: "groups" },
-    { name: { fr: "Logistique, Achats & Transport", en: "Logistics & Procurement", ar: "اللوجستيك والمشتريات والنقل" }, count: "120 offres", icon: "local_shipping" },
-    { name: { fr: "Marketing, Com & Digital", en: "Marketing & Communications", ar: "التسويق والاتصال الرقمي" }, count: "140 offres", icon: "campaign" },
-    { name: { fr: "Santé, Médical & Pharmacie", en: "Healthcare & Pharmaceuticals", ar: "الصحة والطب والصيدلة" }, count: "110 offres", icon: "medication" },
-    { name: { fr: "Production, Maintenance & Qualité", en: "Manufacturing & QA", ar: "الإنتاج والصيانة ومراقبة الجودة" }, count: "95 offres", icon: "precision_manufacturing" },
-    { name: { fr: "Service Client & Télécoms", en: "Customer Care & Telecom", ar: "خدمة العملاء والاتصالات" }, count: "85 offres", icon: "support_agent" },
-    { name: { fr: "Juridique, Fiscalité & Droit", en: "Legal & Corporate Law", ar: "الشؤون القانونية والضريبية" }, count: "60 offres", icon: "gavel" },
-    { name: { fr: "Hôtellerie & Restauration", en: "Hospitality & Catering", ar: "الفندقة والإطعام" }, count: "70 offres", icon: "hotel" },
+  const extraWilayas = [
+    { name: "Batna (05)", count: "165", query: "Batna" },
+    { name: "Tizi Ouzou (15)", count: "150", query: "Tizi Ouzou" },
+    { name: "Biskra (07)", count: "140", query: "Biskra" },
+    { name: "Mostaganem (27)", count: "135", query: "Mostaganem" },
+    { name: "Bordj Bou Arreridj (34)", count: "125", query: "Bordj Bou Arreridj" },
+    { name: "Tipaza (42)", count: "115", query: "Tipaza" },
+    { name: "Mascara (29)", count: "95", query: "Mascara" },
+    { name: "Chlef (02)", count: "90", query: "Chlef" },
+    { name: "Sidi Bel Abbès (22)", count: "85", query: "Sidi Bel Abbès" },
   ];
+
+  const initialSectors = [
+    { name: "IT & Télécoms", count: "2 940", icon: "computer", query: "IT" },
+    { name: "Industrie & Production", count: "2 410", icon: "precision_manufacturing", query: "Industrie" },
+    { name: "Pétrole, Gaz & Mines", count: "1 860", icon: "propane", query: "Énergie" },
+    { name: "Commercial & Vente", count: "1 750", icon: "point_of_sale", query: "Commercial" },
+    { name: "Comptabilité & Finance", count: "1 240", icon: "account_balance", query: "Finance" },
+    { name: "Transport & Logistique", count: "1 100", icon: "local_shipping", query: "Logistique" },
+    { name: "Santé & Pharmacie", count: "890", icon: "medication", query: "Santé" },
+    { name: "BTP & Génie Civil", count: "780", icon: "architecture", query: "BTP" },
+  ];
+
+  const extraSectors = [
+    { name: "Ressources Humaines & Recrutement", count: "540", icon: "groups", query: "RH" },
+    { name: "Marketing & Communication Digitale", count: "480", icon: "campaign", query: "Marketing" },
+    { name: "Service Client & Support", count: "390", icon: "support_agent", query: "Support" },
+    { name: "Juridique & Fiscalité", count: "210", icon: "gavel", query: "Juridique" },
+  ];
+
+  const displayedWilayas = showAllWilayas ? [...initialWilayas, ...extraWilayas] : initialWilayas;
+  const displayedSectors = showAllSectors ? [...initialSectors, ...extraSectors] : initialSectors;
 
   return (
-    <section className="py-20 bg-gradient-to-b from-white via-sky-50/40 to-white border-y border-sky-100/80 relative overflow-hidden" dir={isRtl ? "rtl" : "ltr"}>
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header with Tabs */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#2196c8]/10 border border-[#2196c8]/20 text-[#14648e] text-xs font-bold tracking-wider uppercase mb-3">
-              <span className="material-symbols-outlined text-sm text-[#2196c8]">travel_explore</span>
-              <span>{isRtl ? "تصفح حسب المعايير" : "Navigation par Critères"}</span>
+    <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full" dir={isRtl ? "rtl" : "ltr"}>
+      {/* ── Title Header ── */}
+      <div className="text-center max-w-2xl mx-auto mb-16">
+        <span className="text-xs font-black uppercase text-[#f97316] tracking-widest block mb-2">
+          Cartographie des Emplois
+        </span>
+        <h2 className="font-outfit text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0f172a] tracking-tight">
+          Explorez par Wilaya &amp; par Secteur
+        </h2>
+        <p className="text-sm sm:text-base text-slate-600 mt-2 font-normal">
+          Accédez aux offres d&apos;emploi disponibles partout en Algérie selon vos critères géographiques et sectoriels.
+        </p>
+      </div>
+
+      {/* ── Dual Side-by-Side Hub ── */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        {/* Left: Wilayas (6 cols) */}
+        <div className="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-[0_4px_25px_rgba(0,0,0,0.03)] hover:border-[#2196c8]/50 transition-all">
+          <div className="flex items-center justify-between mb-6 pb-2 border-b border-slate-100">
+            <div className="flex items-center gap-2.5">
+              <span className="material-symbols-outlined text-[#f97316] text-2xl">map</span>
+              <h3 className="font-outfit text-xl font-extrabold text-[#0f172a]">Offres par Wilaya</h3>
             </div>
-            <h2 className="font-outfit text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-              {t("regionsFunctionsTitle")}
-            </h2>
-            <p className="text-sm sm:text-base text-slate-600 mt-2 font-normal">
-              {t("regionsFunctionsSub")}
-            </p>
+            <span className="text-xs font-bold text-[#2196c8]">58 Wilayas couvertes</span>
           </div>
 
-          {/* Toggle Tabs */}
-          <div className="flex items-center gap-1.5 p-1.5 bg-slate-100 rounded-full border border-slate-200 self-start md:self-auto">
-            <button
-              onClick={() => setActiveTab("wilayas")}
-              className={`px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
-                activeTab === "wilayas"
-                  ? "bg-[#2196c8] text-white shadow-sm"
-                  : "text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              <span className="material-symbols-outlined text-base">location_on</span>
-              <span>{t("tabByRegion")}</span>
-            </button>
-            <button
-              onClick={() => setActiveTab("functions")}
-              className={`px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
-                activeTab === "functions"
-                  ? "bg-[#2196c8] text-white shadow-sm"
-                  : "text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              <span className="material-symbols-outlined text-base">work</span>
-              <span>{t("tabByFunction")}</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Content Tab 1: Wilayas Cloud */}
-        {activeTab === "wilayas" && (
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3 }}
-            className="flex flex-wrap gap-3 sm:gap-3.5"
-          >
-            {regions.map((region, idx) => (
+          <div className="flex flex-wrap gap-2">
+            {displayedWilayas.map((wilaya, idx) => (
               <Link
                 key={idx}
-                href={`/jobs?location=${encodeURIComponent(region.name.fr)}`}
-                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl border transition-all duration-200 group ${
-                  region.highlight
-                    ? "bg-white hover:bg-sky-50 border-sky-200/90 text-slate-800 shadow-xs hover:border-[#2196c8]/60 hover:shadow-md"
-                    : "bg-white/80 hover:bg-white border-slate-200/80 text-slate-700 hover:border-slate-300"
+                href={`/jobs?wilaya=${encodeURIComponent(wilaya.query)}`}
+                className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-[#f97316] hover:text-white transition-all text-slate-800 text-xs font-semibold group cursor-pointer"
+              >
+                <span>{wilaya.name}</span>
+                <span className="px-2 py-0.5 bg-white group-hover:bg-[#ea580c] group-hover:text-white rounded-full text-[11px] font-bold text-[#c2410c] shadow-2xs">
+                  {wilaya.count}
+                </span>
+              </Link>
+            ))}
+          </div>
+
+          <div className="mt-6 pt-2">
+            <button
+              type="button"
+              onClick={() => setShowAllWilayas(!showAllWilayas)}
+              className="w-full py-2.5 bg-[#fff7ed] hover:bg-[#ffedd5] rounded-xl text-[#c2410c] text-xs font-extrabold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+            >
+              <span>{showAllWilayas ? "Réduire la liste" : "Afficher plus de Wilayas"}</span>
+              <span
+                className={`material-symbols-outlined text-base transition-transform ${
+                  showAllWilayas ? "rotate-180" : ""
                 }`}
               >
-                <span className="material-symbols-outlined text-base text-[#2196c8] group-hover:scale-110 transition-transform">
-                  location_on
-                </span>
-                <span className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-[#2196c8] transition-colors">
-                  {region.name[language] || region.name.fr}
-                </span>
-                <span className="text-[11px] font-semibold text-slate-400 bg-slate-100 group-hover:bg-[#e0f5fc] group-hover:text-[#14648e] px-2 py-0.5 rounded-full transition-colors">
-                  {region.count}
-                </span>
-              </Link>
-            ))}
-          </motion.div>
-        )}
-
-        {/* Content Tab 2: Functions Cloud */}
-        {activeTab === "functions" && (
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3 }}
-            className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
-          >
-            {functions.map((fn, idx) => (
-              <Link
-                key={idx}
-                href={`/jobs?q=${encodeURIComponent(fn.name.fr.split(",")[0].trim())}`}
-                className="flex items-center justify-between p-4 rounded-2xl bg-white hover:bg-sky-50/50 border border-slate-200/80 hover:border-[#2196c8]/50 shadow-xs hover:shadow-md transition-all duration-200 group"
-              >
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-10 h-10 rounded-xl bg-sky-50 text-[#14648e] flex items-center justify-center shrink-0 border border-sky-100 group-hover:bg-[#2196c8] group-hover:text-white transition-colors">
-                    <span className="material-symbols-outlined text-xl">{fn.icon}</span>
-                  </div>
-                  <div className="min-w-0">
-                    <h4 className="font-outfit font-bold text-xs sm:text-sm text-slate-900 group-hover:text-[#2196c8] transition-colors truncate">
-                      {fn.name[language] || fn.name.fr}
-                    </h4>
-                    <span className="text-[11px] font-semibold text-slate-400">
-                      {fn.count}
-                    </span>
-                  </div>
-                </div>
-                <span className={`material-symbols-outlined text-slate-400 text-sm group-hover:text-[#2196c8] transition-all shrink-0 ${isRtl ? "rotate-180 group-hover:-translate-x-1" : "group-hover:translate-x-1"}`}>
-                  chevron_right
-                </span>
-              </Link>
-            ))}
-          </motion.div>
-        )}
-
-        {/* Bottom All Jobs Quick Link */}
-        <div className="mt-10 pt-6 border-t border-sky-100/80 flex flex-wrap items-center justify-between gap-4">
-          <span className="text-xs sm:text-sm text-slate-500 font-medium">
-            {isRtl ? "لم تجد تخصصك المطلوب؟ أكثر من 1,350 عرض عمل في انتظارك." : "Vous ne trouvez pas votre spécialité ? Plus de 1 350 annonces vous attendent."}
-          </span>
-          <Link
-            href="/jobs"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-[#2196c8] hover:text-[#14648e] transition-colors"
-          >
-            <span>{t("viewAllJobs")}</span>
-            <span className={`material-symbols-outlined text-base ${isRtl ? "rotate-180" : ""}`}>arrow_forward</span>
-          </Link>
+                expand_more
+              </span>
+            </button>
+          </div>
         </div>
 
+        {/* Right: Sectors (6 cols) */}
+        <div className="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-[0_4px_25px_rgba(0,0,0,0.03)] hover:border-[#f97316]/50 transition-all">
+          <div className="flex items-center justify-between mb-6 pb-2 border-b border-slate-100">
+            <div className="flex items-center gap-2.5">
+              <span className="material-symbols-outlined text-[#2196c8] text-2xl">category</span>
+              <h3 className="font-outfit text-xl font-extrabold text-[#0f172a]">Offres par Secteur</h3>
+            </div>
+            <span className="text-xs font-bold text-[#f97316]">18 Domaines d&apos;activité</span>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {displayedSectors.map((sec, idx) => (
+              <Link
+                key={idx}
+                href={`/jobs?category=${encodeURIComponent(sec.query)}`}
+                className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-[#2196c8] hover:text-white transition-all text-slate-800 text-xs font-semibold group cursor-pointer"
+              >
+                <span className="material-symbols-outlined text-[16px] text-[#f97316] group-hover:text-white">
+                  {sec.icon}
+                </span>
+                <span>{sec.name}</span>
+                <span className="px-2 py-0.5 bg-white group-hover:bg-[#14648e] group-hover:text-white rounded-full text-[11px] font-bold text-[#14648e] shadow-2xs">
+                  {sec.count}
+                </span>
+              </Link>
+            ))}
+          </div>
+
+          <div className="mt-6 pt-2">
+            <button
+              type="button"
+              onClick={() => setShowAllSectors(!showAllSectors)}
+              className="w-full py-2.5 bg-[#e0f5fc] hover:bg-[#b8e8f9]/60 rounded-xl text-[#14648e] text-xs font-extrabold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+            >
+              <span>{showAllSectors ? "Réduire la liste" : "Découvrir tous les secteurs"}</span>
+              <span
+                className={`material-symbols-outlined text-base transition-transform ${
+                  showAllSectors ? "rotate-180" : ""
+                }`}
+              >
+                expand_more
+              </span>
+            </button>
+          </div>
+        </div>
       </div>
     </section>
   );

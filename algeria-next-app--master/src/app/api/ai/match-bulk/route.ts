@@ -145,13 +145,13 @@ export async function POST(req: Request) {
     try {
       const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
       const model = genAI.getGenerativeModel({
-        model: "gemini-1.5-flash",
+        model: "gemini-3.8-flash",
         generationConfig: { responseMimeType: "application/json" },
       });
 
       const requiredSkillsList = job.requiredSkills || job.skills || [];
 
-      const systemPrompt = `Tu es un expert en recrutement IA pour la plateforme Algeria Job Summit.
+      const systemPrompt = `Tu es un expert en recrutement IA pour la plateforme AJS Talents.
 Ton rôle est d'évaluer la compatibilité entre une offre d'emploi et une liste de candidats.
 Tu dois prendre en compte les compétences, l'expérience (bio) et le titre du profil.
 

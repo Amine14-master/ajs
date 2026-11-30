@@ -45,7 +45,7 @@ export async function POST(req: Request) {
   if (process.env.GEMINI_API_KEY) {
     try {
       const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-      const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+      const model = genAI.getGenerativeModel({ model: "gemini-3.8-flash" });
 
       const systemPrompt = `Tu es un expert en inclusion, diversité et ressources humaines, spécialisé dans l'analyse de descriptions de postes en Algérie.
 Ton rôle est d'analyser l'offre d'emploi suivante et de détecter tout langage potentiellement discriminant ou non-inclusif (âge, genre, etc.).

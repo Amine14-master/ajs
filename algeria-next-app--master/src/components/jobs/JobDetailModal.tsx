@@ -39,7 +39,7 @@ export function JobDetailModal({
             ) : (
               <div
                 className={`w-14 h-14 sm:w-16 sm:h-16 rounded-2xl ${
-                  job.logoBg || "bg-gradient-to-br from-[#14648e] to-[#2196c8]"
+                  job.logoBg || "bg-gradient-to-br from-[#2196c8] to-[#14648e]"
                 } text-white font-outfit font-black flex items-center justify-center text-lg shadow-sm shrink-0`}
               >
                 {(job.companyName || "ENT").substring(0, 3).toUpperCase()}
@@ -47,20 +47,20 @@ export function JobDetailModal({
             )}
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-xs font-bold border border-blue-200/80">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#e0f5fc] text-[#14648e] text-xs font-bold border border-[#b8e8f9]">
                   {job.contractType || "CDI"}
                 </span>
                 <span className="text-xs font-medium text-slate-500">
                   {timeAgo(job.createdAt)}
                 </span>
               </div>
-              <h3 className="font-outfit font-black text-xl sm:text-2xl text-slate-900 mt-1 capitalize">
+              <h3 className="font-outfit font-black text-xl sm:text-2xl text-[#0f172a] mt-1 capitalize">
                 {job.title}
               </h3>
               <p className="text-sm font-extrabold text-slate-800 mt-0.5 flex items-center gap-1.5 capitalize">
                 <span>{job.companyName || "Entreprise Partenaire"}</span>
-                <span className="material-symbols-outlined text-[15px] text-[#E8961E]">verified</span>
-                <span className="text-xs font-normal text-slate-400 capitalize">• {job.location || "Algérie"}</span>
+                <span className="material-symbols-outlined text-[15px] text-[#f97316]">verified</span>
+                <span className="text-xs font-normal text-slate-500 capitalize">• {job.location || "Algérie"}</span>
               </p>
             </div>
           </div>
@@ -143,7 +143,7 @@ export function JobDetailModal({
               type="button"
               disabled={applying}
               onClick={() => onApply(job)}
-              className="bg-orange-600 hover:bg-orange-500 hover:brightness-110 text-white font-semibold py-2 px-6 rounded-lg text-xs sm:text-sm transition-all shadow-sm disabled:opacity-50 flex items-center gap-2 cursor-pointer"
+              className="bg-gradient-to-r from-[#f97316] to-[#ea580c] hover:brightness-105 text-white font-bold py-2.5 px-6 rounded-xl text-xs sm:text-sm transition-all shadow-md shadow-[#f97316]/25 disabled:opacity-50 flex items-center gap-2 cursor-pointer"
             >
               <span className="material-symbols-outlined text-sm">send</span>
               <span>{applying ? "Envoi..." : "Postuler"}</span>
