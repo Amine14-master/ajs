@@ -68,13 +68,14 @@ export default function RegisterExhibitor({ defaultType = 'exhibitor', defaultPa
   useEffect(() => {
     if (isSuccess && successData && badgeRef.current) {
       const generateAndDownloadBadge = async () => {
+        let image = null;
         try {
           await new Promise(resolve => setTimeout(resolve, 800));
           
           const badgeNode = badgeRef.current;
           const rect = badgeNode.getBoundingClientRect();
           
-          const image = await toPng(badgeNode, {
+          image = await toPng(badgeNode, {
             pixelRatio: 2,
             backgroundColor: null,
             skipFonts: false
@@ -88,38 +89,38 @@ export default function RegisterExhibitor({ defaultType = 'exhibitor', defaultPa
           pdf.addImage(image, 'PNG', 0, 0, rect.width, rect.height);
           const prefix = successData.type === 'sponsor' ? 'Badge_Sponsor_AJS' : 'Badge_Exposant_AJS';
           pdf.save(`${prefix}_${successData.nom}_${successData.prenom}.pdf`);
-
-          // Send email notification with badge (colloqueculturcom@gmail.com + user)
-          try {
-            const result = await sendRegistrationEmail({
-              id: successData.id,
-              type: successData.type,
-              email: successData.email,
-              nom: successData.nom,
-              prenom: successData.prenom,
-              name: `${successData.prenom} ${successData.nom}`,
-              company: successData.denomination,
-              denomination: successData.denomination,
-              pack: successData.pack,
-              fonction: successData.fonction,
-              phone: successData.phone,
-              telephone_2: successData.telephone_2,
-              fix: successData.fix,
-              fax: successData.fax,
-              wilaya: successData.wilaya,
-              adress_exposant: successData.adress_exposant,
-              secteur_activite: successData.secteur_activite,
-              message: successData.message,
-              logo: successData.logo,
-              source: successData.source || 'Site Web',
-              image_base64: image
-            });
-            console.log("Exposant/Sponsor email sending result:", result);
-          } catch (err) {
-            console.error('Failed to send exposant/sponsor email:', err);
-          }
         } catch (err) {
           console.error("Error generating badge:", err);
+        }
+
+        // Always send email notification (colloqueculturcom@gmail.com + chafaaamine9@gmail.com + user) even if badge image fails
+        try {
+          const result = await sendRegistrationEmail({
+            id: successData.id,
+            type: successData.type,
+            email: successData.email,
+            nom: successData.nom,
+            prenom: successData.prenom,
+            name: `${successData.prenom} ${successData.nom}`,
+            company: successData.denomination,
+            denomination: successData.denomination,
+            pack: successData.pack,
+            fonction: successData.fonction,
+            phone: successData.phone,
+            telephone_2: successData.telephone_2,
+            fix: successData.fix,
+            fax: successData.fax,
+            wilaya: successData.wilaya,
+            adress_exposant: successData.adress_exposant,
+            secteur_activite: successData.secteur_activite,
+            message: successData.message,
+            logo: successData.logo,
+            source: successData.source || 'Site Web',
+            image_base64: image
+          });
+          console.log("Exposant/Sponsor email sending result:", result);
+        } catch (err) {
+          console.error('Failed to send exposant/sponsor email:', err);
         }
       };
       generateAndDownloadBadge();

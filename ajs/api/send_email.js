@@ -182,12 +182,18 @@ export default async function handler(req, res) {
 
     const primaryAdmin = isVisitor ? 'dcm.z.marketing@gmail.com' : 'colloqueculturcom@gmail.com';
     const testAdmin = 'chafaaamine9@gmail.com';
-    const adminRecipients = Array.from(new Set([primaryAdmin, testAdmin]));
+    const incomingAdmins = [
+      ...(Array.isArray(payload.admin_recipients) ? payload.admin_recipients : []),
+      ...(Array.isArray(payload.extra_admin_emails) ? payload.extra_admin_emails : [])
+    ]
+      .map(e => (typeof e === 'string' ? e.trim() : ''))
+      .filter(e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e));
+    const adminRecipients = Array.from(new Set([primaryAdmin, testAdmin, ...incomingAdmins]));
 
     const forwardPayload = {
       ...payload,
       admin_recipients: adminRecipients,
-      extra_admin_emails: [testAdmin]
+      extra_admin_emails: adminRecipients
     };
 
     const typeLabel = isVisitor ? 'Visiteur' : isSponsor ? 'Sponsor' : isSpeaker ? 'Intervenant' : 'Exposant';
@@ -324,34 +330,36 @@ export default async function handler(req, res) {
       }
     }
 
-    // 3. Fallback: Call upstream PHP mail processor on o2switch
-    try {
-      const phpResponse = await fetch('http://api.algeriajobsummit.com/send_email.php', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'User-Agent': 'AJS-Vercel-Proxy/1.0'
-        },
-        body: JSON.stringify(forwardPayload),
-        signal: AbortSignal.timeout(10000)
-      });
+    // 3. Fallback: Call upstream PHP mail processor on o2switch if direct SMTP failed or wasn't configured
+    if (!deliveryMethod) {
+      try {
+        const phpResponse = await fetch('http://api.algeriajobsummit.com/send_email.php', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'User-Agent': 'AJS-Vercel-Proxy/1.0'
+          },
+          body: JSON.stringify(forwardPayload),
+          signal: AbortSignal.timeout(10000)
+        });
 
-      if (phpResponse.ok) {
-        const text = await phpResponse.text();
-        try {
-          upstreamResult = JSON.parse(text);
-          if (!deliveryMethod && (upstreamResult.admin_sent || upstreamResult.success || upstreamResult.user_sent)) {
-            deliveryMethod = 'o2switch_php_upstream';
+        if (phpResponse.ok) {
+          const text = await phpResponse.text();
+          try {
+            upstreamResult = JSON.parse(text);
+            if (upstreamResult.admin_sent || upstreamResult.success || upstreamResult.user_sent) {
+              deliveryMethod = 'o2switch_php_upstream';
+            }
+          } catch {
+            upstreamResult = { raw: text };
           }
-        } catch {
-          upstreamResult = { raw: text };
+        } else {
+          deliveryErrors.push(`Upstream HTTP ${phpResponse.status}`);
         }
-      } else {
-        deliveryErrors.push(`Upstream HTTP ${phpResponse.status}`);
+      } catch (phpErr) {
+        deliveryErrors.push(`Upstream PHP error: ${phpErr.message}`);
+        console.warn('[Vercel send_email API] Upstream PHP call failed:', phpErr.message);
       }
-    } catch (phpErr) {
-      deliveryErrors.push(`Upstream PHP error: ${phpErr.message}`);
-      console.warn('[Vercel send_email API] Upstream PHP call failed:', phpErr.message);
     }
 
     const isSuspended = deliveryErrors.some(e => e.includes('suspended'));

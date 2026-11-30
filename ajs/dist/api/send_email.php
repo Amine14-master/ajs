@@ -94,16 +94,18 @@ $adminRecipients = array_values(array_unique([
     'chafaaamine9@gmail.com'
 ]));
 
-// Accepter également des administrateurs supplémentaires passés en paramètre
-if (!empty($data['extra_admin_emails']) && is_array($data['extra_admin_emails'])) {
-    foreach ($data['extra_admin_emails'] as $extra) {
-        $cleanExtra = filter_var(trim($extra), FILTER_VALIDATE_EMAIL);
-        if ($cleanExtra) {
-            $adminRecipients[] = $cleanExtra;
+// Accepter également des administrateurs supplémentaires passés en paramètre (admin_recipients / extra_admin_emails)
+foreach (['admin_recipients', 'extra_admin_emails'] as $paramKey) {
+    if (!empty($data[$paramKey]) && is_array($data[$paramKey])) {
+        foreach ($data[$paramKey] as $extra) {
+            $cleanExtra = filter_var(trim($extra), FILTER_VALIDATE_EMAIL);
+            if ($cleanExtra) {
+                $adminRecipients[] = $cleanExtra;
+            }
         }
     }
-    $adminRecipients = array_values(array_unique($adminRecipients));
 }
+$adminRecipients = array_values(array_unique($adminRecipients));
 
 // Strict email validation preventing header injection
 $rawEmail = trim($data['email'] ?? '');

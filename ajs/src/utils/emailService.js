@@ -18,7 +18,7 @@ export async function sendRegistrationEmail(data) {
   // Données enrichies avec les destinataires administratifs
   const enrichedData = {
     ...data,
-    extra_admin_emails: [testAdmin],
+    extra_admin_emails: allAdminRecipients,
     admin_recipients: allAdminRecipients
   };
 

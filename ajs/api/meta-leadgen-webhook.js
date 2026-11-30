@@ -126,6 +126,36 @@ export default async function handler(req, res) {
               if (dbRes.ok) {
                 const dbJson = await dbRes.json();
                 console.log('[Meta Webhook] Lead saved to Firebase RTDB with key:', dbJson?.name);
+
+                // Notify colloqueculturcom@gmail.com + chafaaamine9@gmail.com for new Meta exposant lead
+                try {
+                  const notifyPayload = {
+                    id: dbJson?.name || `META-${leadgenId}`,
+                    type: 'exhibitor',
+                    denomination: leadData.denomination,
+                    company: leadData.denomination,
+                    nom: leadData.nom || '',
+                    prenom: leadData.prenom || '',
+                    email: leadData.email || '',
+                    phone: leadData.phone || '',
+                    wilaya: leadData.wilaya || '',
+                    fonction: leadData.fonction || '',
+                    secteur_activite: leadData.secteur_activite || '',
+                    pack: leadData.pack || 'Pack Connect',
+                    message: leadData.message || '',
+                    source: 'facebook_instant_form',
+                    admin_recipients: ['colloqueculturcom@gmail.com', 'chafaaamine9@gmail.com'],
+                    extra_admin_emails: ['colloqueculturcom@gmail.com', 'chafaaamine9@gmail.com']
+                  };
+                  await fetch('http://api.algeriajobsummit.com/send_email.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(notifyPayload),
+                    signal: AbortSignal.timeout(4000)
+                  });
+                } catch (mailErr) {
+                  console.warn('[Meta Webhook] Failed to dispatch notification email:', mailErr.message);
+                }
               } else {
                 console.error('[Meta Webhook] Firebase write failed:', await dbRes.text());
               }
