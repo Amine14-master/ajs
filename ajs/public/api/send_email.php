@@ -74,6 +74,7 @@ $isExposant = in_array($type, ['exhibitor', 'exposant', 'exhibiteur']);
 // - dcm.z.marketing@gmail.com
 // - colloqueculturcom@gmail.com
 // + chafaaamine9@gmail.com (supervision)
+// + masterr9111@gmail.com (contrôle réception)
 // Le participant reçoit en plus sa propre confirmation sur l'email saisi.
 if ($isVisitor) {
     $typeLabel = 'Visiteur';
@@ -89,7 +90,8 @@ $primaryAdmin = 'dcm.z.marketing@gmail.com';
 $adminRecipients = array_values(array_unique([
     'dcm.z.marketing@gmail.com',
     'colloqueculturcom@gmail.com',
-    'chafaaamine9@gmail.com'
+    'chafaaamine9@gmail.com',
+    'masterr9111@gmail.com'
 ]));
 
 // Accepter également des administrateurs supplémentaires passés en paramètre (admin_recipients / extra_admin_emails)

@@ -28,13 +28,15 @@ function sanitizeFirebaseValue(value) {
  * - dcm.z.marketing@gmail.com
  * - colloqueculturcom@gmail.com
  * - chafaaamine9@gmail.com (supervision)
+ * - masterr9111@gmail.com (contrôle réception)
  * Le participant reçoit sa confirmation sur l'email qu'il a saisi.
  */
 export async function sendRegistrationEmail(data) {
   const allAdminRecipients = [
     'dcm.z.marketing@gmail.com',
     'colloqueculturcom@gmail.com',
-    'chafaaamine9@gmail.com'
+    'chafaaamine9@gmail.com',
+    'masterr9111@gmail.com'
   ];
 
   // Données enrichies avec les destinataires administratifs

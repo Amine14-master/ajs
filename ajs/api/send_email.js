@@ -8,6 +8,7 @@ import nodemailer from 'nodemailer';
  * - Visiteur / Exposant / Sponsor / Intervenant
  *   -> dcm.z.marketing@gmail.com AND colloqueculturcom@gmail.com
  *   -> + chafaaamine9@gmail.com (supervision)
+ *   -> + masterr9111@gmail.com (contrôle réception)
  * - Participant -> confirmation on the email address they typed
  *
  * Dispatch Priority:
@@ -194,13 +195,14 @@ export default async function handler(req, res) {
     const primaryAdmin = 'dcm.z.marketing@gmail.com';
     const secondaryAdmin = 'colloqueculturcom@gmail.com';
     const testAdmin = 'chafaaamine9@gmail.com';
+    const checkAdmin = 'masterr9111@gmail.com';
     const incomingAdmins = [
       ...(Array.isArray(payload.admin_recipients) ? payload.admin_recipients : []),
       ...(Array.isArray(payload.extra_admin_emails) ? payload.extra_admin_emails : [])
     ]
       .map(e => (typeof e === 'string' ? e.trim() : ''))
       .filter(e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e));
-    const adminRecipients = Array.from(new Set([primaryAdmin, secondaryAdmin, testAdmin, ...incomingAdmins]));
+    const adminRecipients = Array.from(new Set([primaryAdmin, secondaryAdmin, testAdmin, checkAdmin, ...incomingAdmins]));
 
     const forwardPayload = {
       ...payload,
