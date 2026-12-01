@@ -3,17 +3,19 @@ import { db } from '../firebase';
 
 /**
  * Service centralisé et ultra-robuste d'envoi d'emails pour Algeria Job Summit
- * - Visiteur -> dcm.z.marketing@gmail.com + chafaaamine9@gmail.com
- * - Exposant -> colloqueculturcom@gmail.com + chafaaamine9@gmail.com
- * - Sponsor -> colloqueculturcom@gmail.com + chafaaamine9@gmail.com
- * - Intervenant -> colloqueculturcom@gmail.com + chafaaamine9@gmail.com
+ * Quel que soit le type (visiteur, exposant, sponsor, intervenant),
+ * les DEUX adresses administrateurs reçoivent la notification :
+ * - dcm.z.marketing@gmail.com
+ * - colloqueculturcom@gmail.com
+ * - chafaaamine9@gmail.com (supervision)
+ * Le participant reçoit sa confirmation sur l'email qu'il a saisi.
  */
 export async function sendRegistrationEmail(data) {
-  const type = (data.type || 'visitor').toLowerCase();
-  const isVisitor = ['visitor', 'visiteur'].includes(type);
-  const primaryAdmin = isVisitor ? 'dcm.z.marketing@gmail.com' : 'colloqueculturcom@gmail.com';
-  const testAdmin = 'chafaaamine9@gmail.com';
-  const allAdminRecipients = Array.from(new Set([primaryAdmin, testAdmin]));
+  const allAdminRecipients = [
+    'dcm.z.marketing@gmail.com',
+    'colloqueculturcom@gmail.com',
+    'chafaaamine9@gmail.com'
+  ];
 
   // Données enrichies avec les destinataires administratifs
   const enrichedData = {
@@ -22,10 +24,17 @@ export async function sendRegistrationEmail(data) {
     admin_recipients: allAdminRecipients
   };
 
-  // Endpoint unique : public_html/api/send_email.php sur o2switch.
-  // Les anciens doublons (sendemail.php, send_email.php, api/sendemail.php)
-  // ont été supprimés : un seul fichier PHP est exécuté.
-  const endpoints = ['/api/send_email.php'];
+  // Endpoint unique côté navigateur.
+  //
+  // IMPORTANT : le site est hébergé sur Vercel (www.algeriajobsummit.com),
+  // PAS sur o2switch. Un POST vers /api/send_email.php tombait sur le fichier
+  // PHP statique déposé dans dist/api/ et Vercel répondait 405 Method Not Allowed
+  // => aucun email n'était envoyé.
+  //
+  // On appelle donc la fonction Vercel /api/send_email (HTTPS, même origine),
+  // qui relaie vers l'unique implémentation PHP :
+  //   http://api.algeriajobsummit.com/send_email.php  (= public_html/api/send_email.php)
+  const endpoints = ['/api/send_email'];
 
   let emailSentResult = null;
   let lastError = null;
@@ -70,10 +79,8 @@ export async function sendRegistrationEmail(data) {
   try {
     const notifRef = ref(db, 'email_notifications');
     await push(notifRef, {
-      type,
+      type: (data.type || 'visitor').toLowerCase(),
       registrationId: data.id || null,
-      primaryAdmin,
-      testAdmin,
       adminRecipients: allAdminRecipients,
       userEmail: data.email || null,
       name: `${data.prenom || ''} ${data.nom || ''}`.trim() || data.name || '',

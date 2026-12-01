@@ -4,14 +4,23 @@ import nodemailer from 'nodemailer';
  * Serverless API Route for Vercel / Node.js
  * Multi-layer resilient email dispatcher for Algeria Job Summit (AJS)
  * 
- * Inboxes:
- * - Visiteur -> dcm.z.marketing@gmail.com & chafaaamine9@gmail.com
- * - Exposant / Sponsor / Intervenant -> colloqueculturcom@gmail.com & chafaaamine9@gmail.com
- * 
+ * Inboxes (enforced by the PHP backend):
+ * - Visiteur / Exposant / Sponsor / Intervenant
+ *   -> dcm.z.marketing@gmail.com AND colloqueculturcom@gmail.com
+ *   -> + chafaaamine9@gmail.com (supervision)
+ * - Participant -> confirmation on the email address they typed
+ *
  * Dispatch Priority:
- * 1. Dedicated SMTP (Gmail App Password or custom SMTP via process.env)
- * 2. o2switch direct SMTP (mail.algeriajobsummit.com:465)
- * 3. o2switch upstream PHP backend (http://api.algeriajobsummit.com/send_email.php)
+ * 1. o2switch PHP backend (the single mail implementation):
+ *    http://api.algeriajobsummit.com/send_email.php
+ *    (= public_html/api/send_email.php on the server)
+ * 2. o2switch direct SMTP (mail.algeriajobsummit.com:465) if the PHP is unreachable
+ * 3. Custom SMTP via env (SMTP_HOST / GMAIL_USER) as last resort
+ *
+ * Why a proxy at all: the website is hosted on Vercel (HTTPS) while the PHP
+ * lives on o2switch. api.algeriajobsummit.com only serves a self-signed
+ * certificate, so the browser cannot call it directly (untrusted cert +
+ * mixed content). This function bridges HTTPS -> the PHP endpoint.
  */
 
 function buildEmailHtml(data, isAdmin = true) {
@@ -180,7 +189,10 @@ export default async function handler(req, res) {
     const isSponsor = type === 'sponsor';
     const isSpeaker = ['speaker', 'speakers', 'intervenant', 'intervenants'].includes(type);
 
-    const primaryAdmin = isVisitor ? 'dcm.z.marketing@gmail.com' : 'colloqueculturcom@gmail.com';
+    // Toutes les inscriptions (visiteur, exposant, sponsor, intervenant)
+    // notifient les DEUX adresses administratives + la supervision.
+    const primaryAdmin = 'dcm.z.marketing@gmail.com';
+    const secondaryAdmin = 'colloqueculturcom@gmail.com';
     const testAdmin = 'chafaaamine9@gmail.com';
     const incomingAdmins = [
       ...(Array.isArray(payload.admin_recipients) ? payload.admin_recipients : []),
@@ -188,7 +200,7 @@ export default async function handler(req, res) {
     ]
       .map(e => (typeof e === 'string' ? e.trim() : ''))
       .filter(e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e));
-    const adminRecipients = Array.from(new Set([primaryAdmin, testAdmin, ...incomingAdmins]));
+    const adminRecipients = Array.from(new Set([primaryAdmin, secondaryAdmin, testAdmin, ...incomingAdmins]));
 
     const forwardPayload = {
       ...payload,
@@ -226,12 +238,43 @@ export default async function handler(req, res) {
     let upstreamResult = null;
     let deliveryErrors = [];
 
-    // 1. Try Direct SMTP (Gmail App Password or configured SMTP via environment variables)
+    // 1. PRIMARY: the single o2switch PHP implementation.
+    //    http://api.algeriajobsummit.com/send_email.php
+    //    (document root of the api subdomain = public_html/api on o2switch)
+    try {
+      const phpResponse = await fetch('http://api.algeriajobsummit.com/send_email.php', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'User-Agent': 'AJS-Vercel-Proxy/1.1'
+        },
+        body: JSON.stringify(forwardPayload),
+        signal: AbortSignal.timeout(25000)
+      });
+
+      const text = await phpResponse.text();
+      try {
+        upstreamResult = JSON.parse(text);
+      } catch {
+        upstreamResult = { raw: text.slice(0, 500) };
+      }
+
+      if (phpResponse.ok && (upstreamResult?.admin_sent || upstreamResult?.user_sent)) {
+        deliveryMethod = 'o2switch_php';
+      } else {
+        deliveryErrors.push(`Upstream PHP HTTP ${phpResponse.status}: ${JSON.stringify(upstreamResult).slice(0, 300)}`);
+      }
+    } catch (phpErr) {
+      deliveryErrors.push(`Upstream PHP error: ${phpErr.message}`);
+      console.warn('[Vercel send_email API] Upstream PHP call failed:', phpErr.message);
+    }
+
+    // 2. Fallback: Direct SMTP (Gmail App Password or configured SMTP via environment variables)
     const customSmtpHost = process.env.SMTP_HOST || (process.env.GMAIL_USER ? 'smtp.gmail.com' : null);
     const customSmtpUser = process.env.SMTP_USER || process.env.GMAIL_USER;
     const customSmtpPass = process.env.SMTP_PASS || process.env.GMAIL_APP_PASSWORD;
 
-    if (customSmtpHost && customSmtpUser && customSmtpPass) {
+    if (!deliveryMethod && customSmtpHost && customSmtpUser && customSmtpPass) {
       try {
         const isGmail = customSmtpHost.includes('gmail');
         const transporter = nodemailer.createTransport({
@@ -280,7 +323,7 @@ export default async function handler(req, res) {
       }
     }
 
-    // 2. Try o2switch direct SMTP if custom SMTP not used or failed
+    // 3. Fallback: o2switch direct SMTP if the PHP endpoint is unreachable
     if (!deliveryMethod) {
       try {
         const o2transporter = nodemailer.createTransport({
@@ -330,57 +373,25 @@ export default async function handler(req, res) {
       }
     }
 
-    // 3. Fallback: Call upstream PHP mail processor on o2switch if direct SMTP failed or wasn't configured
-    if (!deliveryMethod) {
-      try {
-        const phpResponse = await fetch('http://api.algeriajobsummit.com/send_email.php', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'User-Agent': 'AJS-Vercel-Proxy/1.0'
-          },
-          body: JSON.stringify(forwardPayload),
-          signal: AbortSignal.timeout(10000)
-        });
-
-        if (phpResponse.ok) {
-          const text = await phpResponse.text();
-          try {
-            upstreamResult = JSON.parse(text);
-            if (upstreamResult.admin_sent || upstreamResult.success || upstreamResult.user_sent) {
-              deliveryMethod = 'o2switch_php_upstream';
-            }
-          } catch {
-            upstreamResult = { raw: text };
-          }
-        } else {
-          deliveryErrors.push(`Upstream HTTP ${phpResponse.status}`);
-        }
-      } catch (phpErr) {
-        deliveryErrors.push(`Upstream PHP error: ${phpErr.message}`);
-        console.warn('[Vercel send_email API] Upstream PHP call failed:', phpErr.message);
-      }
-    }
-
     const isSuspended = deliveryErrors.some(e => e.includes('suspended'));
+    const isPhp = deliveryMethod === 'o2switch_php';
     const isCustomSmtp = deliveryMethod === 'custom_smtp';
     const isO2DirectSuccess = deliveryMethod === 'o2switch_smtp_direct';
-    const isUpstreamSuccess = !!upstreamResult?.success || !!upstreamResult?.admin_sent;
-    const actualAdminSent = isCustomSmtp || isO2DirectSuccess || !!upstreamResult?.admin_sent;
-    const actualUserSent = isCustomSmtp || isO2DirectSuccess || !!upstreamResult?.user_sent;
-    const overallSuccess = isCustomSmtp || isO2DirectSuccess || isUpstreamSuccess;
+    const actualAdminSent = isPhp ? !!upstreamResult?.admin_sent : (isCustomSmtp || isO2DirectSuccess);
+    const actualUserSent = isPhp ? !!upstreamResult?.user_sent : (isCustomSmtp || isO2DirectSuccess);
+    const overallSuccess = !!deliveryMethod;
 
     return res.status(200).json({
       success: overallSuccess,
-      delivery_method: isCustomSmtp ? 'custom_smtp' : (isO2DirectSuccess ? 'o2switch_smtp_direct' : (isUpstreamSuccess ? 'o2switch_php_upstream' : 'none')),
-      admin_recipients: adminRecipients,
+      delivery_method: deliveryMethod || 'none',
+      admin_recipients: isPhp && upstreamResult?.admin_recipients ? upstreamResult.admin_recipients : adminRecipients,
       admin_sent: actualAdminSent,
       user_sent: actualUserSent,
       type,
       smtp: smtpResult,
       upstream: upstreamResult,
       errors: deliveryErrors,
-      o2switch_mail_suspended: isSuspended && !isUpstreamSuccess,
+      o2switch_mail_suspended: isSuspended && !isPhp,
       diagnostics: overallSuccess ? 'Dispatched successfully' : 'Email dispatch failed'
     });
 

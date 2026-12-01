@@ -1,11 +1,10 @@
 <?php
 /**
  * Script d'envoi d'email pour Algeria Job Summit (AJS)
- * - Visiteur -> notification envoyée à dcm.z.marketing@gmail.com
- * - Exposant -> notification envoyée à colloqueculturcom@gmail.com
- * - Sponsor -> notification envoyée à colloqueculturcom@gmail.com
- * - Intervenant / Speaker -> notification envoyée à colloqueculturcom@gmail.com
+ * - Tous types (visiteur, exposant, sponsor, intervenant) -> notification envoyée
+ *   à dcm.z.marketing@gmail.com ET colloqueculturcom@gmail.com (+ chafaaamine9@gmail.com)
  * - Envoi automatique de confirmation + badge (visiteur/exposant/sponsor) ou confirmation de candidature (intervenant)
+ *   au participant, sur l'adresse email qu'il a saisie
  */
 
 // Strict Security Headers
@@ -70,27 +69,26 @@ $isSponsor = ($type === 'sponsor');
 $isSpeaker = in_array($type, ['speaker', 'speakers', 'intervenant', 'intervenants']);
 $isExposant = in_array($type, ['exhibitor', 'exposant', 'exhibiteur']);
 
-// Attribution stricte des adresses administrateurs :
-// - Visiteur -> dcm.z.marketing@gmail.com
-// - Exposant, Sponsor, Intervenant -> colloqueculturcom@gmail.com
-// - Mode Test / Validation -> chafaaamine9@gmail.com reçoit également tous les emails
+// Tous les types d'inscription (visiteur, exposant, sponsor, intervenant)
+// notifient systématiquement les DEUX adresses administrateurs :
+// - dcm.z.marketing@gmail.com
+// - colloqueculturcom@gmail.com
+// + chafaaamine9@gmail.com (supervision)
+// Le participant reçoit en plus sa propre confirmation sur l'email saisi.
 if ($isVisitor) {
-    $primaryAdmin = 'dcm.z.marketing@gmail.com';
     $typeLabel = 'Visiteur';
 } elseif ($isSponsor) {
-    $primaryAdmin = 'colloqueculturcom@gmail.com';
     $typeLabel = 'Sponsor';
 } elseif ($isSpeaker) {
-    $primaryAdmin = 'colloqueculturcom@gmail.com';
     $typeLabel = 'Intervenant';
 } else {
-    $primaryAdmin = 'colloqueculturcom@gmail.com';
     $typeLabel = 'Exposant';
 }
 
-$adminRecipient = $primaryAdmin;
+$primaryAdmin = 'dcm.z.marketing@gmail.com';
 $adminRecipients = array_values(array_unique([
-    $primaryAdmin,
+    'dcm.z.marketing@gmail.com',
+    'colloqueculturcom@gmail.com',
     'chafaaamine9@gmail.com'
 ]));
 

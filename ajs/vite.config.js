@@ -1,5 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import fs from 'node:fs'
+import path from 'node:path'
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -67,6 +69,25 @@ export default defineConfig({
           }
           next();
         });
+      }
+    },
+    {
+      // Vercel n'exécute pas PHP. Si public/api/send_email.php est copié dans
+      // dist/, Vercel le sert comme fichier statique :
+      //   - un POST renvoie 405 Method Not Allowed => aucun email envoyé
+      //   - un GET renvoie le code source => mots de passe SMTP exposés
+      // On supprime donc tout .php du build. Le seul fichier PHP réellement
+      // exécuté est public_html/api/send_email.php, hébergé sur o2switch.
+      name: 'strip-php-from-dist',
+      apply: 'build',
+      closeBundle() {
+        const apiDir = path.resolve(process.cwd(), 'dist/api')
+        if (!fs.existsSync(apiDir)) return
+        for (const file of fs.readdirSync(apiDir)) {
+          if (file.endsWith('.php')) {
+            fs.rmSync(path.join(apiDir, file), { force: true })
+          }
+        }
       }
     }
   ],
