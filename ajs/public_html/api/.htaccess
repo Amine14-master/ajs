@@ -1,0 +1,27 @@
+# Docroot de api.algeriajobsummit.com (o2switch)
+# A uploader dans public_html/api/ avec send_email.php
+
+Options -Indexes
+
+# Le fichier send_email.log contient les adresses email des inscrits :
+# il ne doit jamais etre accessible depuis le web.
+<FilesMatch "\.(log|bak|sql|env|ini|md|txt)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Interdire les fichiers caches / de sauvegarde
+<FilesMatch "^\.">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
