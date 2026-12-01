@@ -22,16 +22,10 @@ export async function sendRegistrationEmail(data) {
     admin_recipients: allAdminRecipients
   };
 
-  const endpoints = [
-    '/api/send_email',
-    '/api/sendemail',
-    '/sendemail.php',
-    '/api/send_email.php',
-    'https://api.algeriajobsummit.com/sendemail.php',
-    'http://api.algeriajobsummit.com/sendemail.php',
-    'https://api.algeriajobsummit.com/send_email.php',
-    'http://api.algeriajobsummit.com/send_email.php'
-  ];
+  // Endpoint unique : public_html/api/send_email.php sur o2switch.
+  // Les anciens doublons (sendemail.php, send_email.php, api/sendemail.php)
+  // ont été supprimés : un seul fichier PHP est exécuté.
+  const endpoints = ['/api/send_email.php'];
 
   let emailSentResult = null;
   let lastError = null;
