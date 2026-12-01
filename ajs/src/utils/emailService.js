@@ -2,6 +2,26 @@ import { ref, push, serverTimestamp } from 'firebase/database';
 import { db } from '../firebase';
 
 /**
+ * Firebase Realtime Database interdit les caractères . # $ / [ ] dans les clés.
+ * La réponse du serveur SMTP contient `admin_details` indexé par adresse email
+ * (ex: "dcm.z.marketing@gmail.com") : sans assainissement, `push` échoue et la
+ * notification n'est jamais archivée dans `email_notifications`.
+ */
+function sanitizeFirebaseValue(value) {
+  if (Array.isArray(value)) {
+    return value.map(sanitizeFirebaseValue);
+  }
+  if (value && typeof value === 'object') {
+    const clean = {};
+    Object.entries(value).forEach(([key, val]) => {
+      clean[String(key).replace(/[.#$/[\]]/g, '_')] = sanitizeFirebaseValue(val);
+    });
+    return clean;
+  }
+  return value;
+}
+
+/**
  * Service centralisé et ultra-robuste d'envoi d'emails pour Algeria Job Summit
  * Quel que soit le type (visiteur, exposant, sponsor, intervenant),
  * les DEUX adresses administrateurs reçoivent la notification :
@@ -87,7 +107,7 @@ export async function sendRegistrationEmail(data) {
       phone: data.phone || null,
       organisation: data.organisation || data.company || data.denomination || null,
       pack: data.pack || null,
-      sentResult: emailSentResult || { success: false, error: lastError?.message },
+      sentResult: sanitizeFirebaseValue(emailSentResult || { success: false, error: lastError?.message }),
       createdAt: serverTimestamp()
     });
   } catch (fbErr) {
