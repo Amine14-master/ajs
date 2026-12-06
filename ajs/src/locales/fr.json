@@ -244,6 +244,8 @@
       }
     },
     "patronage": {
+      "patronage_tag": "Parrainage Officiel",
+      "patronage_title": "Sous le haut patronage de",
       "tag": "Partenaires Officiels",
       "title_1": "Partenaires institutionnels de l’édition 2027",
       "title_2": ""

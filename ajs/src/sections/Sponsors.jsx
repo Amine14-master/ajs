@@ -111,7 +111,7 @@ export default function Sponsors({ limit }) {
             // Strictly exclude institutional partners from sponsors section
             const isPartner = ['crea', 'ahk', 'emploipartner'].some(p => 
               (val.companyName || val.denomination || '').toLowerCase().includes(p) ||
-              val.type === 'partner'
+              ['partner', 'patronage', 'parrainage'].includes(val.type)
             );
             if (val.status === 'approved' && !isPartner) {
               fetchedSponsors.push({ id: childSnapshot.key, ...val });

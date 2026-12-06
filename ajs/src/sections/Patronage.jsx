@@ -1,13 +1,31 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useTranslation } from 'react-i18next';
-import { Handshake, ArrowUpRight, ChevronRight } from 'lucide-react';
+import { Award, Handshake, ArrowUpRight, ChevronRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { sanitizeUrl } from '../utils/sanitizeUrl';
+import { db } from '../firebase';
+import { ref, onValue } from 'firebase/database';
+import { getOptimizedCloudinaryUrl } from '../utils/cloudinary';
 
 gsap.registerPlugin(ScrollTrigger);
+
+const defaultParrainages = [
+  {
+    id: 'mfep',
+    shortName: 'MFEP',
+    name: "Ministère de la Formation et de l'Enseignement Professionnels",
+    arabicName: 'وزارة التكوين والتعليم المهنيين',
+    tag: 'Haut Patronage',
+    logo: 'https://res.cloudinary.com/dbzkhhtwx/image/upload/v1796579833/ajs/parrainage/a6o30pqn8ukutm4flli6.jpg',
+    fallbackLogo: '/assets/images/partenaires/mfep-parrainage.jpg',
+    website: 'https://www.mfep.gov.dz',
+    status: 'approved',
+    order: 1
+  }
+];
 
 const patrons = [
   {
@@ -36,6 +54,40 @@ const patrons = [
 export default function Patronage() {
   const { t } = useTranslation();
   const sectionRef = useRef(null);
+  const [parrainages, setParrainages] = useState(defaultParrainages);
+
+  useEffect(() => {
+    const parrainagesRef = ref(db, 'settings/parrainages');
+    const unsubscribe = onValue(
+      parrainagesRef,
+      (snapshot) => {
+        try {
+          if (snapshot.exists()) {
+            const list = [];
+            snapshot.forEach((child) => {
+              const val = child.val();
+              if (val && (!val.status || val.status === 'approved')) {
+                list.push({ id: child.key, ...val });
+              }
+            });
+            if (list.length > 0) {
+              list.sort((a, b) => (a.order || 999) - (b.order || 999));
+              setParrainages(list);
+              return;
+            }
+          }
+          setParrainages(defaultParrainages);
+        } catch (err) {
+          console.error('Error loading parrainages:', err);
+        }
+      },
+      (err) => {
+        console.error('Parrainages listener error:', err);
+      }
+    );
+
+    return () => unsubscribe();
+  }, []);
 
   useGSAP(() => {
     if (!sectionRef.current) return;
@@ -78,6 +130,106 @@ export default function Patronage() {
       <div className="absolute inset-0 dot-pattern opacity-15 pointer-events-none" />
       
       <div className="container mx-auto px-4 max-w-6xl relative z-10">
+
+        {/* ── HAUT PATRONAGE / PARRAINAGE INSTITUTIONNEL (FROM DB) ── */}
+        {parrainages.length > 0 && (
+          <div className="mb-20">
+            <motion.div
+              initial={{ opacity: 0, y: 24, filter: 'blur(6px)' }}
+              whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+              className="flex flex-col items-center text-center mb-10"
+            >
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full mb-5 backdrop-blur-sm">
+                <Award size={16} className="text-emerald-600" />
+                <span className="text-emerald-700 font-extrabold text-xs sm:text-sm uppercase tracking-wider">
+                  {t('home.patronage.patronage_tag', 'Parrainage Officiel')}
+                </span>
+              </div>
+              <h2 className="text-2xl md:text-4xl font-black text-slate-800 uppercase tracking-wider leading-tight max-w-3xl">
+                {t('home.patronage.patronage_title', 'Sous le haut patronage de')}
+              </h2>
+              <div className="patronage-line h-px bg-gradient-to-r from-transparent via-emerald-400/70 to-transparent mt-6 w-full max-w-md mx-auto" />
+            </motion.div>
+
+            <div className="flex flex-wrap items-center justify-center gap-6">
+              {parrainages.map((item, idx) => {
+                const imgSrc = item.logo
+                  ? getOptimizedCloudinaryUrl(item.logo, { width: 600, quality: 'auto' })
+                  : item.fallbackLogo || '/assets/images/partenaires/mfep-parrainage.jpg';
+
+                const InnerCard = (
+                  <div className="relative w-full h-full rounded-[calc(2rem-1.5px)] bg-gradient-to-b from-white via-white/98 to-emerald-50/35 p-6 sm:p-7 flex flex-col items-center justify-between text-center overflow-hidden shadow-[0_1px_2px_rgba(0,0,0,0.02),inset_0_1px_1px_rgba(255,255,255,1)]">
+                    {/* Top Glowing Institutional Accent Bar */}
+                    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 group-hover:w-2/3 h-1 rounded-b-full bg-gradient-to-r from-emerald-600 via-amber-500 to-red-600 transition-all duration-500 opacity-75 group-hover:opacity-100" />
+
+                    <div className="relative z-10 w-full flex items-center justify-between gap-2 mb-2">
+                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-700">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />
+                        <span className="text-[11px] font-extrabold uppercase tracking-wider">
+                          {item.tag || 'Haut Patronage'}
+                        </span>
+                      </div>
+                      {item.website && (
+                        <div className="w-8 h-8 rounded-full bg-slate-100/90 group-hover:bg-emerald-600 text-slate-400 group-hover:text-white border border-slate-200/70 group-hover:border-emerald-600 flex items-center justify-center transition-all duration-300 shadow-xs group-hover:scale-110">
+                          <ArrowUpRight size={15} />
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Prominent Emblem */}
+                    <div className="relative z-10 flex-1 w-full min-h-[135px] sm:min-h-[155px] flex items-center justify-center py-2 px-4">
+                      <img
+                        loading="lazy"
+                        src={imgSrc}
+                        alt={item.name}
+                        onError={(e) => {
+                          if (item.fallbackLogo && e.currentTarget.src !== item.fallbackLogo) {
+                            e.currentTarget.src = item.fallbackLogo;
+                          }
+                        }}
+                        className="max-h-32 sm:max-h-36 md:max-h-40 w-auto max-w-[90%] object-contain filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.06)] group-hover:scale-105 transition-transform duration-500 ease-out"
+                      />
+                    </div>
+
+                    <div className="relative z-10 w-full pt-3 border-t border-slate-100 flex flex-col items-center gap-1">
+                      {item.arabicName && (
+                        <span className="font-bold text-sm sm:text-base text-slate-800" dir="rtl">
+                          {item.arabicName}
+                        </span>
+                      )}
+                      <span className="font-extrabold text-xs sm:text-sm text-slate-600 group-hover:text-emerald-700 transition-colors leading-snug">
+                        {item.name}
+                      </span>
+                    </div>
+                  </div>
+                );
+
+                return (
+                  <div key={item.id || idx} className="patron-logo w-full max-w-md group relative cursor-pointer">
+                    <div className="absolute -inset-1 rounded-[2.2rem] bg-gradient-to-r from-emerald-500/20 via-amber-400/20 to-red-500/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10 pointer-events-none" />
+                    <div className="w-full p-[1.5px] rounded-[2rem] bg-gradient-to-b from-emerald-200/80 via-slate-200 to-amber-200/70 group-hover:from-emerald-500 group-hover:via-amber-500 group-hover:to-red-500 transition-all duration-500 shadow-[0_8px_30px_-6px_rgba(16,185,129,0.12)] group-hover:shadow-[0_22px_45px_-10px_rgba(16,185,129,0.22)] group-hover:-translate-y-1.5">
+                      {item.website ? (
+                        <a
+                          href={sanitizeUrl(item.website)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="block w-full h-full"
+                          title={item.name}
+                        >
+                          {InnerCard}
+                        </a>
+                      ) : (
+                        InnerCard
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
         
         <motion.div 
           initial={{ opacity: 0, y: 30, filter: 'blur(6px)' }}

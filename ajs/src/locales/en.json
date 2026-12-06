@@ -244,6 +244,8 @@
       }
     },
     "patronage": {
+      "patronage_tag": "Official Patronage",
+      "patronage_title": "Under the High Patronage of",
       "tag": "Official Partners",
       "title_1": "Institutional Partners for the 2027 Edition",
       "title_2": ""
