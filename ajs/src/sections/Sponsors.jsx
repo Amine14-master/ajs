@@ -19,7 +19,15 @@ const tierConfig = {
     dotColor: 'bg-indigo-500',
     glow: 'from-indigo-500/25 via-purple-400/20 to-pink-500/25',
     hoverBorder: 'group-hover:from-indigo-500 group-hover:via-purple-400 group-hover:to-pink-500',
-    accentText: 'text-indigo-600'
+    accentText: 'text-indigo-600',
+    cardBg: 'from-white via-white/98 to-indigo-50/70',
+    shellBorder: 'from-indigo-200/90 via-slate-100 to-indigo-200/60',
+    arrowHover: 'group-hover:bg-indigo-600 group-hover:border-indigo-600',
+    textHover: 'group-hover:text-indigo-600',
+    shellShadow: 'group-hover:shadow-[0_20px_45px_-10px_rgba(99,102,241,0.28)]',
+    logoHover: 'group-hover:drop-shadow-[0_8px_20px_rgba(99,102,241,0.2)]',
+    fallbackBg: 'bg-indigo-50 text-indigo-600',
+    metallic: false
   },
   Gold: { 
     label: 'Sponsor Gold',
@@ -28,16 +36,32 @@ const tierConfig = {
     dotColor: 'bg-amber-500',
     glow: 'from-amber-500/25 via-yellow-400/20 to-orange-500/25',
     hoverBorder: 'group-hover:from-amber-500 group-hover:via-yellow-400 group-hover:to-orange-500',
-    accentText: 'text-amber-600'
+    accentText: 'text-amber-600',
+    cardBg: 'from-white via-white/98 to-amber-50/70',
+    shellBorder: 'from-amber-200/90 via-slate-100 to-amber-200/60',
+    arrowHover: 'group-hover:bg-amber-600 group-hover:border-amber-600',
+    textHover: 'group-hover:text-amber-600',
+    shellShadow: 'group-hover:shadow-[0_20px_45px_-10px_rgba(245,158,11,0.25)]',
+    logoHover: 'group-hover:drop-shadow-[0_8px_20px_rgba(245,158,11,0.2)]',
+    fallbackBg: 'bg-amber-50 text-amber-600',
+    metallic: false
   },
   Silver: { 
     label: 'Sponsor Silver',
-    gradient: 'from-slate-400 via-gray-400 to-slate-500', 
-    badgeBg: 'bg-slate-100 text-slate-700 border-slate-200/80',
+    gradient: 'from-slate-300 via-white to-slate-400', 
+    badgeBg: 'bg-gradient-to-r from-slate-100 via-white to-slate-200 text-slate-700 border-slate-300/80',
     dotColor: 'bg-slate-400',
-    glow: 'from-slate-400/25 via-gray-300/20 to-slate-500/25',
-    hoverBorder: 'group-hover:from-slate-400 group-hover:via-gray-400 group-hover:to-slate-600',
-    accentText: 'text-slate-600'
+    glow: 'from-slate-400/30 via-slate-200/25 to-slate-500/30',
+    hoverBorder: 'group-hover:from-slate-400 group-hover:via-slate-200 group-hover:to-slate-500',
+    accentText: 'text-slate-600',
+    cardBg: 'from-white via-slate-50 to-slate-100/90',
+    shellBorder: 'from-slate-300 via-white to-slate-400/70',
+    arrowHover: 'group-hover:bg-slate-700 group-hover:border-slate-700',
+    textHover: 'group-hover:text-slate-700',
+    shellShadow: 'group-hover:shadow-[0_20px_45px_-10px_rgba(71,85,105,0.3)]',
+    logoHover: 'group-hover:drop-shadow-[0_8px_20px_rgba(100,116,139,0.25)]',
+    fallbackBg: 'bg-slate-100 text-slate-600',
+    metallic: true
   }
 };
 
@@ -55,8 +79,7 @@ const cardVariants = {
     }
   })
 };
-
-function SponsorLogo({ sponsor }) {
+function SponsorLogo({ sponsor, tier = tierConfig.Gold }) {
   const [imgFailed, setImgFailed] = useState(false);
   const name = sponsor.denomination || sponsor.companyName;
   const rawLogo = sponsor.logo || sponsor.logo_url;
@@ -73,10 +96,10 @@ function SponsorLogo({ sponsor }) {
 
     return (
       <div className="flex flex-col items-center justify-center p-3 text-center w-full h-full">
-        <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center font-black text-base mb-2 shadow-xs">
+        <div className={`w-12 h-12 rounded-2xl flex items-center justify-center font-black text-base mb-2 shadow-xs ${tier.fallbackBg}`}>
           {initials || <Building2 size={22} />}
         </div>
-        <span className="font-extrabold text-slate-800 text-center text-xs sm:text-sm line-clamp-2 leading-tight group-hover:text-amber-600 transition-colors duration-300">
+        <span className={`font-extrabold text-slate-800 text-center text-xs sm:text-sm line-clamp-2 leading-tight transition-colors duration-300 ${tier.textHover}`}>
           {name}
         </span>
       </div>
@@ -89,7 +112,7 @@ function SponsorLogo({ sponsor }) {
         loading="lazy"
         src={logoUrl}
         alt={name}
-        className="max-h-20 sm:max-h-24 md:max-h-28 w-auto max-w-[88%] object-contain filter drop-shadow-[0_2px_8px_rgba(0,0,0,0.04)] group-hover:scale-110 group-hover:drop-shadow-[0_8px_20px_rgba(245,158,11,0.2)] transition-all duration-500 ease-out"
+        className={`max-h-20 sm:max-h-24 md:max-h-28 w-auto max-w-[88%] object-contain filter drop-shadow-[0_2px_8px_rgba(0,0,0,0.04)] group-hover:scale-110 transition-all duration-500 ease-out ${tier.logoHover}`}
         onError={() => setImgFailed(true)}
       />
     </div>
@@ -171,23 +194,29 @@ export default function Sponsors({ limit }) {
 
         {displayedSponsors.length > 0 ? (
           /* Staggered sponsor cards in 4-column responsive grid */
-          <motion.div 
+          <div
             className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 lg:gap-7 max-w-7xl mx-auto relative z-10"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-40px" }}
           >
             {displayedSponsors.map((sponsor, idx) => {
               const tier = tierConfig[sponsor.tier] || tierConfig.Gold;
               const name = sponsor.denomination || sponsor.companyName;
               const CardContent = (
-                <div className="relative w-full h-full rounded-[calc(2rem-1.5px)] bg-gradient-to-b from-white via-white/98 to-slate-50/90 p-4 sm:p-5 flex flex-col justify-between overflow-hidden shadow-[0_1px_2px_rgba(0,0,0,0.02),inset_0_1px_1px_rgba(255,255,255,1)]">
+                <div className={`relative w-full h-full rounded-[calc(2rem-1.5px)] bg-gradient-to-b ${tier.cardBg} p-4 sm:p-5 flex flex-col justify-between overflow-hidden shadow-[0_1px_2px_rgba(0,0,0,0.02),inset_0_1px_1px_rgba(255,255,255,1)]`}>
                   {/* Top Glowing Neon Accent Bar */}
-                  <div className={`absolute top-0 left-1/2 -translate-x-1/2 w-12 group-hover:w-3/5 h-1 rounded-b-full bg-gradient-to-r ${tier.gradient} transition-all duration-500 opacity-60 group-hover:opacity-100 shadow-xs shadow-amber-500/40`} />
+                  <div className={`absolute top-0 left-1/2 -translate-x-1/2 w-12 group-hover:w-3/5 h-1 rounded-b-full bg-gradient-to-r ${tier.gradient} transition-all duration-500 opacity-60 group-hover:opacity-100 shadow-xs`} />
 
                   {/* Glossy top lighting reflection */}
                   <div className="absolute top-0 inset-x-0 h-20 bg-gradient-to-b from-white/90 via-white/30 to-transparent pointer-events-none" />
                   <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+
+                  {/* Silver: brushed-metal sheen sweeping across the card */}
+                  {tier.metallic && (
+                    <>
+                      <div className="absolute inset-0 bg-[linear-gradient(115deg,transparent_20%,rgba(255,255,255,0.9)_38%,rgba(203,213,225,0.35)_50%,rgba(255,255,255,0.9)_62%,transparent_80%)] opacity-70 -translate-x-4 group-hover:translate-x-4 transition-transform duration-[1200ms] ease-out pointer-events-none" />
+                      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.85),transparent_62%)] pointer-events-none" />
+                      <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-slate-200/40 to-transparent pointer-events-none" />
+                    </>
+                  )}
 
                   {/* Top Bar: Tier Badge + Arrow */}
                   <div className="relative z-10 w-full flex items-center justify-between gap-2">
@@ -198,22 +227,22 @@ export default function Sponsors({ limit }) {
                       </span>
                     </div>
 
-                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-100/90 group-hover:bg-amber-600 text-slate-400 group-hover:text-white border border-slate-200/70 group-hover:border-amber-600 flex items-center justify-center transition-all duration-300 shadow-xs group-hover:scale-110">
+                    <div className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-100/90 text-slate-400 group-hover:text-white border border-slate-200/70 flex items-center justify-center transition-all duration-300 shadow-xs group-hover:scale-110 ${tier.arrowHover}`}>
                       <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
                     </div>
                   </div>
 
                   {/* Middle: Prominent Logo Centerpiece */}
                   <div className="relative z-10 flex-1 w-full min-h-[96px] sm:min-h-[105px] md:min-h-[115px] flex items-center justify-center py-2 px-3 my-1">
-                    <SponsorLogo sponsor={sponsor} />
+                    <SponsorLogo sponsor={sponsor} tier={tier} />
                   </div>
 
                   {/* Bottom Bar: Brand Name & Action */}
                   <div className="relative z-10 w-full pt-2.5 border-t border-slate-100/90 flex items-center justify-between gap-2">
-                    <span className="font-extrabold text-xs sm:text-sm text-slate-800 tracking-tight truncate group-hover:text-amber-600 transition-colors duration-300">
+                    <span className={`font-extrabold text-xs sm:text-sm text-slate-800 tracking-tight truncate transition-colors duration-300 ${tier.textHover}`}>
                       {name}
                     </span>
-                    <span className="text-[11px] font-bold text-slate-400 group-hover:text-amber-600 flex items-center gap-0.5 shrink-0 transition-colors duration-300">
+                    <span className={`text-[11px] font-bold text-slate-400 flex items-center gap-0.5 shrink-0 transition-colors duration-300 ${tier.textHover}`}>
                       Visiter <ChevronRight size={13} className="group-hover:translate-x-0.5 transition-transform duration-300" />
                     </span>
                   </div>
@@ -224,14 +253,17 @@ export default function Sponsors({ limit }) {
                 <motion.div 
                   key={sponsor.id || idx} 
                   custom={idx} 
-                  variants={cardVariants} 
+                  variants={cardVariants}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, margin: "-40px" }}
                   className="w-[calc(50%-0.5rem)] sm:w-[calc(50%-0.75rem)] md:w-[calc(33.333%-1rem)] lg:w-[calc(25%-1.35rem)] h-48 sm:h-52 md:h-56 group relative cursor-pointer"
                 >
                   {/* Backlight Ambient Glow */}
                   <div className={`absolute -inset-1 rounded-[2.2rem] bg-gradient-to-r ${tier.glow} blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10 pointer-events-none`} />
 
                   {/* Outer Double-Border Shell */}
-                  <div className={`h-full w-full p-[1.5px] rounded-[2rem] bg-gradient-to-b from-slate-200/90 via-slate-100 to-slate-200/60 ${tier.hoverBorder} transition-all duration-500 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.06)] group-hover:shadow-[0_20px_45px_-10px_rgba(245,158,11,0.25)] group-hover:-translate-y-2`}>
+                  <div className={`h-full w-full p-[1.5px] rounded-[2rem] bg-gradient-to-b ${tier.shellBorder} ${tier.hoverBorder} transition-all duration-500 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.06)] ${tier.shellShadow} group-hover:-translate-y-2`}>
                     {sponsor.website ? (
                       <a 
                         href={sanitizeUrl(sponsor.website)} 
@@ -255,7 +287,7 @@ export default function Sponsors({ limit }) {
                 </motion.div>
               );
             })}
-          </motion.div>
+          </div>
         ) : (
           /* Prestigious CTA & Announcement banner when sponsors are being finalized */
           <motion.div 
