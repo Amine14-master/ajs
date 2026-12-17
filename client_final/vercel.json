@@ -1,0 +1,63 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/send_email.php",
+      "destination": "/api/send_email"
+    },
+    {
+      "source": "/api/sendemail.php",
+      "destination": "/api/send_email"
+    },
+    {
+      "source": "/api/sendemail",
+      "destination": "/api/send_email"
+    },
+    {
+      "source": "/send_email.php",
+      "destination": "/api/send_email"
+    },
+    {
+      "source": "/sendemail.php",
+      "destination": "/api/send_email"
+    },
+    {
+      "source": "/((?!api/|send_email|sendemail).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.firebasedatabase.app https://*.firebaseio.com https://*.firebase.com https://*.firebaseapp.com https://*.googleapis.com https://*.googletagmanager.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.google.com https://*.gstatic.com https://va.vercel-scripts.com https://vercel.live https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https: https://www.facebook.com https://connect.facebook.net; connect-src 'self' https: wss: http://api.algeriajobsummit.com https://www.facebook.com https://connect.facebook.net; frame-src 'self' https://www.google.com https://maps.google.com https://*.firebaseapp.com https://*.firebase.com; object-src 'none'; base-uri 'self';"
+        }
+      ]
+    }
+  ]
+}

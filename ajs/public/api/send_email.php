@@ -215,6 +215,61 @@ foreach ($phpmailer_paths as $p) {
 /**
  * Client SMTP natif par sockets SSL directes (sans dépendance externe)
  */
+/**
+ * Encode un sujet en encoded-words RFC 2047 en repliant les lignes.
+ * Aucune ligne d'en-tete ne doit depasser 998 octets.
+ */
+function ajs_encode_subject_header($subject, $chunkSize = 45) {
+    $encoded = [];
+    foreach (str_split(base64_encode($subject), $chunkSize) as $part) {
+        $encoded[] = '=?UTF-8?B?' . $part . '?=';
+    }
+    return implode("\r\n ", $encoded);
+}
+
+/**
+ * Filet de securite: replie toute ligne depassant $limit octets.
+ * Exim rejette les messages contenant des lignes > 2048 octets
+ * ("message has lines too long for transport").
+ * RFC 5322 impose 998 octets max par ligne.
+ */
+function ajs_wrap_long_lines($text, $limit = 998) {
+    $lines = preg_split('/\r\n|\n|\r/', $text);
+    $out = [];
+    foreach ($lines as $line) {
+        while (strlen($line) > $limit) {
+            $out[] = substr($line, 0, $limit);
+            $line = substr($line, $limit);
+        }
+        $out[] = $line;
+    }
+    return implode("\r\n", $out);
+}
+
+/**
+ * Enveloppe le contenu HTML pour qu'aucune ligne ne depasse $limit octets.
+ * Tente de couper sur un espace ou '>' si possible pour ne pas casser les balises.
+ */
+function ajs_wrap_html($html, $limit = 998) {
+    $lines = preg_split('/\r\n|\n|\r/', $html);
+    $out = [];
+    foreach ($lines as $line) {
+        while (strlen($line) > $limit) {
+            $cut = $limit;
+            // Try to cut at the last space or '>' before the limit
+            $spacePos = strrpos(substr($line, 0, $limit), ' ');
+            $gtPos = strrpos(substr($line, 0, $limit), '>');
+            $best = max($spacePos !== false ? $spacePos : 0, $gtPos !== false ? $gtPos : 0);
+            if ($best > $limit * 0.6) {
+                $cut = $best + 1;
+            }
+            $out[] = substr($line, 0, $cut);
+            $line = substr($line, $cut);
+        }
+        $out[] = $line;
+    }
+    return implode("\r\n", $out);
+}
 function ajs_socket_smtp_send($host, $port, $user, $pass, $fromEmail, $fromName, $toEmail, $subject, $htmlContent, $fileData = null, $filename = 'badge.png', &$errorMsg = '') {
     $timeout = 8;
     $context = stream_context_create([
@@ -303,7 +358,7 @@ function ajs_socket_smtp_send($host, $port, $user, $pass, $fromEmail, $fromName,
         return false;
     }
     
-    $encodedSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
+    $encodedSubject = ajs_encode_subject_header($subject);
     $headers = "From: $fromName <$fromEmail>\r\n";
     $headers .= "To: <$toEmail>\r\n";
     $headers .= "Subject: $encodedSubject\r\n";
@@ -316,22 +371,23 @@ function ajs_socket_smtp_send($host, $port, $user, $pass, $fromEmail, $fromName,
         
         $body = "--$boundary\r\n";
         $body .= "Content-Type: text/html; charset=UTF-8\r\n";
-        $body .= "Content-Transfer-Encoding: 8bit\r\n\r\n";
-        $body .= $htmlContent . "\r\n\r\n";
+        $body .= "Content-Transfer-Encoding: base64\r\n\r\n";
+        $body .= chunk_split(base64_encode($htmlContent), 76, "\r\n") . "\r\n";
         
         $body .= "--$boundary\r\n";
         $body .= "Content-Type: image/png; name=\"$filename\"\r\n";
         $body .= "Content-Transfer-Encoding: base64\r\n";
         $body .= "Content-Disposition: attachment; filename=\"$filename\"\r\n\r\n";
-        $body .= chunk_split(base64_encode($fileData)) . "\r\n";
+        $body .= chunk_split(base64_encode($fileData), 76, "\r\n") . "\r\n";
         $body .= "--$boundary--\r\n";
     } else {
         $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
-        $headers .= "Content-Transfer-Encoding: 8bit\r\n\r\n";
-        $body = $htmlContent . "\r\n";
+        $headers .= "Content-Transfer-Encoding: base64\r\n\r\n";
+        $body = chunk_split(base64_encode($htmlContent), 76, "\r\n") . "\r\n";
     }
     
-    fputs($socket, $headers . $body . "\r\n.\r\n");
+    $fullMessage = ajs_wrap_long_lines($headers . $body);
+    fputs($socket, $fullMessage . "\r\n.\r\n");
     $dataRes = $readResponse();
     if (substr($dataRes, 0, 3) != '250') {
         $errorMsg = "Envoi DATA échoué: " . trim($dataRes);
@@ -402,6 +458,7 @@ function send_ajs_mail($toEmail, $subject, $htmlContent, $fileData = null, $file
             $mail->addAddress($toEmail);
             $mail->isHTML(true);
             $mail->Subject = $subject;
+            $mail->Encoding = 'base64';
             $mail->Body = $htmlContent;
             if ($fileData) {
                 $mail->addStringAttachment($fileData, $filename, 'base64', 'image/png');
@@ -427,22 +484,24 @@ function send_ajs_mail($toEmail, $subject, $htmlContent, $fileData = null, $file
     // 3. Fallback avec PHP standard mail()
     // Sur o2switch, mail() s'exécute directement via le sendmail local (/usr/sbin/sendmail)
     if (!$sent) {
-        $encodedSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
+        $encodedSubject = ajs_encode_subject_header($subject);
 
         if (!$fileData) {
             $headers = "From: $fromName <$fromEmail>\r\n";
             $headers .= "Reply-To: $fromEmail\r\n";
             $headers .= "MIME-Version: 1.0\r\n";
             $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
+            $headers .= "Content-Transfer-Encoding: base64\r\n";
             $headers .= "X-Mailer: PHP/" . phpversion() . "\r\n";
 
-            $sent = (bool)@mail($toEmail, $encodedSubject, $htmlContent, $headers, "-f $fromEmail");
+            $encodedBody = chunk_split(base64_encode($htmlContent), 76, "\r\n");
+            $sent = (bool)@mail($toEmail, $encodedSubject, $encodedBody, $headers, "-f $fromEmail");
             if (!$sent) {
                 $lastErr = error_get_last();
                 if ($lastErr && !empty($lastErr['message'])) {
                     $errors[] = 'mail() -f failed: ' . $lastErr['message'];
                 }
-                $sent = (bool)@mail($toEmail, $encodedSubject, $htmlContent, $headers);
+                $sent = (bool)@mail($toEmail, $encodedSubject, $encodedBody, $headers);
                 if (!$sent) {
                     $lastErr2 = error_get_last();
                     $errors[] = 'mail() standard failed: ' . ($lastErr2['message'] ?? 'local MTA rejection');
@@ -458,14 +517,14 @@ function send_ajs_mail($toEmail, $subject, $htmlContent, $fileData = null, $file
 
             $message = "--$boundary\r\n";
             $message .= "Content-Type: text/html; charset=UTF-8\r\n";
-            $message .= "Content-Transfer-Encoding: 8bit\r\n\r\n";
-            $message .= $htmlContent . "\r\n\r\n";
+            $message .= "Content-Transfer-Encoding: base64\r\n\r\n";
+            $message .= chunk_split(base64_encode($htmlContent), 76, "\r\n") . "\r\n";
 
             $message .= "--$boundary\r\n";
             $message .= "Content-Type: image/png; name=\"$filename\"\r\n";
             $message .= "Content-Transfer-Encoding: base64\r\n";
             $message .= "Content-Disposition: attachment; filename=\"$filename\"\r\n\r\n";
-            $message .= chunk_split(base64_encode($fileData)) . "\r\n";
+            $message .= chunk_split(base64_encode($fileData), 76, "\r\n") . "\r\n";
             $message .= "--$boundary--\r\n";
 
             $sent = (bool)@mail($toEmail, $encodedSubject, $message, $headers, "-f $fromEmail");
@@ -503,41 +562,41 @@ if ($isSpeaker) {
     $typeBadgeColor = '#6d28d9';
 
     $rowsHtml = "";
-    $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; width: 35%; border-bottom: 1px solid #f1f5f9;'>ID Candidature</td><td style='padding: 10px 14px; color: #0f172a; font-family: monospace; font-weight: bold; border-bottom: 1px solid #f1f5f9;'>$id</td></tr>";
-    $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Catégorie</td><td style='padding: 10px 14px; color: #6d28d9; font-weight: bold; border-bottom: 1px solid #f1f5f9;'>Intervenant / Speaker</td></tr>";
-    $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Nom & Prénom</td><td style='padding: 10px 14px; color: #0f172a; font-weight: 700; border-bottom: 1px solid #f1f5f9;'>$nom $prenom</td></tr>";
+    $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; width: 35%; border-bottom: 1px solid #f1f5f9;'>ID Candidature</td><td style='padding: 10px 14px; color: #0f172a; font-family: monospace; font-weight: bold; border-bottom: 1px solid #f1f5f9;'>$id</td></tr>\n";
+    $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Catégorie</td><td style='padding: 10px 14px; color: #6d28d9; font-weight: bold; border-bottom: 1px solid #f1f5f9;'>Intervenant / Speaker</td></tr>\n";
+    $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Nom & Prénom</td><td style='padding: 10px 14px; color: #0f172a; font-weight: 700; border-bottom: 1px solid #f1f5f9;'>$nom $prenom</td></tr>\n";
     if (!empty($userEmail)) {
-        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Email Professionnel</td><td style='padding: 10px 14px; color: #0284c7; border-bottom: 1px solid #f1f5f9;'><a href='mailto:$userEmail' style='color: #0284c7; text-decoration: none;'>$userEmail</a></td></tr>";
+        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Email Professionnel</td><td style='padding: 10px 14px; color: #0284c7; border-bottom: 1px solid #f1f5f9;'><a href='mailto:$userEmail' style='color: #0284c7; text-decoration: none;'>$userEmail</a></td></tr>\n";
     }
     if (!empty($phone)) {
-        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Téléphone</td><td style='padding: 10px 14px; color: #0f172a; border-bottom: 1px solid #f1f5f9;'><a href='tel:$phone' style='color: #0f172a; text-decoration: none;'>$phone</a></td></tr>";
+        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Téléphone</td><td style='padding: 10px 14px; color: #0f172a; border-bottom: 1px solid #f1f5f9;'><a href='tel:$phone' style='color: #0f172a; text-decoration: none;'>$phone</a></td></tr>\n";
     }
     if (!empty($organisation)) {
-        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Organisation / Entreprise</td><td style='padding: 10px 14px; color: #0f172a; font-weight: 700; border-bottom: 1px solid #f1f5f9;'>$organisation</td></tr>";
+        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Organisation / Entreprise</td><td style='padding: 10px 14px; color: #0f172a; font-weight: 700; border-bottom: 1px solid #f1f5f9;'>$organisation</td></tr>\n";
     }
     if (!empty($poste)) {
-        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Poste / Fonction</td><td style='padding: 10px 14px; color: #0f172a; border-bottom: 1px solid #f1f5f9;'>$poste</td></tr>";
+        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Poste / Fonction</td><td style='padding: 10px 14px; color: #0f172a; border-bottom: 1px solid #f1f5f9;'>$poste</td></tr>\n";
     }
     if (!empty($format)) {
-        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Format Souhaité</td><td style='padding: 10px 14px; border-bottom: 1px solid #f1f5f9;'><span style='background: #ede9fe; color: #6d28d9; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: bold;'>$format</span></td></tr>";
+        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Format Souhaité</td><td style='padding: 10px 14px; border-bottom: 1px solid #f1f5f9;'><span style='background: #ede9fe; color: #6d28d9; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: bold;'>$format</span></td></tr>\n";
     }
     if (!empty($thematique)) {
-        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Thématique</td><td style='padding: 10px 14px; border-bottom: 1px solid #f1f5f9;'><span style='background: #e0f2fe; color: #0369a1; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: bold;'>$thematique</span></td></tr>";
+        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Thématique</td><td style='padding: 10px 14px; border-bottom: 1px solid #f1f5f9;'><span style='background: #e0f2fe; color: #0369a1; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: bold;'>$thematique</span></td></tr>\n";
     }
     if (!empty($titre)) {
-        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Titre de l'Intervention</td><td style='padding: 10px 14px; color: #0f172a; font-weight: 700; border-bottom: 1px solid #f1f5f9;'>$titre</td></tr>";
+        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Titre de l'Intervention</td><td style='padding: 10px 14px; color: #0f172a; font-weight: 700; border-bottom: 1px solid #f1f5f9;'>$titre</td></tr>\n";
     }
     if (!empty($description)) {
-        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Description</td><td style='padding: 10px 14px; color: #334155; background: #f8fafc; border-bottom: 1px solid #f1f5f9; line-height: 1.5;'>$description</td></tr>";
+        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Description</td><td style='padding: 10px 14px; color: #334155; background: #f8fafc; border-bottom: 1px solid #f1f5f9; line-height: 1.5;'>$description</td></tr>\n";
     }
     if (!empty($biographie)) {
-        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Courte Biographie</td><td style='padding: 10px 14px; color: #334155; background: #f8fafc; border-bottom: 1px solid #f1f5f9; line-height: 1.5;'>$biographie</td></tr>";
+        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Courte Biographie</td><td style='padding: 10px 14px; color: #334155; background: #f8fafc; border-bottom: 1px solid #f1f5f9; line-height: 1.5;'>$biographie</td></tr>\n";
     }
     if (!empty($linkedin)) {
-        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Profil LinkedIn</td><td style='padding: 10px 14px; border-bottom: 1px solid #f1f5f9;'><a href='$linkedin' target='_blank' style='color: #0284c7; font-weight: bold;'>$linkedin</a></td></tr>";
+        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Profil LinkedIn</td><td style='padding: 10px 14px; border-bottom: 1px solid #f1f5f9;'><a href='$linkedin' target='_blank' style='color: #0284c7; font-weight: bold;'>$linkedin</a></td></tr>\n";
     }
-    $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Source</td><td style='padding: 10px 14px; color: #64748b; border-bottom: 1px solid #f1f5f9;'>$source</td></tr>";
-    $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569;'>Date & Heure</td><td style='padding: 10px 14px; color: #64748b;'>$dateInscription</td></tr>";
+    $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Source</td><td style='padding: 10px 14px; color: #64748b; border-bottom: 1px solid #f1f5f9;'>$source</td></tr>\n";
+    $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569;'>Date & Heure</td><td style='padding: 10px 14px; color: #64748b;'>$dateInscription</td></tr>\n";
 
     $userSubject = "Confirmation de votre candidature Speaker - Algeria Job Summit 2027";
     $userHtmlBody = "
@@ -582,53 +641,53 @@ if ($isSpeaker) {
     $typeBadgeColor = $isVisitor ? '#c2410c' : ($isSponsor ? '#b45309' : '#047857');
 
     $rowsHtml = "";
-    $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; width: 35%; border-bottom: 1px solid #f1f5f9;'>ID Inscription</td><td style='padding: 10px 14px; color: #0f172a; font-family: monospace; font-weight: bold; border-bottom: 1px solid #f1f5f9;'>$id</td></tr>";
-    $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Catégorie</td><td style='padding: 10px 14px; color: #0f172a; font-weight: bold; border-bottom: 1px solid #f1f5f9;'>$typeLabel</td></tr>";
+    $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; width: 35%; border-bottom: 1px solid #f1f5f9;'>ID Inscription</td><td style='padding: 10px 14px; color: #0f172a; font-family: monospace; font-weight: bold; border-bottom: 1px solid #f1f5f9;'>$id</td></tr>\n";
+    $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Catégorie</td><td style='padding: 10px 14px; color: #0f172a; font-weight: bold; border-bottom: 1px solid #f1f5f9;'>$typeLabel</td></tr>\n";
 
     if (!empty($company)) {
-        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Entreprise / Organisme</td><td style='padding: 10px 14px; color: #0f172a; font-weight: 700; border-bottom: 1px solid #f1f5f9;'>$company</td></tr>";
+        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Entreprise / Organisme</td><td style='padding: 10px 14px; color: #0f172a; font-weight: 700; border-bottom: 1px solid #f1f5f9;'>$company</td></tr>\n";
     }
     if (!empty($pack)) {
-        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Formule / Pack</td><td style='padding: 10px 14px; color: #0f172a; font-weight: 700; border-bottom: 1px solid #f1f5f9;'><span style='background: #e0f2fe; color: #0369a1; padding: 4px 10px; border-radius: 6px; font-size: 13px;'>$pack</span></td></tr>";
+        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Formule / Pack</td><td style='padding: 10px 14px; color: #0f172a; font-weight: 700; border-bottom: 1px solid #f1f5f9;'><span style='background: #e0f2fe; color: #0369a1; padding: 4px 10px; border-radius: 6px; font-size: 13px;'>$pack</span></td></tr>\n";
     }
 
-    $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Nom & Prénom</td><td style='padding: 10px 14px; color: #0f172a; border-bottom: 1px solid #f1f5f9;'><strong>$nom</strong> $prenom</td></tr>";
+    $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Nom & Prénom</td><td style='padding: 10px 14px; color: #0f172a; border-bottom: 1px solid #f1f5f9;'><strong>$nom</strong> $prenom</td></tr>\n";
 
     if (!empty($fonction)) {
-        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Fonction / Poste</td><td style='padding: 10px 14px; color: #0f172a; border-bottom: 1px solid #f1f5f9;'>$fonction</td></tr>";
+        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Fonction / Poste</td><td style='padding: 10px 14px; color: #0f172a; border-bottom: 1px solid #f1f5f9;'>$fonction</td></tr>\n";
     }
     if (!empty($userEmail)) {
-        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Email</td><td style='padding: 10px 14px; color: #0284c7; border-bottom: 1px solid #f1f5f9;'><a href='mailto:$userEmail' style='color: #0284c7; text-decoration: none;'>$userEmail</a></td></tr>";
+        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Email</td><td style='padding: 10px 14px; color: #0284c7; border-bottom: 1px solid #f1f5f9;'><a href='mailto:$userEmail' style='color: #0284c7; text-decoration: none;'>$userEmail</a></td></tr>\n";
     }
     if (!empty($phone)) {
-        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Téléphone Principal</td><td style='padding: 10px 14px; color: #0f172a; border-bottom: 1px solid #f1f5f9;'><a href='tel:$phone' style='color: #0f172a; text-decoration: none;'>$phone</a></td></tr>";
+        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Téléphone Principal</td><td style='padding: 10px 14px; color: #0f172a; border-bottom: 1px solid #f1f5f9;'><a href='tel:$phone' style='color: #0f172a; text-decoration: none;'>$phone</a></td></tr>\n";
     }
     if (!empty($phone2)) {
-        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Téléphone Secondaire</td><td style='padding: 10px 14px; color: #0f172a; border-bottom: 1px solid #f1f5f9;'>$phone2</td></tr>";
+        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Téléphone Secondaire</td><td style='padding: 10px 14px; color: #0f172a; border-bottom: 1px solid #f1f5f9;'>$phone2</td></tr>\n";
     }
     if (!empty($fix)) {
-        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Ligne Fixe</td><td style='padding: 10px 14px; color: #0f172a; border-bottom: 1px solid #f1f5f9;'>$fix</td></tr>";
+        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Ligne Fixe</td><td style='padding: 10px 14px; color: #0f172a; border-bottom: 1px solid #f1f5f9;'>$fix</td></tr>\n";
     }
     if (!empty($fax)) {
-        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Fax</td><td style='padding: 10px 14px; color: #0f172a; border-bottom: 1px solid #f1f5f9;'>$fax</td></tr>";
+        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Fax</td><td style='padding: 10px 14px; color: #0f172a; border-bottom: 1px solid #f1f5f9;'>$fax</td></tr>\n";
     }
     if (!empty($wilaya)) {
-        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Wilaya</td><td style='padding: 10px 14px; color: #0f172a; border-bottom: 1px solid #f1f5f9;'>$wilaya</td></tr>";
+        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Wilaya</td><td style='padding: 10px 14px; color: #0f172a; border-bottom: 1px solid #f1f5f9;'>$wilaya</td></tr>\n";
     }
     if (!empty($address)) {
-        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Adresse</td><td style='padding: 10px 14px; color: #0f172a; border-bottom: 1px solid #f1f5f9;'>$address</td></tr>";
+        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Adresse</td><td style='padding: 10px 14px; color: #0f172a; border-bottom: 1px solid #f1f5f9;'>$address</td></tr>\n";
     }
     if (!empty($sector)) {
-        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Secteur d'Activité</td><td style='padding: 10px 14px; color: #0f172a; border-bottom: 1px solid #f1f5f9;'>$sector</td></tr>";
+        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Secteur d'Activité</td><td style='padding: 10px 14px; color: #0f172a; border-bottom: 1px solid #f1f5f9;'>$sector</td></tr>\n";
     }
     if (!empty($logo)) {
-        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Logo</td><td style='padding: 10px 14px; color: #0f172a; border-bottom: 1px solid #f1f5f9;'><a href='$logo' target='_blank' style='color: #0284c7;'>Voir le logo hébergé</a></td></tr>";
+        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Logo</td><td style='padding: 10px 14px; color: #0f172a; border-bottom: 1px solid #f1f5f9;'><a href='$logo' target='_blank' style='color: #0284c7;'>Voir le logo hébergé</a></td></tr>\n";
     }
     if (!empty($userMessage)) {
-        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Message / Remarque</td><td style='padding: 10px 14px; color: #334155; background: #f8fafc; border-bottom: 1px solid #f1f5f9;'>$userMessage</td></tr>";
+        $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Message / Remarque</td><td style='padding: 10px 14px; color: #334155; background: #f8fafc; border-bottom: 1px solid #f1f5f9;'>$userMessage</td></tr>\n";
     }
-    $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Source Inscription</td><td style='padding: 10px 14px; color: #64748b; border-bottom: 1px solid #f1f5f9;'>$source</td></tr>";
-    $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569;'>Date & Heure</td><td style='padding: 10px 14px; color: #64748b;'>$dateInscription</td></tr>";
+    $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569; border-bottom: 1px solid #f1f5f9;'>Source Inscription</td><td style='padding: 10px 14px; color: #64748b; border-bottom: 1px solid #f1f5f9;'>$source</td></tr>\n";
+    $rowsHtml .= "<tr><td style='padding: 10px 14px; font-weight: bold; color: #475569;'>Date & Heure</td><td style='padding: 10px 14px; color: #64748b;'>$dateInscription</td></tr>\n";
 
     $userSubject = "Votre Badge Officiel - Algeria Job Summit 2027";
     $userHtmlBody = "
@@ -710,6 +769,13 @@ $adminHtmlBody = "
 // Assainissement strict des objets pour empêcher l'injection d'en-têtes SMTP
 $adminSubject = preg_replace('/[\r\n\t]+/', ' ', trim($adminSubject));
 $userSubject = preg_replace('/[\r\n\t]+/', ' ', trim($userSubject));
+
+// SÉCURITÉ CRITIQUE: repliement des lignes HTML pour respecter la RFC 5322 (max 998 octets/ligne)
+// Exim sur o2switch rejette les messages dont une ligne dépasse 2048 octets
+// ("message has lines too long for transport"). $rowsHtml peut dépasser 4000 octets
+// car les <tr> sont concaténés sans saut de ligne.
+$adminHtmlBody = ajs_wrap_html($adminHtmlBody, 998);
+$userHtmlBody = ajs_wrap_html($userHtmlBody, 998);
 
 // Exécution des envois d'emails à tous les administrateurs
 $adminSentResults = [];

@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {primary: "#005d90", "surface-container-high": "#e3e7ff", error: "#ba1a1a", surface: "#faf8ff", secondary: "#00677d", "on-primary-fixed": "#001d32", "on-secondary-container": "#005c70", background: "#faf8ff", outline: "#707881", "surface-container": "#ebedff", "surface-dim": "#d2d9fa", "on-secondary-fixed": "#001f27", "secondary-fixed-dim": "#4cd6fb", "on-primary-fixed-variant": "#004b74", "secondary-container": "#50d9fe", "primary-fixed-dim": "#94ccff", "inverse-primary": "#94ccff", "primary-fixed": "#cde5ff", "on-tertiary-container": "#fff5ed", "on-secondary-fixed-variant": "#004e5f", "on-error-container": "#93000a", tertiary: "#7d4e00", "on-secondary": "#ffffff", "surface-container-highest": "#dbe1ff", "surface-container-low": "#f3f3ff", "primary-container": "#0077b6", "on-surface-variant": "#404850", "surface-variant": "#dbe1ff", "outline-variant": "#bfc7d1", "on-surface": "#131a33", "on-tertiary-fixed-variant": "#653e00", "secondary-fixed": "#b3ebff", "tertiary-fixed-dim": "#ffb95f", "tertiary-fixed": "#ffddb8", "on-primary": "#ffffff", "inverse-on-surface": "#eff0ff", "tertiary-container": "#9f6400", "inverse-surface": "#282f49", "on-tertiary-fixed": "#2a1700", "error-container": "#ffdad6", "on-tertiary": "#ffffff", "surface-tint": "#006399", "surface-container-lowest": "#ffffff", "surface-bright": "#faf8ff", "on-background": "#131a33", "on-primary-container": "#f3f7ff", "on-error": "#ffffff"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {"margin-mobile": "1rem", "gutter-mobile": "0.75rem", "space-sm": "0.5rem", "space-xl": "2rem", margin: "1.5rem", gutter: "1rem", "space-lg": "1.5rem", "space-xs": "0.25rem", "space-md": "1rem"}, fontFamily: {"body-md": ["IBM Plex Sans"], "body-sm": ["Plus Jakarta Sans"], "display-hero": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "headline-xl-mobile": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "label-caps": ["Plus Jakarta Sans"], "headline-lg": ["IBM Plex Sans"], "body-lg": ["Plus Jakarta Sans"], "display-hero-mobile": ["Plus Jakarta Sans"], "headline-xl": ["Plus Jakarta Sans"], "label-sm": ["IBM Plex Sans"], headline: ["Plus Jakarta Sans"], display: ["Plus Jakarta Sans"], body: ["Plus Jakarta Sans"], label: ["Plus Jakarta Sans"]}, fontSize: {"body-md": ["16px", {lineHeight: "24px", fontWeight: "400"}], "body-sm": ["13px", {lineHeight: "18px", fontWeight: "400"}], "display-hero": ["56px", {lineHeight: "64px", letterSpacing: "-0.03em", fontWeight: "800"}], "label-lg": ["14px", {lineHeight: "20px", letterSpacing: "0.01em", fontWeight: "600"}], "label-md": ["12px", {lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "600"}], "headline-xl-mobile": ["28px", {lineHeight: "34px", letterSpacing: "-0.02em", fontWeight: "700"}], "headline-md": ["20px", {lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "600"}], "headline-sm": ["16px", {lineHeight: "24px", fontWeight: "600"}], "label-caps": ["11px", {lineHeight: "14px", letterSpacing: "0.08em", fontWeight: "700"}], "headline-lg": ["32px", {lineHeight: "40px", fontWeight: "600"}], "body-lg": ["18px", {lineHeight: "28px", fontWeight: "400"}], "display-hero-mobile": ["36px", {lineHeight: "42px", letterSpacing: "-0.02em", fontWeight: "800"}], "headline-xl": ["40px", {lineHeight: "48px", letterSpacing: "-0.025em", fontWeight: "700"}], "label-sm": ["12px", {lineHeight: "16px", fontWeight: "500"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-20 w-full px-margin flex items-center justify-between gap-gutter"><div class="flex items-center gap-space-lg"><a class="flex items-center gap-space-sm" data-path="accueil" href="#"><img alt="Algeria Job Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCCVzx9_pq-0aZ1Ru9UlaZsQb3Bky8jWAOpi1yolQuXNemQh45RxNFbJOZwYi3psw1kiCSoKOLUzVY4ks1KSE3SRkYeDdIy_cTT56-I-0r1Bqa2W5D30jchlKkADjknjaioDfuL5SCKr1azVcqv_z-WU-2a4tdVioOx5AbrMP_sFPbZ3epRYkACE5nYXXCNi5Bf9eqb0SkiSxB81CfcJ4rvnc9Kfg2YWx-Ppcs72L0"/><span class="font-headline-sm text-headline-sm text-primary tracking-tight">Algeria Job</span></a><nav class="hidden xl:flex items-center gap-space-xs" data-active-classes="bg-primary-container text-on-primary-container rounded-full px-space-md py-space-xs font-label-lg text-label-lg"><a class="text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg px-space-md py-space-xs transition-colors" data-path="offres-demploi" href="#">Offres d'emploi</a><a class="text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg px-space-md py-space-xs transition-colors" data-path="entreprises" href="#">Entreprises</a><a class="text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg px-space-md py-space-xs transition-colors" data-path="salons-et-evenements" href="#">Salons &amp; Événements</a><a class="text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg px-space-md py-space-xs transition-colors" data-path="formations-et-conseils" href="#">Formations &amp; Conseils</a></nav></div><div class="flex items-center gap-space-md"><div class="hidden md:flex items-center text-outline-variant font-label-caps text-label-caps tracking-wider"><button class="text-primary hover:text-on-surface transition-colors px-1" type="button">FR</button><span>|</span><button class="text-on-surface-variant hover:text-on-surface transition-colors px-1" type="button">AR</button><span>|</span><button class="text-on-surface-variant hover:text-on-surface transition-colors px-1" type="button">EN</button></div><a class="hidden lg:inline-flex items-center font-label-lg text-label-lg text-secondary hover:text-on-secondary-container transition-colors" data-path="espace-recruteur" href="#">Espace Recruteur</a><a class="hidden sm:inline-flex items-center font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface px-space-md py-space-sm rounded-full transition-colors" data-path="connexion" href="#">Se connecter</a><a class="inline-flex items-center justify-center font-label-lg text-label-lg bg-primary text-on-primary hover:bg-primary-container transition-all px-space-lg py-space-sm rounded-full shadow-[0_4px_14px_rgba(0,93,144,0.25)]" data-path="deposer-un-cv" href="#">Déposer un CV</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 bg-surface min-h-[calc(100vh-80px)]"><div class="flex flex-col w-full">
+<!-- HERO SECTION -->
+<section class="relative w-full bg-gradient-to-b from-inverse-surface via-primary to-surface-bright text-on-primary pt-12 pb-24 overflow-hidden">
+<!-- Ambient Tech Glow Orbs -->
+<div class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-secondary-container/20 blur-3xl pointer-events-none"></div>
+<div class="absolute top-1/3 -right-24 w-80 h-80 rounded-full bg-tertiary-fixed-dim/15 blur-3xl pointer-events-none"></div>
+<div class="max-w-7xl mx-auto px-margin relative z-10 flex flex-col items-center text-center">
+<!-- Live Summit Badge -->
+<div class="inline-flex items-center gap-space-sm bg-surface-container-lowest/15 backdrop-blur-md px-space-md py-space-xs rounded-full shadow-sm mb-space-lg">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary-fixed opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-secondary-container"></span>
+</span>
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-secondary-fixed">En direct du Sommet</span>
+<span class="text-outline-variant font-label-md">|</span>
+<span class="font-label-md text-label-md text-on-primary font-semibold">Algeria Job Summit 2027 • +12 500 opportunités vérifiées</span>
+</div>
+<!-- Main Headline -->
+<h1 class="font-display-hero text-display-hero max-w-4xl tracking-tight text-on-primary leading-tight">
+        Trouvez l'emploi qui propulse votre carrière en <span class="bg-gradient-to-r from-secondary-fixed-dim via-primary-fixed to-tertiary-fixed-dim bg-clip-text text-transparent">Algérie</span>
+</h1>
+<p class="font-body-lg text-body-lg text-primary-fixed max-w-2xl mt-space-md mb-space-xl">
+        Connectez votre potentiel aux leaders de l'industrie nationale, multinationales de premier plan et startups technologiques à fort impact.
+      </p>
+<!-- Supercharged Search Bar Card -->
+<div class="w-full max-w-5xl bg-surface-container-lowest text-on-surface rounded-xl p-space-md shadow-2xl">
+<form class="grid grid-cols-1 md:grid-cols-12 gap-space-sm items-center" onsubmit="return false;">
+<!-- Field 1: Keywords -->
+<div class="md:col-span-4 flex items-center gap-space-sm px-space-md py-space-sm bg-surface-container-low rounded-lg">
+<span class="material-symbols-outlined text-primary text-[22px]">search</span>
+<div class="flex flex-col text-left w-full">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase" for="search-role">Métier ou compétence</label>
+<input class="bg-transparent font-body-md text-body-md text-on-surface focus:outline-none placeholder:text-outline-variant w-full font-semibold" id="search-role" placeholder="Développeur, Ingénieur, RH..." type="text"/>
+</div>
+</div>
+<!-- Field 2: Location Dropdown -->
+<div class="md:col-span-3 flex items-center gap-space-sm px-space-md py-space-sm bg-surface-container-low rounded-lg">
+<span class="material-symbols-outlined text-secondary text-[22px]">location_on</span>
+<div class="flex flex-col text-left w-full">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase" for="search-wilaya">Wilaya / Ville</label>
+<select class="bg-transparent font-body-md text-body-md text-on-surface focus:outline-none cursor-pointer font-semibold" id="search-wilaya">
+<option value="all">Toute l'Algérie (58)</option>
+<option selected="" value="16">Alger (16)</option>
+<option value="31">Oran (31)</option>
+<option value="25">Constantine (25)</option>
+<option value="30">Ouargla / Hassi Messaoud (30)</option>
+<option value="19">Sétif (19)</option>
+<option value="09">Blida (09)</option>
+<option value="06">Béjaïa (06)</option>
+</select>
+</div>
+</div>
+<!-- Field 3: Contract Type -->
+<div class="md:col-span-3 flex items-center gap-space-sm px-space-md py-space-sm bg-surface-container-low rounded-lg">
+<span class="material-symbols-outlined text-tertiary-container text-[22px]">work_history</span>
+<div class="flex flex-col text-left w-full">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase" for="search-contract">Contrat / Mode</label>
+<select class="bg-transparent font-body-md text-body-md text-on-surface focus:outline-none cursor-pointer font-semibold" id="search-contract">
+<option value="all">Tous types</option>
+<option selected="" value="cdi">CDI &amp; Plein temps</option>
+<option value="hybrid">Hybride / Télétravail</option>
+<option value="cdd">CDD</option>
+<option value="freelance">Freelance / Mission</option>
+<option value="stage">Stage PFE / Alternance</option>
+</select>
+</div>
+</div>
+<!-- CTA Button -->
+<div class="md:col-span-2">
+<button class="w-full h-14 bg-gradient-to-r from-primary to-primary-container hover:from-primary-container hover:to-secondary text-on-primary font-label-lg text-label-lg rounded-lg flex items-center justify-center gap-space-xs transition-all shadow-md active:scale-95" type="submit">
+<span>Rechercher</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</form>
+<!-- Fast Trending Pills -->
+<div class="flex flex-wrap items-center gap-space-xs mt-space-md pt-space-xs text-left">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider mr-space-xs">Recherches rapides :</span>
+<button class="px-space-sm py-0.5 bg-surface-container rounded-full text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-colors" type="button">Ingénieur DevOps</button>
+<button class="px-space-sm py-0.5 bg-surface-container rounded-full text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-colors" type="button">Marketing Digital</button>
+<button class="px-space-sm py-0.5 bg-surface-container rounded-full text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-colors" type="button">Commercial B2B</button>
+<button class="px-space-sm py-0.5 bg-surface-container rounded-full text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-colors" type="button">Génie Pétrolier</button>
+<button class="px-space-sm py-0.5 bg-surface-container rounded-full text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-colors" type="button">Finance &amp; Audit</button>
+<button class="px-space-sm py-0.5 bg-secondary-fixed text-on-secondary-fixed rounded-full font-label-md text-label-md hover:bg-secondary-fixed-dim transition-colors font-semibold" type="button">Télétravail 100%</button>
+</div>
+</div>
+</div>
+</section>
+<!-- SUMMIT SYNERGY BANNER (Connecting Online + Physical Event) -->
+<section class="max-w-7xl mx-auto px-margin -mt-10 relative z-20 w-full">
+<div class="bg-gradient-to-r from-inverse-surface via-primary to-secondary text-on-primary rounded-xl p-space-lg shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-center">
+<div class="lg:col-span-7 flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="px-space-sm py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-caps text-label-caps font-bold uppercase tracking-widest">Événement National</span>
+<span class="text-secondary-fixed-dim font-label-md text-label-md">Centre des Conventions Mohamed Benahmed • Oran</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-primary">
+          Algeria Job Summit 2027 : Recrutement Direct &amp; Rencontres Dirigeants
+        </h2>
+<p class="font-body-md text-body-md text-surface-container-highest max-w-xl">
+          Candidatez en ligne et planifiez vos entretiens prioritaires en face-à-face avec les directeurs des ressources humaines des plus grandes entreprises.
+        </p>
+</div>
+<div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col xl:flex-row items-stretch gap-space-md justify-end">
+<div class="flex flex-col justify-center bg-surface-container-lowest/10 backdrop-blur-md px-space-md py-space-sm rounded-lg text-center">
+<span class="font-headline-md text-headline-md text-tertiary-fixed font-bold">450+</span>
+<span class="font-label-caps text-label-caps uppercase text-surface-container-highest">Grands Comptes</span>
+</div>
+<div class="flex flex-col justify-center bg-surface-container-lowest/10 backdrop-blur-md px-space-md py-space-sm rounded-lg text-center">
+<span class="font-headline-md text-headline-md text-secondary-fixed font-bold">25 000+</span>
+<span class="font-label-caps text-label-caps uppercase text-surface-container-highest">Candidats attendus</span>
+</div>
+<div class="flex flex-col justify-center gap-space-xs">
+<button class="bg-tertiary-container hover:bg-tertiary text-on-tertiary-container px-space-md py-space-sm rounded-full font-label-lg text-label-lg transition-transform hover:scale-105 shadow-md flex items-center justify-center gap-space-xs" type="button">
+<span class="material-symbols-outlined text-[18px]">badge</span>
+<span>Badge Visiteur Gratuit</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- LATEST OFFERS / DISCOVERY TABS -->
+<section class="max-w-7xl mx-auto px-margin pt-space-xl pb-space-lg w-full">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-lg">
+<div>
+<div class="flex items-center gap-space-xs font-label-caps text-label-caps uppercase tracking-wider text-primary mb-space-xs">
+<span class="material-symbols-outlined text-[16px]">bolt</span>
+<span>Opportunités Prioritaires</span>
+</div>
+<h2 class="font-headline-xl text-headline-xl text-on-surface">Offres d'emploi récemment publiées</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Postulez immédiatement auprès d'entreprises aux processus de sélection accélérés.</p>
+</div>
+<a class="inline-flex items-center gap-space-xs font-label-lg text-label-lg text-primary hover:text-primary-container transition-colors group" href="#">
+<span>Consulter les 12 580 offres</span>
+<span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+<!-- Category Pills Tabs -->
+<div class="flex items-center gap-space-xs overflow-x-auto pb-space-sm mb-space-lg scrollbar-none">
+<button class="px-space-md py-space-xs rounded-full bg-primary text-on-primary font-label-md text-label-md whitespace-nowrap shadow-sm" type="button">Toutes les offres (12,580)</button>
+<button class="px-space-md py-space-xs rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md whitespace-nowrap transition-colors" type="button">Tech &amp; Digital (3,420)</button>
+<button class="px-space-md py-space-xs rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md whitespace-nowrap transition-colors" type="button">Énergie &amp; Pétrole (2,110)</button>
+<button class="px-space-md py-space-xs rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md whitespace-nowrap transition-colors" type="button">Banque &amp; Finance (1,840)</button>
+<button class="px-space-md py-space-xs rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md whitespace-nowrap transition-colors" type="button">Industrie &amp; Agro (2,900)</button>
+<button class="px-space-md py-space-xs rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md whitespace-nowrap transition-colors" type="button">Santé &amp; Pharma (1,230)</button>
+</div>
+<!-- Job Cards Grid (6 high-visibility cards) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-md">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+<div>
+<div class="flex items-start justify-between gap-space-sm mb-space-sm">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center font-headline-sm text-headline-sm text-primary font-bold">
+              ST
+            </div>
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-caps text-label-caps">
+<span class="material-symbols-outlined text-[12px]">star</span> Sponsor Or
+              </span>
+<button class="p-1 rounded-full text-on-surface-variant hover:text-primary transition-colors" title="Sauvegarder l'offre" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</div>
+</div>
+<div class="font-label-caps text-label-caps text-secondary uppercase font-semibold">Sonatrach Tech Hub</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-1 group-hover:text-primary transition-colors">Lead Architecte Cloud AWS / Azure</h3>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm mt-space-xs">
+<span class="material-symbols-outlined text-[16px] text-outline">location_on</span>
+<span>Alger (Hydra) • Hybride 2j/sem</span>
+</div>
+<div class="flex flex-wrap gap-space-xs mt-space-md">
+<span class="px-space-sm py-0.5 bg-surface-container rounded-md text-on-surface font-label-md text-label-md">CDI</span>
+<span class="px-space-sm py-0.5 bg-surface-container rounded-md text-on-surface font-label-md text-label-md">Bac +5</span>
+<span class="px-space-sm py-0.5 bg-surface-container rounded-md text-on-surface font-label-md text-label-md">&gt; 5 ans exp.</span>
+<span class="px-space-sm py-0.5 bg-secondary-fixed text-on-secondary-fixed rounded-md font-label-md text-label-md font-semibold">Package Attractif</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between bg-surface-container-low/50 -mx-space-md -mb-space-md p-space-md rounded-b-xl">
+<span class="font-body-sm text-body-sm text-outline">Publié il y a 2h</span>
+<button class="bg-primary text-on-primary hover:bg-primary-container px-space-md py-space-xs rounded-full font-label-md text-label-md transition-all shadow-sm" type="button">
+            Postuler en 1 clic
+          </button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+<div>
+<div class="flex items-start justify-between gap-space-sm mb-space-sm">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center font-headline-sm text-headline-sm text-secondary font-bold">
+              BNP
+            </div>
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-surface-container-high text-primary font-label-caps text-label-caps font-semibold">
+                Vérifié
+              </span>
+<button class="p-1 rounded-full text-on-surface-variant hover:text-primary transition-colors" title="Sauvegarder l'offre" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</div>
+</div>
+<div class="font-label-caps text-label-caps text-secondary uppercase font-semibold">BNP Paribas El Djazaïr</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-1 group-hover:text-primary transition-colors">Directeur des Risques &amp; Audit</h3>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm mt-space-xs">
+<span class="material-symbols-outlined text-[16px] text-outline">location_on</span>
+<span>Alger (Bab Ezzouar)</span>
+</div>
+<div class="flex flex-wrap gap-space-xs mt-space-md">
+<span class="px-space-sm py-0.5 bg-surface-container rounded-md text-on-surface font-label-md text-label-md">CDI</span>
+<span class="px-space-sm py-0.5 bg-surface-container rounded-md text-on-surface font-label-md text-label-md">Master Banque</span>
+<span class="px-space-sm py-0.5 bg-surface-container rounded-md text-on-surface font-label-md text-label-md">7 à 10 ans</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between bg-surface-container-low/50 -mx-space-md -mb-space-md p-space-md rounded-b-xl">
+<span class="font-body-sm text-body-sm text-outline">Publié aujourd'hui</span>
+<button class="bg-primary text-on-primary hover:bg-primary-container px-space-md py-space-xs rounded-full font-label-md text-label-md transition-all shadow-sm" type="button">
+            Postuler en 1 clic
+          </button>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+<div>
+<div class="flex items-start justify-between gap-space-sm mb-space-sm">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center font-headline-sm text-headline-sm text-tertiary font-bold">
+              YAS
+            </div>
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-caps text-label-caps font-semibold">
+                Tech Unicorn
+              </span>
+<button class="p-1 rounded-full text-on-surface-variant hover:text-primary transition-colors" title="Sauvegarder l'offre" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</div>
+</div>
+<div class="font-label-caps text-label-caps text-secondary uppercase font-semibold">Yassir Algérie</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-1 group-hover:text-primary transition-colors">Head of Product Growth &amp; Mobile</h3>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm mt-space-xs">
+<span class="material-symbols-outlined text-[16px] text-outline">location_on</span>
+<span>Alger / Oran • 100% Remote possible</span>
+</div>
+<div class="flex flex-wrap gap-space-xs mt-space-md">
+<span class="px-space-sm py-0.5 bg-surface-container rounded-md text-on-surface font-label-md text-label-md">CDI</span>
+<span class="px-space-sm py-0.5 bg-surface-container rounded-md text-on-surface font-label-md text-label-md">Télétravail</span>
+<span class="px-space-sm py-0.5 bg-surface-container rounded-md text-on-surface font-label-md text-label-md">Stock Options</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between bg-surface-container-low/50 -mx-space-md -mb-space-md p-space-md rounded-b-xl">
+<span class="font-body-sm text-body-sm text-outline">Il y a 4h</span>
+<button class="bg-primary text-on-primary hover:bg-primary-container px-space-md py-space-xs rounded-full font-label-md text-label-md transition-all shadow-sm" type="button">
+            Postuler en 1 clic
+          </button>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+<div>
+<div class="flex items-start justify-between gap-space-sm mb-space-sm">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center font-headline-sm text-headline-sm text-primary font-bold">
+              CEV
+            </div>
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-surface-container-high text-primary font-label-caps text-label-caps font-semibold">
+                Grand Groupe
+              </span>
+<button class="p-1 rounded-full text-on-surface-variant hover:text-primary transition-colors" title="Sauvegarder l'offre" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</div>
+</div>
+<div class="font-label-caps text-label-caps text-secondary uppercase font-semibold">Cevital Agro-Industrie</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-1 group-hover:text-primary transition-colors">Directeur Supply Chain &amp; Logistique</h3>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm mt-space-xs">
+<span class="material-symbols-outlined text-[16px] text-outline">location_on</span>
+<span>Béjaïa • Sur site</span>
+</div>
+<div class="flex flex-wrap gap-space-xs mt-space-md">
+<span class="px-space-sm py-0.5 bg-surface-container rounded-md text-on-surface font-label-md text-label-md">CDI</span>
+<span class="px-space-sm py-0.5 bg-surface-container rounded-md text-on-surface font-label-md text-label-md">Ingénieur / Master</span>
+<span class="px-space-sm py-0.5 bg-surface-container rounded-md text-on-surface font-label-md text-label-md">&gt; 8 ans exp.</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between bg-surface-container-low/50 -mx-space-md -mb-space-md p-space-md rounded-b-xl">
+<span class="font-body-sm text-body-sm text-outline">Il y a 6h</span>
+<button class="bg-primary text-on-primary hover:bg-primary-container px-space-md py-space-xs rounded-full font-label-md text-label-md transition-all shadow-sm" type="button">
+            Postuler en 1 clic
+          </button>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+<div>
+<div class="flex items-start justify-between gap-space-sm mb-space-sm">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center font-headline-sm text-headline-sm text-secondary font-bold">
+              SLB
+            </div>
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-caps text-label-caps">
+                Énergie
+              </span>
+<button class="p-1 rounded-full text-on-surface-variant hover:text-primary transition-colors" title="Sauvegarder l'offre" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</div>
+</div>
+<div class="font-label-caps text-label-caps text-secondary uppercase font-semibold">Schlumberger (SLB) Algérie</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-1 group-hover:text-primary transition-colors">Ingénieur Opérations Forage &amp; Puits</h3>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm mt-space-xs">
+<span class="material-symbols-outlined text-[16px] text-outline">location_on</span>
+<span>Hassi Messaoud (Ouargla) • Rotation 4x4</span>
+</div>
+<div class="flex flex-wrap gap-space-xs mt-space-md">
+<span class="px-space-sm py-0.5 bg-surface-container rounded-md text-on-surface font-label-md text-label-md">CDI Rotatif</span>
+<span class="px-space-sm py-0.5 bg-surface-container rounded-md text-on-surface font-label-md text-label-md">Génie Minier / Pétrolier</span>
+<span class="px-space-sm py-0.5 bg-surface-container rounded-md text-on-surface font-label-md text-label-md">3 à 5 ans</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between bg-surface-container-low/50 -mx-space-md -mb-space-md p-space-md rounded-b-xl">
+<span class="font-body-sm text-body-sm text-outline">Hier</span>
+<button class="bg-primary text-on-primary hover:bg-primary-container px-space-md py-space-xs rounded-full font-label-md text-label-md transition-all shadow-sm" type="button">
+            Postuler en 1 clic
+          </button>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+<div>
+<div class="flex items-start justify-between gap-space-sm mb-space-sm">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center font-headline-sm text-headline-sm text-primary font-bold">
+              BIO
+            </div>
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-surface-container-high text-primary font-label-caps text-label-caps font-semibold">
+                Pharma Leader
+              </span>
+<button class="p-1 rounded-full text-on-surface-variant hover:text-primary transition-colors" title="Sauvegarder l'offre" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+</button>
+</div>
+</div>
+<div class="font-label-caps text-label-caps text-secondary uppercase font-semibold">Biopharm Algérie</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-1 group-hover:text-primary transition-colors">Pharmacien Assurance Qualité Production</h3>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm mt-space-xs">
+<span class="material-symbols-outlined text-[16px] text-outline">location_on</span>
+<span>Constantine • Z.I. Oued Hamimime</span>
+</div>
+<div class="flex flex-wrap gap-space-xs mt-space-md">
+<span class="px-space-sm py-0.5 bg-surface-container rounded-md text-on-surface font-label-md text-label-md">CDI</span>
+<span class="px-space-sm py-0.5 bg-surface-container rounded-md text-on-surface font-label-md text-label-md">Docteur en Pharmacie</span>
+<span class="px-space-sm py-0.5 bg-surface-container rounded-md text-on-surface font-label-md text-label-md">2 à 4 ans</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between bg-surface-container-low/50 -mx-space-md -mb-space-md p-space-md rounded-b-xl">
+<span class="font-body-sm text-body-sm text-outline">Hier</span>
+<button class="bg-primary text-on-primary hover:bg-primary-container px-space-md py-space-xs rounded-full font-label-md text-label-md transition-all shadow-sm" type="button">
+            Postuler en 1 clic
+          </button>
+</div>
+</div>
+</div>
+</section>
+<!-- TOP HIRING COMPANIES (Modern Employer Brands Showcase) -->
+<section class="w-full bg-surface-container-low py-space-xl my-space-lg">
+<div class="max-w-7xl mx-auto px-margin">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-lg">
+<div>
+<span class="font-label-caps text-label-caps uppercase text-secondary font-bold tracking-wider">Écosystème Entreprises</span>
+<h2 class="font-headline-xl text-headline-xl text-on-surface">Top Entreprises qui recrutent en Algérie</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Accédez aux pages carrières certifiées et découvrez leur culture d'entreprise.</p>
+</div>
+<a class="px-space-lg py-space-sm rounded-full bg-inverse-surface text-inverse-on-surface hover:bg-primary font-label-lg text-label-lg transition-colors shadow-sm" href="#">
+          Voir tous les recruteurs
+        </a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Company 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
+<div class="flex items-center gap-space-md mb-space-sm">
+<div class="w-14 h-14 rounded-lg bg-surface-container flex items-center justify-center font-headline-md text-headline-md text-primary font-bold">
+              CEV
+            </div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Cevital Group</h3>
+<p class="font-body-sm text-body-sm text-outline">Agroalimentaire &amp; Industrie</p>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mb-space-md">
+            Premier groupe privé algérien, présent dans plus de 20 pays et leader de la transformation industrielle.
+          </p>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="px-space-sm py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-caps text-label-caps font-semibold">42 offres ouvertes</span>
+<a class="font-label-md text-label-md text-primary hover:text-primary-container font-semibold" href="#">Explorer →</a>
+</div>
+</div>
+<!-- Company 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
+<div class="flex items-center gap-space-md mb-space-sm">
+<div class="w-14 h-14 rounded-lg bg-surface-container flex items-center justify-center font-headline-md text-headline-md text-secondary font-bold">
+              OOR
+            </div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Ooredoo Algérie</h3>
+<p class="font-body-sm text-body-sm text-outline">Télécoms &amp; Digital</p>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mb-space-md">
+            Opérateur innovant déployant les technologies de pointe, l'intelligence artificielle et les services cloud.
+          </p>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="px-space-sm py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-caps text-label-caps font-semibold">18 offres ouvertes</span>
+<a class="font-label-md text-label-md text-primary hover:text-primary-container font-semibold" href="#">Explorer →</a>
+</div>
+</div>
+<!-- Company 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
+<div class="flex items-center gap-space-md mb-space-sm">
+<div class="w-14 h-14 rounded-lg bg-surface-container flex items-center justify-center font-headline-md text-headline-md text-tertiary font-bold">
+              YAS
+            </div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Yassir Group</h3>
+<p class="font-body-sm text-body-sm text-outline">Super App &amp; Fintech</p>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mb-space-md">
+            Plateforme de services à la demande et de paiement digital connectant des millions d'utilisateurs en Afrique.
+          </p>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="px-space-sm py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-caps text-label-caps font-semibold">27 offres ouvertes</span>
+<a class="font-label-md text-label-md text-primary hover:text-primary-container font-semibold" href="#">Explorer →</a>
+</div>
+</div>
+<!-- Company 4 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
+<div class="flex items-center gap-space-md mb-space-sm">
+<div class="w-14 h-14 rounded-lg bg-surface-container flex items-center justify-center font-headline-sm text-headline-sm text-on-surface font-bold">
+              SGA
+            </div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Société Générale</h3>
+<p class="font-body-sm text-body-sm text-outline">Banque &amp; Assurance</p>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mb-space-md">
+            Banque universelle de référence accompagnant les entreprises algériennes et les particuliers exigeants.
+          </p>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="px-space-sm py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-caps text-label-caps font-semibold">14 offres ouvertes</span>
+<a class="font-label-md text-label-md text-primary hover:text-primary-container font-semibold" href="#">Explorer →</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- GEOGRAPHIC & FUNCTIONAL DIRECTORY HUB -->
+<section class="max-w-7xl mx-auto px-margin py-space-xl w-full">
+<div class="text-center max-w-2xl mx-auto mb-space-xl">
+<span class="font-label-caps text-label-caps uppercase text-primary font-bold tracking-wider">Cartographie des Emplois</span>
+<h2 class="font-headline-xl text-headline-xl text-on-surface">Explorez par Wilaya &amp; par Secteur</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Accédez aux pôles industriels et économiques majeurs du pays selon vos critères géographiques.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+<!-- Left: Wilayas with interactive feeling -->
+<div class="lg:col-span-6 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<div class="flex items-center justify-between mb-space-md pb-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[24px]">map</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Offres par Wilaya</h3>
+</div>
+<span class="font-label-md text-label-md text-outline">58 Wilayas couvertes</span>
+</div>
+<div class="flex flex-wrap gap-space-xs">
+<a class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container hover:bg-primary hover:text-on-primary transition-all text-on-surface font-body-sm text-body-sm group" href="#">
+<span class="font-semibold">Alger (16)</span>
+<span class="px-1.5 py-0.2 bg-surface-container-highest group-hover:bg-primary-container group-hover:text-on-primary rounded-full text-[11px] font-bold">4 210</span>
+</a>
+<a class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container hover:bg-primary hover:text-on-primary transition-all text-on-surface font-body-sm text-body-sm group" href="#">
+<span class="font-semibold">Oran (31)</span>
+<span class="px-1.5 py-0.2 bg-surface-container-highest group-hover:bg-primary-container group-hover:text-on-primary rounded-full text-[11px] font-bold">2 340</span>
+</a>
+<a class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container hover:bg-primary hover:text-on-primary transition-all text-on-surface font-body-sm text-body-sm group" href="#">
+<span class="font-semibold">Constantine (25)</span>
+<span class="px-1.5 py-0.2 bg-surface-container-highest group-hover:bg-primary-container group-hover:text-on-primary rounded-full text-[11px] font-bold">1 180</span>
+</a>
+<a class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container hover:bg-primary hover:text-on-primary transition-all text-on-surface font-body-sm text-body-sm group" href="#">
+<span class="font-semibold">Ouargla / Hassi Messaoud (30)</span>
+<span class="px-1.5 py-0.2 bg-surface-container-highest group-hover:bg-primary-container group-hover:text-on-primary rounded-full text-[11px] font-bold">920</span>
+</a>
+<a class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container hover:bg-primary hover:text-on-primary transition-all text-on-surface font-body-sm text-body-sm group" href="#">
+<span class="font-semibold">Sétif (19)</span>
+<span class="px-1.5 py-0.2 bg-surface-container-highest group-hover:bg-primary-container group-hover:text-on-primary rounded-full text-[11px] font-bold">890</span>
+</a>
+<a class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container hover:bg-primary hover:text-on-primary transition-all text-on-surface font-body-sm text-body-sm group" href="#">
+<span class="font-semibold">Blida (09)</span>
+<span class="px-1.5 py-0.2 bg-surface-container-highest group-hover:bg-primary-container group-hover:text-on-primary rounded-full text-[11px] font-bold">670</span>
+</a>
+<a class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container hover:bg-primary hover:text-on-primary transition-all text-on-surface font-body-sm text-body-sm group" href="#">
+<span class="font-semibold">Béjaïa (06)</span>
+<span class="px-1.5 py-0.2 bg-surface-container-highest group-hover:bg-primary-container group-hover:text-on-primary rounded-full text-[11px] font-bold">540</span>
+</a>
+<a class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container hover:bg-primary hover:text-on-primary transition-all text-on-surface font-body-sm text-body-sm group" href="#">
+<span class="font-semibold">Tlemcen (13)</span>
+<span class="px-1.5 py-0.2 bg-surface-container-highest group-hover:bg-primary-container group-hover:text-on-primary rounded-full text-[11px] font-bold">420</span>
+</a>
+<a class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container hover:bg-primary hover:text-on-primary transition-all text-on-surface font-body-sm text-body-sm group" href="#">
+<span class="font-semibold">Annaba (23)</span>
+<span class="px-1.5 py-0.2 bg-surface-container-highest group-hover:bg-primary-container group-hover:text-on-primary rounded-full text-[11px] font-bold">390</span>
+</a>
+<a class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container hover:bg-primary hover:text-on-primary transition-all text-on-surface font-body-sm text-body-sm group" href="#">
+<span class="font-semibold">Boumerdès (35)</span>
+<span class="px-1.5 py-0.2 bg-surface-container-highest group-hover:bg-primary-container group-hover:text-on-primary rounded-full text-[11px] font-bold">310</span>
+</a>
+<a class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container hover:bg-primary hover:text-on-primary transition-all text-on-surface font-body-sm text-body-sm group" href="#">
+<span class="font-semibold">Ghardaïa (47)</span>
+<span class="px-1.5 py-0.2 bg-surface-container-highest group-hover:bg-primary-container group-hover:text-on-primary rounded-full text-[11px] font-bold">180</span>
+</a>
+</div>
+<div class="mt-space-md pt-space-sm">
+<button class="w-full py-space-xs bg-surface-container-low hover:bg-surface-container rounded-lg text-primary font-label-md text-label-md font-semibold flex items-center justify-center gap-space-xs transition-colors" type="button">
+<span>Afficher les 58 Wilayas</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+</div>
+</div>
+<!-- Right: Sectors -->
+<div class="lg:col-span-6 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<div class="flex items-center justify-between mb-space-md pb-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[24px]">category</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Offres par Secteur</h3>
+</div>
+<span class="font-label-md text-label-md text-outline">18 Domaines d'activité</span>
+</div>
+<div class="flex flex-wrap gap-space-xs">
+<a class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container hover:bg-secondary hover:text-on-secondary transition-all text-on-surface font-body-sm text-body-sm group" href="#">
+<span class="font-semibold">IT &amp; Télécoms</span>
+<span class="px-1.5 py-0.2 bg-surface-container-highest group-hover:bg-secondary-container group-hover:text-on-secondary-container rounded-full text-[11px] font-bold">2 940</span>
+</a>
+<a class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container hover:bg-secondary hover:text-on-secondary transition-all text-on-surface font-body-sm text-body-sm group" href="#">
+<span class="font-semibold">Industrie &amp; Production</span>
+<span class="px-1.5 py-0.2 bg-surface-container-highest group-hover:bg-secondary-container group-hover:text-on-secondary-container rounded-full text-[11px] font-bold">2 410</span>
+</a>
+<a class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container hover:bg-secondary hover:text-on-secondary transition-all text-on-surface font-body-sm text-body-sm group" href="#">
+<span class="font-semibold">Pétrole, Gaz &amp; Mines</span>
+<span class="px-1.5 py-0.2 bg-surface-container-highest group-hover:bg-secondary-container group-hover:text-on-secondary-container rounded-full text-[11px] font-bold">1 860</span>
+</a>
+<a class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container hover:bg-secondary hover:text-on-secondary transition-all text-on-surface font-body-sm text-body-sm group" href="#">
+<span class="font-semibold">Commercial &amp; Vente</span>
+<span class="px-1.5 py-0.2 bg-surface-container-highest group-hover:bg-secondary-container group-hover:text-on-secondary-container rounded-full text-[11px] font-bold">1 750</span>
+</a>
+<a class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container hover:bg-secondary hover:text-on-secondary transition-all text-on-surface font-body-sm text-body-sm group" href="#">
+<span class="font-semibold">Comptabilité &amp; Finance</span>
+<span class="px-1.5 py-0.2 bg-surface-container-highest group-hover:bg-secondary-container group-hover:text-on-secondary-container rounded-full text-[11px] font-bold">1 240</span>
+</a>
+<a class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container hover:bg-secondary hover:text-on-secondary transition-all text-on-surface font-body-sm text-body-sm group" href="#">
+<span class="font-semibold">Transport &amp; Logistique</span>
+<span class="px-1.5 py-0.2 bg-surface-container-highest group-hover:bg-secondary-container group-hover:text-on-secondary-container rounded-full text-[11px] font-bold">1 100</span>
+</a>
+<a class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container hover:bg-secondary hover:text-on-secondary transition-all text-on-surface font-body-sm text-body-sm group" href="#">
+<span class="font-semibold">Santé &amp; Pharmacie</span>
+<span class="px-1.5 py-0.2 bg-surface-container-highest group-hover:bg-secondary-container group-hover:text-on-secondary-container rounded-full text-[11px] font-bold">890</span>
+</a>
+<a class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container hover:bg-secondary hover:text-on-secondary transition-all text-on-surface font-body-sm text-body-sm group" href="#">
+<span class="font-semibold">BTP &amp; Génie Civil</span>
+<span class="px-1.5 py-0.2 bg-surface-container-highest group-hover:bg-secondary-container group-hover:text-on-secondary-container rounded-full text-[11px] font-bold">780</span>
+</a>
+</div>
+<div class="mt-space-md pt-space-sm">
+<button class="w-full py-space-xs bg-surface-container-low hover:bg-surface-container rounded-lg text-secondary font-label-md text-label-md font-semibold flex items-center justify-center gap-space-xs transition-colors" type="button">
+<span>Découvrir tous les secteurs</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- DUAL VALUE PROPOSITION (Candidats vs Recruteurs) -->
+<section class="max-w-7xl mx-auto px-margin py-space-xl w-full">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<!-- Candidate Card -->
+<div class="bg-gradient-to-br from-surface-container via-surface-container-high to-surface-bright rounded-2xl p-space-xl shadow-md flex flex-col justify-between relative overflow-hidden">
+<div class="relative z-10">
+<div class="w-12 h-12 rounded-xl bg-primary text-on-primary flex items-center justify-center mb-space-md shadow-sm">
+<span class="material-symbols-outlined text-[24px]">person_pin</span>
+</div>
+<span class="font-label-caps text-label-caps uppercase text-primary font-bold tracking-wider">Espace Candidat</span>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mt-1 mb-space-xs">Déposez votre CV &amp; Laissez les opportunités venir à vous</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-lg">
+            Bénéficiez du matching par compétences avec les recruteurs du sommet et configurez des alertes personnalisées pour ne manquer aucune offre stratégique.
+          </p>
+<ul class="flex flex-col gap-space-xs font-body-sm text-body-sm text-on-surface mb-space-lg">
+<li class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>
+<span>Analyse et score de pertinence automatique de votre CV</span>
+</li>
+<li class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>
+<span>Accès exclusif aux job-datings du Algeria Job Summit</span>
+</li>
+<li class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>
+<span>Visibilité confidentielle auprès des DRH certifiés</span>
+</li>
+</ul>
+</div>
+<div class="relative z-10 pt-space-xs">
+<a class="inline-flex items-center justify-center gap-space-xs bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg px-space-lg py-space-sm rounded-full transition-all shadow-md" href="#">
+<span>Créer mon profil gratuitement</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Recruiter Card -->
+<div class="bg-gradient-to-br from-inverse-surface via-primary to-secondary text-on-primary rounded-2xl p-space-xl shadow-md flex flex-col justify-between relative overflow-hidden">
+<div class="relative z-10">
+<div class="w-12 h-12 rounded-xl bg-tertiary-container text-on-tertiary-container flex items-center justify-center mb-space-md shadow-sm">
+<span class="material-symbols-outlined text-[24px]">corporate_fare</span>
+</div>
+<span class="font-label-caps text-label-caps uppercase text-secondary-fixed font-bold tracking-wider">Espace Entreprise</span>
+<h3 class="font-headline-lg text-headline-lg text-on-primary mt-1 mb-space-xs">Recrutez l'élite des talents et valorisez votre marque employeur</h3>
+<p class="font-body-md text-body-md text-surface-container-highest mb-space-lg">
+            Diffusez vos annonces auprès de 500 000+ professionnels qualifiés en Algérie et réservez votre présence physique au Sommet National.
+          </p>
+<ul class="flex flex-col gap-space-xs font-body-sm text-body-sm text-surface-container-highest mb-space-lg">
+<li class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-tertiary-fixed text-[18px]">verified</span>
+<span>Accès direct à une CVthèque nationale vérifiée</span>
+</li>
+<li class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-tertiary-fixed text-[18px]">verified</span>
+<span>Multi-diffusion d'annonces avec tableau de suivi ATS</span>
+</li>
+<li class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-tertiary-fixed text-[18px]">verified</span>
+<span>Packs d'exposition et stands au salon Oran &amp; Alger 2027</span>
+</li>
+</ul>
+</div>
+<div class="relative z-10 pt-space-xs">
+<a class="inline-flex items-center justify-center gap-space-xs bg-tertiary-container hover:bg-tertiary text-on-tertiary-container font-label-lg text-label-lg px-space-lg py-space-sm rounded-full transition-all shadow-md" href="#">
+<span>Publier une offre &amp; Découvrir les tarifs</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- MOBILE APP & FAST NOTIFICATIONS SECTION -->
+<section class="max-w-7xl mx-auto px-margin pb-space-xl w-full">
+<div class="bg-gradient-to-r from-tertiary-fixed via-surface-container-high to-secondary-fixed rounded-2xl p-space-xl shadow-md grid grid-cols-1 md:grid-cols-12 gap-space-lg items-center">
+<div class="md:col-span-8 flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps uppercase text-tertiary font-bold tracking-widest">Application Mobile Algeria Job</span>
+<h3 class="font-headline-xl text-headline-xl text-on-surface">Votre prochain emploi à portée de main</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl">
+          Recevez des alertes instantanées dès qu'une entreprise consulte votre candidature ou lorsqu'une offre correspond exactement à vos attentes professionnelles.
+        </p>
+<div class="flex flex-wrap items-center gap-space-md pt-space-sm">
+<div class="inline-flex items-center gap-space-xs bg-inverse-surface text-inverse-on-surface px-space-md py-space-xs rounded-lg font-label-md text-label-md cursor-pointer hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">phone_android</span>
+<div class="flex flex-col text-left">
+<span class="text-[9px] uppercase leading-none opacity-80">Disponible sur</span>
+<span class="font-bold text-body-sm">Google Play</span>
+</div>
+</div>
+<div class="inline-flex items-center gap-space-xs bg-inverse-surface text-inverse-on-surface px-space-md py-space-xs rounded-lg font-label-md text-label-md cursor-pointer hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">phone_iphone</span>
+<div class="flex flex-col text-left">
+<span class="text-[9px] uppercase leading-none opacity-80">Télécharger sur</span>
+<span class="font-bold text-body-sm">App Store</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Simulated Fast QR Card -->
+<div class="md:col-span-4 flex justify-center md:justify-end">
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-lg flex flex-col items-center text-center max-w-[200px]">
+<!-- SVG QR Code Visual Representation -->
+<div class="w-32 h-32 bg-surface-container-low rounded-lg p-2 flex items-center justify-center">
+<svg class="w-full h-full text-on-surface" fill="currentColor" viewbox="0 0 100 100">
+<path d="M10 10h30v30h-30zM15 15v20h20v-20zM22 22h6v6h-6zM60 10h30v30h-30zM65 15v20h20v-20zM72 22h6v6h-6zM10 60h30v30h-30zM15 65v20h20v-20zM22 72h6v6h-6zM50 15h10v10h-10zM50 35h10v10h-10zM60 50h10v10h-10zM70 60h10v10h-10zM80 50h10v10h-10zM50 70h10v10h-10zM60 80h10v10h-10zM80 80h10v10h-10zM50 50h10v10h-10z"></path>
+</svg>
+</div>
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant mt-space-xs">Scannez pour installer</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<script>
+  // Quick Search & Tab interactions
+  document.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      if (this.getAttribute('title') === "Sauvegarder l'offre") {
+        e.preventDefault();
+        const icon = this.querySelector('.material-symbols-outlined');
+        if (icon) {
+          const isFilled = icon.getAttribute('style')?.includes("'FILL' 1");
+          icon.style.fontVariationSettings = isFilled ? "'FILL' 0" : "'FILL' 1";
+          this.classList.toggle('text-primary');
+        }
+      }
+    });
+  });
+</script></main><footer class="w-full bg-surface-container-low"><div class="w-full px-margin pt-space-xl pb-space-lg"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-gutter pb-space-xl"><div class="lg:col-span-2 flex flex-col gap-space-md pr-space-lg"><div class="flex items-center gap-space-sm"><img alt="Algeria Job Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCCVzx9_pq-0aZ1Ru9UlaZsQb3Bky8jWAOpi1yolQuXNemQh45RxNFbJOZwYi3psw1kiCSoKOLUzVY4ks1KSE3SRkYeDdIy_cTT56-I-0r1Bqa2W5D30jchlKkADjknjaioDfuL5SCKr1azVcqv_z-WU-2a4tdVioOx5AbrMP_sFPbZ3epRYkACE5nYXXCNi5Bf9eqb0SkiSxB81CfcJ4rvnc9Kfg2YWx-Ppcs72L0"/><span class="font-headline-sm text-headline-sm text-primary">Algeria Job</span></div><p class="font-body-sm text-body-sm text-on-surface-variant max-w-md">Plateforme officielle de recrutement propulsée par Algeria Job Summit. Nous accélérons la dynamique économique et connectons l'élite des talents algériens aux entreprises d'envergure à Alger, Oran, Constantine, Ouargla et sur l'ensemble du territoire.</p><div class="flex items-center gap-space-md pt-space-xs"><div class="inline-flex items-center gap-space-sm px-space-md py-space-xs rounded-full bg-surface-container-high text-on-surface font-label-md text-label-md"><span class="material-symbols-outlined text-[16px] text-primary">verified</span>Partenaire Sommet National</div><div class="inline-flex items-center gap-space-sm px-space-md py-space-xs rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md"><span class="material-symbols-outlined text-[16px] text-tertiary">location_on</span>Alger &amp; Oran 2027</div></div></div><div class="flex flex-col gap-space-sm"><h3 class="font-label-caps text-label-caps uppercase text-primary tracking-wider">Candidats</h3><ul class="flex flex-col gap-space-xs"><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="offres-par-wilaya" href="#">Offres par wilaya</a></li><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="offres-par-secteur" href="#">Offres par secteur</a></li><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="metiers-en-tension" href="#">Métiers en tension</a></li><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="deposer-un-cv" href="#">Déposer mon profil</a></li></ul></div><div class="flex flex-col gap-space-sm"><h3 class="font-label-caps text-label-caps uppercase text-primary tracking-wider">Recruteurs</h3><ul class="flex flex-col gap-space-xs"><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="cvtheque" href="#">Accès CVthèque</a></li><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="tarifs-annonces" href="#">Tarifs d'annonces</a></li><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="partenariat-sommet" href="#">Partenariat Sommet</a></li><li class="font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="espace-recruteur" href="#">Dashboard Entreprise</a></li></ul></div><div class="flex flex-col gap-space-md"><div class="flex flex-col gap-space-xs"><h3 class="font-label-caps text-label-caps uppercase text-primary tracking-wider">Veille &amp; Sommet</h3><p class="font-body-sm text-body-sm text-on-surface-variant">Abonnez-vous aux alertes emplois et réservez vos accès aux sommets 2027.</p></div><form class="flex flex-col gap-space-xs" onsubmit="return false;"><div class="flex items-center bg-surface-container-lowest rounded-full p-1 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><input class="w-full bg-transparent px-space-md py-space-xs font-body-sm text-body-sm text-on-surface focus:outline-none" placeholder="Votre adresse e-mail" type="email"/><button class="bg-primary text-on-primary hover:bg-primary-container px-space-md py-space-xs rounded-full font-label-md text-label-md transition-colors" type="button">S'inscrire</button></div></form></div></div><div class="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-gutter"><div class="flex flex-wrap items-center gap-space-md font-body-sm text-body-sm text-on-surface-variant"><a class="hover:text-on-surface transition-colors" data-path="a-propos" href="#">À propos</a><a class="hover:text-on-surface transition-colors" data-path="contact" href="#">Contact</a><a class="hover:text-on-surface transition-colors" data-path="mentions-legales" href="#">Mentions légales</a><a class="hover:text-on-surface transition-colors" data-path="politique-confidentialite" href="#">Politique de confidentialité</a></div><div class="font-body-sm text-body-sm text-on-surface-variant text-center md:text-right">© 2025-2027 Algeria Job • Powered by Algeria Job Summit. Tous droits réservés.</div></div></div></footer></body></html>

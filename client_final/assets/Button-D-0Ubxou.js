@@ -1,0 +1,11 @@
+import"./rolldown-runtime-CNC7AqOf.js";import{a as e,i as t}from"./useTranslation-Drt4SeQs.js";import{n}from"./chunk-KS7C4IRE-B3oc6p-6.js";e();function r(e){if(!e||typeof e!=`string`)return`#`;let t=e.trim(),n=t.toLowerCase();return n.startsWith(`javascript:`)||n.startsWith(`data:`)||n.startsWith(`vbscript:`)||n.startsWith(`file:`)?`#`:/^(https?:\/\/|mailto:|tel:)/i.test(t)?t:/^([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(\/.*)?$/i.test(t)?`https://${t}`:t.startsWith(`/`)||t.startsWith(`#`)?t:`#`}var i=t();function a({children:e,className:t=``,onClick:a,href:o,to:s,as:c=`button`,variant:l=`primary`,...u}){let d={primary:`bg-primary-500 text-white hover:bg-primary-600 shadow-[0_15px_30px_rgba(249,115,22,0.2)] hover:shadow-[0_25px_50px_rgba(249,115,22,0.35)]`,secondary:`bg-secondary-500 text-text-main hover:bg-secondary-600 shadow-[0_15px_30px_rgba(250,204,21,0.2)]`,outline:`bg-transparent border border-white/20 text-white hover:bg-white/10 hover:border-white/40 shadow-none`,outline_dark:`bg-transparent border border-text-main/20 text-text-main hover:bg-black/5 hover:border-text-main/40 shadow-none`},f=`
+    inline-flex items-center justify-center gap-3 
+    px-8 py-4 
+    rounded-full 
+    font-extrabold text-base uppercase tracking-wide
+    transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]
+    hover:-translate-y-1 hover:scale-[1.02]
+    active:scale-[0.98]
+    relative overflow-hidden
+    group
+  `,p=(0,i.jsx)(`span`,{className:`absolute inset-0 bg-gradient-to-r from-transparent via-white/15 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out pointer-events-none`});return s?(0,i.jsxs)(n,{to:s,className:`${f} ${d[l]||d.primary} ${t}`,onClick:a,...u,children:[p,(0,i.jsx)(`span`,{className:`relative z-10 flex items-center gap-3`,children:e})]}):o?(0,i.jsxs)(`a`,{href:r(o),className:`${f} ${d[l]||d.primary} ${t}`,onClick:a,...u,children:[p,(0,i.jsx)(`span`,{className:`relative z-10 flex items-center gap-3`,children:e})]}):(0,i.jsxs)(c,{onClick:a,className:`${f} ${d[l]||d.primary} ${t}`,...u,children:[p,(0,i.jsx)(`span`,{className:`relative z-10 flex items-center gap-3`,children:e})]})}export{r as n,a as t};

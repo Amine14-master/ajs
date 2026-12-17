@@ -215,6 +215,35 @@ foreach ($phpmailer_paths as $p) {
 /**
  * Client SMTP natif par sockets SSL directes (sans dépendance externe)
  */
+/**
+ * Encode un sujet en encoded-words RFC 2047 en repliant les lignes.
+ * Aucune ligne d'en-tete ne doit depasser 998 octets.
+ */
+function ajs_encode_subject_header($subject, $chunkSize = 45) {
+    $encoded = [];
+    foreach (str_split(base64_encode($subject), $chunkSize) as $part) {
+        $encoded[] = '=?UTF-8?B?' . $part . '?=';
+    }
+    return implode("\r\n ", $encoded);
+}
+
+/**
+ * Filet de securite: replie toute ligne depassant $limit octets.
+ * Exim rejette les messages contenant des lignes > 2048 octets
+ * ("message has lines too long for transport").
+ */
+function ajs_wrap_long_lines($text, $limit = 1998) {
+    $lines = preg_split('/\r\n|\n|\r/', $text);
+    $out = [];
+    foreach ($lines as $line) {
+        while (strlen($line) > $limit) {
+            $out[] = substr($line, 0, $limit);
+            $line = substr($line, $limit);
+        }
+        $out[] = $line;
+    }
+    return implode("\r\n", $out);
+}
 function ajs_socket_smtp_send($host, $port, $user, $pass, $fromEmail, $fromName, $toEmail, $subject, $htmlContent, $fileData = null, $filename = 'badge.png', &$errorMsg = '') {
     $timeout = 8;
     $context = stream_context_create([
@@ -303,7 +332,7 @@ function ajs_socket_smtp_send($host, $port, $user, $pass, $fromEmail, $fromName,
         return false;
     }
     
-    $encodedSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
+    $encodedSubject = ajs_encode_subject_header($subject);
     $headers = "From: $fromName <$fromEmail>\r\n";
     $headers .= "To: <$toEmail>\r\n";
     $headers .= "Subject: $encodedSubject\r\n";
@@ -316,22 +345,23 @@ function ajs_socket_smtp_send($host, $port, $user, $pass, $fromEmail, $fromName,
         
         $body = "--$boundary\r\n";
         $body .= "Content-Type: text/html; charset=UTF-8\r\n";
-        $body .= "Content-Transfer-Encoding: 8bit\r\n\r\n";
-        $body .= $htmlContent . "\r\n\r\n";
+        $body .= "Content-Transfer-Encoding: base64\r\n\r\n";
+        $body .= chunk_split(base64_encode($htmlContent), 76, "\r\n") . "\r\n";
         
         $body .= "--$boundary\r\n";
         $body .= "Content-Type: image/png; name=\"$filename\"\r\n";
         $body .= "Content-Transfer-Encoding: base64\r\n";
         $body .= "Content-Disposition: attachment; filename=\"$filename\"\r\n\r\n";
-        $body .= chunk_split(base64_encode($fileData)) . "\r\n";
+        $body .= chunk_split(base64_encode($fileData), 76, "\r\n") . "\r\n";
         $body .= "--$boundary--\r\n";
     } else {
         $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
-        $headers .= "Content-Transfer-Encoding: 8bit\r\n\r\n";
-        $body = $htmlContent . "\r\n";
+        $headers .= "Content-Transfer-Encoding: base64\r\n\r\n";
+        $body = chunk_split(base64_encode($htmlContent), 76, "\r\n") . "\r\n";
     }
     
-    fputs($socket, $headers . $body . "\r\n.\r\n");
+    $fullMessage = ajs_wrap_long_lines($headers . $body);
+    fputs($socket, $fullMessage . "\r\n.\r\n");
     $dataRes = $readResponse();
     if (substr($dataRes, 0, 3) != '250') {
         $errorMsg = "Envoi DATA échoué: " . trim($dataRes);
@@ -427,22 +457,24 @@ function send_ajs_mail($toEmail, $subject, $htmlContent, $fileData = null, $file
     // 3. Fallback avec PHP standard mail()
     // Sur o2switch, mail() s'exécute directement via le sendmail local (/usr/sbin/sendmail)
     if (!$sent) {
-        $encodedSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
+        $encodedSubject = ajs_encode_subject_header($subject);
 
         if (!$fileData) {
             $headers = "From: $fromName <$fromEmail>\r\n";
             $headers .= "Reply-To: $fromEmail\r\n";
             $headers .= "MIME-Version: 1.0\r\n";
             $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
+            $headers .= "Content-Transfer-Encoding: base64\r\n";
             $headers .= "X-Mailer: PHP/" . phpversion() . "\r\n";
 
-            $sent = (bool)@mail($toEmail, $encodedSubject, $htmlContent, $headers, "-f $fromEmail");
+            $encodedBody = chunk_split(base64_encode($htmlContent), 76, "\r\n");
+            $sent = (bool)@mail($toEmail, $encodedSubject, $encodedBody, $headers, "-f $fromEmail");
             if (!$sent) {
                 $lastErr = error_get_last();
                 if ($lastErr && !empty($lastErr['message'])) {
                     $errors[] = 'mail() -f failed: ' . $lastErr['message'];
                 }
-                $sent = (bool)@mail($toEmail, $encodedSubject, $htmlContent, $headers);
+                $sent = (bool)@mail($toEmail, $encodedSubject, $encodedBody, $headers);
                 if (!$sent) {
                     $lastErr2 = error_get_last();
                     $errors[] = 'mail() standard failed: ' . ($lastErr2['message'] ?? 'local MTA rejection');
@@ -458,14 +490,14 @@ function send_ajs_mail($toEmail, $subject, $htmlContent, $fileData = null, $file
 
             $message = "--$boundary\r\n";
             $message .= "Content-Type: text/html; charset=UTF-8\r\n";
-            $message .= "Content-Transfer-Encoding: 8bit\r\n\r\n";
-            $message .= $htmlContent . "\r\n\r\n";
+            $message .= "Content-Transfer-Encoding: base64\r\n\r\n";
+            $message .= chunk_split(base64_encode($htmlContent), 76, "\r\n") . "\r\n";
 
             $message .= "--$boundary\r\n";
             $message .= "Content-Type: image/png; name=\"$filename\"\r\n";
             $message .= "Content-Transfer-Encoding: base64\r\n";
             $message .= "Content-Disposition: attachment; filename=\"$filename\"\r\n\r\n";
-            $message .= chunk_split(base64_encode($fileData)) . "\r\n";
+            $message .= chunk_split(base64_encode($fileData), 76, "\r\n") . "\r\n";
             $message .= "--$boundary--\r\n";
 
             $sent = (bool)@mail($toEmail, $encodedSubject, $message, $headers, "-f $fromEmail");
