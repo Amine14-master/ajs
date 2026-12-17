@@ -11,6 +11,7 @@ import { jsPDF } from "jspdf";
 import { validateVisitorForm, createRateLimiter } from '../utils/validation';
 import { sendRegistrationEmail } from '../utils/emailService';
 import { trackMetaEvent } from '../utils/metaPixel';
+import { trackRegistrationEvent } from '../utils/registrationAnalytics';
 
 const WILAYAS = [
   "Adrar", "Chlef", "Laghouat", "Oum El Bouaghi", "Batna", "Béjaïa", "Biskra", "Béchar", "Blida", "Bouira",
@@ -83,6 +84,7 @@ export default function RegisterVisitor() {
 
           // 1. Generate and auto-download as PDF if image captured
           if (image) {
+            trackRegistrationEvent('visitor_badge_generated', { registrationStage: 'badge', registrationId: successData.id });
             try {
               const pdf = new jsPDF({
                 orientation: 'portrait',
@@ -129,6 +131,8 @@ export default function RegisterVisitor() {
             badgeUrl: badgeUrl || undefined,
             image_base64: image || undefined
           });
+          if (result?.success) trackRegistrationEvent('visitor_badge_email_sent', { registrationStage: 'email', registrationId: successData.id });
+          else trackRegistrationEvent('visitor_badge_email_failed', { registrationStage: 'email', registrationId: successData.id, eventStatus: 'failed' });
           console.log("[AJS] Visitor registration email dispatched:", result);
         } catch (emailErr) {
           console.error("Error sending visitor registration email:", emailErr);
@@ -167,6 +171,7 @@ export default function RegisterVisitor() {
     setIsSubmitting(true);
     setError(null);
     setFieldErrors({});
+    trackRegistrationEvent('visitor_form_submit', { registrationStage: 'submission_attempt', eventStatus: 'started' });
     
     // Client-side rate limiting
     if (!rateLimiter.canAttempt()) {
@@ -179,6 +184,7 @@ export default function RegisterVisitor() {
     // Validate all fields
     const validation = validateVisitorForm(formData);
     if (!validation.valid) {
+      trackRegistrationEvent('visitor_form_validation_error', { registrationStage: 'validation', eventStatus: 'failed', metadata: { fields: Object.keys(validation.errors) } });
       setFieldErrors(validation.errors);
       const fieldLabels = {
         nom: t('register_visitor.form.nom', 'Nom'),
@@ -204,6 +210,7 @@ export default function RegisterVisitor() {
     }
     
     rateLimiter.recordAttempt();
+    trackRegistrationEvent('visitor_form_step_completed', { registrationStage: 'form_validation' });
     
     try {
       const visitorsRef = ref(db, 'visitors');
@@ -266,6 +273,8 @@ export default function RegisterVisitor() {
         }
       }
 
+      if (!writeConfirmed) throw new Error('Registration was not confirmed by the backend');
+
       setSuccessData({
         id: uniqueId,
         firebaseKey: generatedKey,
@@ -278,6 +287,7 @@ export default function RegisterVisitor() {
         source: source
       });
       setIsSuccess(true);
+      trackRegistrationEvent('visitor_registration_success', { registrationStage: 'registration', registrationId: uniqueId });
 
       // Meta Pixel + CAPI Conversion Tracking (CompleteRegistration & Lead)
       try {
@@ -312,6 +322,7 @@ export default function RegisterVisitor() {
         console.warn('[Meta Tracking] Visitor tracking error:', metaErr);
       }
     } catch (error) {
+      trackRegistrationEvent('visitor_registration_failure', { registrationStage: 'registration', eventStatus: 'failed' });
       console.error("Error adding visitor document: ", error);
       setError(t('register_visitor.form.error', "Une erreur s'est produite lors de l'inscription."));
     } finally {
@@ -500,7 +511,7 @@ export default function RegisterVisitor() {
                   </div>
                 )}
 
-                <form onSubmit={handleSubmit} className="flex flex-col gap-8">
+                <form onSubmit={handleSubmit} onFocus={() => trackRegistrationEvent('visitor_form_start', { registrationStage: 'form' }, { once: true })} className="flex flex-col gap-8">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div className="space-y-3">
                       <label htmlFor="field-nom" className="block text-slate-800 font-bold text-sm tracking-wide">{t('register_visitor.form.nom', 'Nom *')}</label>

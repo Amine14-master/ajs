@@ -45,6 +45,13 @@
     "settings": {
       ".read": true,
       ".write": true
+    },
+    "analytics_events": {
+      ".read": "auth != null",
+      ".indexOn": ["eventName", "createdAt", "sessionId", "registrationId", "trafficSource"],
+      "$eventId": {
+        ".write": "!data.exists() && newData.hasChildren(['eventName', 'sessionId', 'deviceType', 'createdAt']) && newData.child('eventName').isString() && newData.child('sessionId').isString() && newData.child('sessionId').val().length <= 100 && newData.child('createdAt').isNumber()"
+      }
     }
   }
 }

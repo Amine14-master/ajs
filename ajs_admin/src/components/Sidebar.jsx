@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink, Link } from 'react-router-dom';
-import { Users, Building2, CheckSquare, Settings, LogOut, Calendar, MessageSquare, X, Mic } from 'lucide-react';
+import { Users, Building2, CheckSquare, Settings, LogOut, Calendar, MessageSquare, X, Mic, BarChart3 } from 'lucide-react';
 import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import { useAuth } from '../contexts/AuthContext';
@@ -17,6 +17,7 @@ const navItems = [
   { icon: Building2, label: 'Exposants & Sponsors', path: '/companies' },
   { icon: CheckSquare, label: 'Demandes en attente', path: '/approvals' },
   { icon: MessageSquare, label: 'Messages', path: '/messages' },
+  { icon: BarChart3, label: 'Registration Analytics', path: '/registration-analytics' },
 ];
 
 export default function Sidebar({ isOpen, setIsOpen }) {

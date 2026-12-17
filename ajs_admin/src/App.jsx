@@ -10,6 +10,7 @@ import CompaniesList from './pages/CompaniesList';
 import ProgrammeList from './pages/ProgrammeList';
 import MessagesList from './pages/MessagesList';
 import IntervenantsList from './pages/IntervenantsList';
+import RegistrationAnalytics from './pages/RegistrationAnalytics';
 
 function App() {
   return (
@@ -31,6 +32,7 @@ function App() {
             <Route path="programme" element={<ProgrammeList />} />
             <Route path="intervenants" element={<IntervenantsList />} />
             <Route path="messages" element={<MessagesList />} />
+            <Route path="registration-analytics" element={<RegistrationAnalytics />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Routes>

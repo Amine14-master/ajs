@@ -6,6 +6,7 @@ import PopupModal from './components/PopupModal';
 import FloatingSocialBar from './components/FloatingSocialBar';
 import { Analytics } from '@vercel/analytics/react';
 import { initMetaPixel, trackPageView, trackMetaEvent } from './utils/metaPixel';
+import { trackRegistrationEvent } from './utils/registrationAnalytics';
 
 import Home from './pages/Home';
 
@@ -43,6 +44,8 @@ function MetaPixelTracker() {
     trackPageView(window.location.href);
 
     const path = location.pathname;
+    if (path === '/') trackRegistrationEvent('homepage_view', {}, { once: true });
+    if (path === '/register/visitor') trackRegistrationEvent('visitor_registration_page_view', {}, { once: true });
     if (path === '/exposants') {
       trackMetaEvent('ViewContent', {
         content_name: 'Exposants & Entreprises',
@@ -118,6 +121,8 @@ function GlobalInteractivity() {
 
     const handleClick = (e) => {
       const isInteractive = e.target.closest('button, a, [role="button"], input[type="submit"]');
+      const registrationCta = e.target.closest('a[href="/register/visitor"]');
+      if (registrationCta) trackRegistrationEvent('registration_cta_click', { registrationStage: 'cta' });
       if (isInteractive) {
         playClickSound();
       }

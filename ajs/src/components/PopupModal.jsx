@@ -22,6 +22,7 @@ import { ref, push, set, update, get, query, orderByChild, equalTo } from 'fireb
 import { validateVisitorForm, createRateLimiter } from '../utils/validation';
 import { sendRegistrationEmail } from '../utils/emailService';
 import { trackMetaEvent } from '../utils/metaPixel';
+import { trackRegistrationEvent } from '../utils/registrationAnalytics';
 
 const WILAYAS = [
   "Adrar", "Chlef", "Laghouat", "Oum El Bouaghi", "Batna", "Béjaïa", "Biskra", "Béchar", "Blida", "Bouira",
@@ -60,6 +61,7 @@ export default function PopupModal() {
     if (!hasSeenPopup) {
       const timer = setTimeout(() => {
         setIsOpen(true);
+        trackRegistrationEvent('registration_popup_view', { registrationStage: 'popup' });
       }, 800);
       return () => clearTimeout(timer);
     }
@@ -137,6 +139,7 @@ export default function PopupModal() {
           }
 
           if (image) {
+            trackRegistrationEvent('visitor_badge_generated', { registrationStage: 'badge', registrationId: successData.id });
             try {
               const pdf = new jsPDF({
                 orientation: 'portrait',
@@ -176,11 +179,13 @@ export default function PopupModal() {
 
       if (!isCancelled && successData.email) {
         try {
-          await sendRegistrationEmail({
+          const emailResult = await sendRegistrationEmail({
             ...initialEmailData,
             badgeUrl: badgeUrl || undefined,
             image_base64: image || undefined
           });
+          if (emailResult?.success) trackRegistrationEvent('visitor_badge_email_sent', { registrationStage: 'email', registrationId: successData.id });
+          else trackRegistrationEvent('visitor_badge_email_failed', { registrationStage: 'email', registrationId: successData.id, eventStatus: 'failed' });
         } catch (emailErr) {
           console.error('Error sending visitor registration email:', emailErr);
         }
@@ -195,6 +200,7 @@ export default function PopupModal() {
   }, [isSuccess, successData]);
 
   const handleClose = () => {
+    if (isOpen && !isSuccess) trackRegistrationEvent('registration_popup_close', { registrationStage: 'popup' });
     setIsOpen(false);
     sessionStorage.setItem('ajs_has_seen_popup', 'true');
   };
@@ -202,6 +208,7 @@ export default function PopupModal() {
   const handleFieldChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    if (value.trim()) trackRegistrationEvent('visitor_form_field_completed', { registrationStage: name, metadata: { field: name } }, { dedupeKey: `popup-field:${name}` });
     if (fieldErrors[name]) {
       setFieldErrors((prev) => {
         const next = { ...prev };
@@ -246,6 +253,7 @@ export default function PopupModal() {
     setError(null);
     setFieldErrors({});
     setIsSubmitting(true);
+    trackRegistrationEvent('visitor_form_submit', { registrationStage: 'submission_attempt', eventStatus: 'started' });
 
     if (!rateLimiter.canAttempt()) {
       const waitSec = Math.ceil(rateLimiter.getTimeUntilReset() / 1000);
@@ -256,6 +264,7 @@ export default function PopupModal() {
 
     const validation = validateVisitorForm(formData);
     if (!validation.valid) {
+      trackRegistrationEvent('visitor_form_validation_error', { registrationStage: 'validation', eventStatus: 'failed', metadata: { fields: Object.keys(validation.errors) } });
       setFieldErrors(validation.errors);
       const fieldLabels = {
         nom: t('register_visitor.form.nom', 'Nom'),
@@ -281,6 +290,7 @@ export default function PopupModal() {
     }
 
     rateLimiter.recordAttempt();
+    trackRegistrationEvent('visitor_form_step_completed', { registrationStage: 'form_validation' });
 
     try {
       const visitorsRef = ref(db, 'visitors');
@@ -341,6 +351,8 @@ export default function PopupModal() {
         }
       }
 
+      if (!writeConfirmed) throw new Error('Registration was not confirmed by the backend');
+
       setSuccessData({
         id: uniqueId,
         firebaseKey: generatedKey,
@@ -348,6 +360,7 @@ export default function PopupModal() {
         source
       });
       setIsSuccess(true);
+      trackRegistrationEvent('visitor_registration_success', { registrationStage: 'registration', registrationId: uniqueId });
 
       if (scrollContainerRef.current) {
         scrollContainerRef.current.scrollTo({ top: 0, behavior: 'smooth' });
@@ -364,6 +377,7 @@ export default function PopupModal() {
         // ignore analytics error
       }
     } catch (err) {
+      trackRegistrationEvent('visitor_registration_failure', { registrationStage: 'registration', eventStatus: 'failed' });
       console.error('Visitor popup registration error:', err);
       setError('Une erreur est survenue. Veuillez réessayer.');
     } finally {
@@ -445,7 +459,7 @@ export default function PopupModal() {
               className="flex-1 overflow-y-auto overflow-x-hidden overscroll-contain px-4 sm:px-6 py-4 sm:py-5"
             >
               {!isSuccess ? (
-                <form onSubmit={handleSubmit} noValidate className="space-y-4">
+                <form onSubmit={handleSubmit} onFocus={() => trackRegistrationEvent('visitor_form_start', { registrationStage: 'form' }, { once: true })} noValidate className="space-y-4">
                   {/* Compact Title */}
                   <div>
                     <h2
