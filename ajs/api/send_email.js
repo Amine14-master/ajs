@@ -271,6 +271,45 @@ export default async function handler(req, res) {
       console.warn('[Vercel send_email API] Upstream PHP call failed:', phpErr.message);
     }
 
+    // The PHP service can successfully notify the administrators while the
+    // participant address is rejected or temporarily unavailable. Retry only
+    // the participant delivery so we do not duplicate admin notifications.
+    if (deliveryMethod === 'o2switch_php' && userEmail && upstreamResult?.user_sent !== true) {
+      try {
+        const retryTransporter = nodemailer.createTransport({
+          host: process.env.SMTP_HOST || 'mail.algeriajobsummit.com',
+          port: parseInt(process.env.SMTP_PORT || '465', 10),
+          secure: true,
+          auth: {
+            user: process.env.SMTP_USER || 'sent@algeriajobsummit.com',
+            pass: process.env.SMTP_PASS || process.env.SENT_EMAIL_PASSWORD || 'r*rFRLc!qu4n%8DF'
+          },
+          tls: { rejectUnauthorized: false },
+          connectionTimeout: 8000,
+          greetingTimeout: 6000,
+          socketTimeout: 10000
+        });
+
+        const retryInfo = await retryTransporter.sendMail({
+          from: '"Algeria Job Summit" <sent@algeriajobsummit.com>',
+          to: userEmail,
+          subject: userSubject,
+          html: userHtml,
+          attachments
+        });
+
+        upstreamResult = {
+          ...(upstreamResult || {}),
+          user_sent: true,
+          user_retry: true,
+          user_retry_message_id: retryInfo.messageId
+        };
+      } catch (retryErr) {
+        deliveryErrors.push(`Participant email retry error: ${retryErr.message}`);
+        console.warn('[Vercel send_email API] Participant email retry failed:', retryErr.message);
+      }
+    }
+
     // 2. Fallback: Direct SMTP (Gmail App Password or configured SMTP via environment variables)
     const customSmtpHost = process.env.SMTP_HOST || (process.env.GMAIL_USER ? 'smtp.gmail.com' : null);
     const customSmtpUser = process.env.SMTP_USER || process.env.GMAIL_USER;

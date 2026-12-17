@@ -46,7 +46,9 @@ export async function sendRegistrationEmail(data) {
     admin_recipients: allAdminRecipients
   };
 
-  // Endpoint unique côté navigateur.
+  // Try the same-origin serverless route first, then the production Vercel
+  // route explicitly. The public site can be served from Firebase Hosting,
+  // where a relative /api/send_email request is rewritten to index.html.
   //
   // IMPORTANT : le site est hébergé sur Vercel (www.algeriajobsummit.com),
   // PAS sur o2switch. Un POST vers /api/send_email.php tombait sur le fichier
@@ -56,7 +58,10 @@ export async function sendRegistrationEmail(data) {
   // On appelle donc la fonction Vercel /api/send_email (HTTPS, même origine),
   // qui relaie vers l'unique implémentation PHP :
   //   http://api.algeriajobsummit.com/send_email.php  (= public_html/api/send_email.php)
-  const endpoints = ['/api/send_email'];
+  const endpoints = Array.from(new Set([
+    '/api/send_email',
+    'https://www.algeriajobsummit.com/api/send_email'
+  ]));
 
   let emailSentResult = null;
   let lastError = null;
@@ -81,11 +86,19 @@ export async function sendRegistrationEmail(data) {
         const contentType = response.headers.get('content-type') || '';
         if (contentType.includes('application/json')) {
           const json = await response.json();
-          if (json && json.success) {
+          // A successful admin notification is not enough: the visitor must
+          // also be confirmed as delivered when a participant email exists.
+          const userDeliveryConfirmed = !data.email || json?.user_sent === true;
+          if (json && json.success && userDeliveryConfirmed) {
             emailSentResult = json;
             console.log(`[AJS Email] Successfully dispatched via ${url}:`, json);
             break;
           }
+          lastError = new Error(
+            json?.user_sent === false
+              ? 'The email service reported that the visitor email was not delivered.'
+              : 'The email service returned an incomplete delivery result.'
+          );
         } else {
           // Si le serveur a retourné une page HTML (ex: index.html sur rewrite), ignorer et essayer l'endpoint suivant
           console.warn(`[AJS Email] Non-JSON response from ${url} (${contentType}), trying next endpoint...`);
