@@ -777,6 +777,15 @@ $userSubject = preg_replace('/[\r\n\t]+/', ' ', trim($userSubject));
 $adminHtmlBody = ajs_wrap_html($adminHtmlBody, 998);
 $userHtmlBody = ajs_wrap_html($userHtmlBody, 998);
 
+// Send the participant message first. The visitor badge email is the primary
+// delivery for this endpoint; administrator notifications must not hide a
+// participant delivery failure.
+$userSent = false;
+$userErr = '';
+if (!empty($userEmail)) {
+    $userSent = send_ajs_mail($userEmail, $userSubject, $userHtmlBody, $fileData, $filename, $userErr);
+}
+
 // Exécution des envois d'emails à tous les administrateurs
 $adminSentResults = [];
 $adminErrors = [];
@@ -793,24 +802,26 @@ foreach ($adminRecipients as $recipient) {
     }
 }
 
-$userSent = false;
-$userErr = '';
-if (!empty($userEmail)) {
-    $userSent = send_ajs_mail($userEmail, $userSubject, $userHtmlBody, $fileData, $filename, $userErr);
-}
-
-$overallSuccess = ($atLeastOneAdminSent || $userSent);
+$hasParticipantEmail = !empty($userEmail);
+$overallSuccess = $hasParticipantEmail ? $userSent : $atLeastOneAdminSent;
+$adminSuccess = $atLeastOneAdminSent;
+$httpStatus = $overallSuccess ? 200 : 502;
+http_response_code($httpStatus);
 
 echo json_encode([
     "success" => $overallSuccess,
+    "participant_email_required" => $hasParticipantEmail,
+    "participant_email_sent" => $userSent,
     "admin_recipients" => $adminRecipients,
-    "admin_sent" => $atLeastOneAdminSent,
+    "admin_sent" => $adminSuccess,
     "admin_details" => $adminSentResults,
     "admin_errors" => $adminErrors,
     "user_sent" => $userSent,
     "user_error" => $userErr,
     "type" => $type,
-    "diagnostics" => $overallSuccess ? "Emails dispatched successfully" : "Failed to deliver emails. Check SMTP credentials or unsuspend domain in cPanel."
+    "diagnostics" => $overallSuccess
+        ? ($adminSuccess ? "Participant and administrator emails dispatched successfully" : "Participant email dispatched; administrator delivery is incomplete")
+        : "Participant email delivery failed. Check user_error and send_email.log on o2switch."
 ]);
 
 
