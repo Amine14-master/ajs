@@ -9,6 +9,16 @@ const ALLOWED_EVENTS = new Set([
 const ALLOWED_DEVICES = new Set(['mobile', 'tablet', 'desktop']);
 
 const clean = (value, max = 160) => typeof value === 'string' ? value.slice(0, max) : null;
+const normalizeTrafficSource = (value) => {
+  const normalized = String(value || '').trim().toLowerCase();
+  if (!normalized || ['direct', 'none', '(none)', 'null', 'undefined'].includes(normalized)) return 'direct';
+  if (normalized === 'ig' || normalized.includes('instagram')) return 'instagram';
+  if (normalized === 'fb' || normalized.includes('facebook')) return 'facebook';
+  if (normalized === 'yt' || normalized.includes('youtube')) return 'youtube';
+  if (normalized.includes('google') || normalized === 'g') return 'google';
+  if (['referral', 'referrer'].includes(normalized)) return 'referral';
+  return normalized.replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0] || 'other';
+};
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ success: false, message: 'Method Not Allowed' });
@@ -21,10 +31,11 @@ export default async function handler(req, res) {
       eventName: body.eventName,
       sessionId: clean(body.sessionId, 100),
       registrationId: clean(body.registrationId, 100),
+      attemptId: clean(body.attemptId, 100),
       pageUrl: clean(body.pageUrl, 500),
       deviceType: body.deviceType,
       browser: clean(body.browser, 40),
-      trafficSource: clean(body.trafficSource || 'direct', 80),
+      trafficSource: normalizeTrafficSource(body.trafficSource),
       utmSource: clean(body.utmSource, 120),
       utmMedium: clean(body.utmMedium, 120),
       utmCampaign: clean(body.utmCampaign, 160),

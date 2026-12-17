@@ -61,7 +61,7 @@ export default function PopupModal() {
     if (!hasSeenPopup) {
       const timer = setTimeout(() => {
         setIsOpen(true);
-        trackRegistrationEvent('registration_popup_view', { registrationStage: 'popup' });
+        trackRegistrationEvent('registration_popup_view', { registrationStage: 'popup' }, { once: true });
       }, 800);
       return () => clearTimeout(timer);
     }
@@ -253,7 +253,6 @@ export default function PopupModal() {
     setError(null);
     setFieldErrors({});
     setIsSubmitting(true);
-    trackRegistrationEvent('visitor_form_submit', { registrationStage: 'submission_attempt', eventStatus: 'started' });
 
     if (!rateLimiter.canAttempt()) {
       const waitSec = Math.ceil(rateLimiter.getTimeUntilReset() / 1000);
@@ -291,6 +290,8 @@ export default function PopupModal() {
 
     rateLimiter.recordAttempt();
     trackRegistrationEvent('visitor_form_step_completed', { registrationStage: 'form_validation' });
+    const attemptId = `attempt_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+    trackRegistrationEvent('visitor_form_submit', { registrationStage: 'submission_attempt', eventStatus: 'attempted', attemptId });
 
     try {
       const visitorsRef = ref(db, 'visitors');
@@ -301,6 +302,7 @@ export default function PopupModal() {
         const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 1200));
         const snapshot = await Promise.race([checkPromise, timeoutPromise]);
         if (snapshot && typeof snapshot.exists === 'function' && snapshot.exists()) {
+          trackRegistrationEvent('visitor_registration_failure', { registrationStage: 'registration', eventStatus: 'rejected', attemptId, metadata: { errorCategory: 'duplicate_registration' } });
           setError(t('register_visitor.form.email_exists', 'Cette adresse email est déjà inscrite.'));
           setIsSubmitting(false);
           return;
@@ -360,7 +362,7 @@ export default function PopupModal() {
         source
       });
       setIsSuccess(true);
-      trackRegistrationEvent('visitor_registration_success', { registrationStage: 'registration', registrationId: uniqueId });
+      trackRegistrationEvent('visitor_registration_success', { registrationStage: 'registration', registrationId: uniqueId, attemptId });
 
       if (scrollContainerRef.current) {
         scrollContainerRef.current.scrollTo({ top: 0, behavior: 'smooth' });
@@ -377,7 +379,7 @@ export default function PopupModal() {
         // ignore analytics error
       }
     } catch (err) {
-      trackRegistrationEvent('visitor_registration_failure', { registrationStage: 'registration', eventStatus: 'failed' });
+      trackRegistrationEvent('visitor_registration_failure', { registrationStage: 'registration', eventStatus: 'failed', attemptId, metadata: { errorCategory: 'backend_error' } });
       console.error('Visitor popup registration error:', err);
       setError('Une erreur est survenue. Veuillez réessayer.');
     } finally {

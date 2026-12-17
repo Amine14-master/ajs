@@ -13,3 +13,9 @@ Each event contains an anonymous session ID, page URL without query data, device
 The authenticated admin app exposes `/registration-analytics`. It calls `GET /api/admin-analytics` with the Firebase Auth ID token. The API validates the date range, reads analytics through the existing Firebase rules, calculates distinct-session funnel metrics, device/source performance, timeline data, popup performance, and paginated event rows. CSV export is generated in the browser from the redacted event table.
 
 Deploy the updated Firebase Realtime Database rules in `database.rules.json` before enabling the dashboard. The `analytics_events` write rule accepts only new, schema-shaped events; reads require an authenticated Firebase user. No new database or credentials are introduced.
+
+## Counting and legacy data
+
+The dashboard separates event totals from distinct anonymous sessions. Popup views are raw impressions; unique popup viewers are distinct session IDs. Submission attempts use the new `attemptId`; historical records without one fall back to one attempt per session/event type. Successful registrations are reconciled against confirmed `visitors` records for the selected period. Backend failures require a final `visitor_registration_failure` with `eventStatus: "failed"`; attempts with no final outcome remain pending and are not counted as failures.
+
+Traffic-source grouping normalizes aliases such as `ig`, `instagram.com`, and `instagram` while retaining the original UTM fields. Timeline dates use the `Africa/Algiers` timezone and include zero-registration days across the selected range.

@@ -1,3 +1,6 @@
+import { db } from '../firebase';
+import { push, ref } from 'firebase/database';
+
 const EVENT_NAMES = new Set([
   'homepage_view',
   'registration_popup_view',
@@ -15,9 +18,6 @@ const EVENT_NAMES = new Set([
   'visitor_badge_email_sent',
   'visitor_badge_email_failed'
 ]);
-
-import { db } from '../firebase';
-import { push, ref } from 'firebase/database';
 
 const SESSION_KEY = 'ajs_analytics_session_id';
 
@@ -42,7 +42,7 @@ function getDeviceType() {
 function getTrafficSource() {
   const params = new URLSearchParams(window.location.search);
   const source = params.get('utm_source') || params.get('source');
-  if (source) return source.toLowerCase();
+  if (source) return normalizeTrafficSource(source);
   const referrer = document.referrer;
   if (!referrer) return 'direct';
   try {
@@ -57,13 +57,30 @@ function getTrafficSource() {
   }
 }
 
-const sentOnce = new Set();
+export function normalizeTrafficSource(value) {
+  const normalized = String(value || '').trim().toLowerCase();
+  if (!normalized || ['direct', 'none', '(none)', 'null', 'undefined'].includes(normalized)) return 'direct';
+  if (normalized === 'ig' || normalized.includes('instagram')) return 'instagram';
+  if (normalized === 'fb' || normalized.includes('facebook')) return 'facebook';
+  if (normalized === 'yt' || normalized.includes('youtube')) return 'youtube';
+  if (normalized.includes('google') || normalized === 'g') return 'google';
+  if (['referral', 'referrer'].includes(normalized)) return 'referral';
+  return normalized.replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0] || 'other';
+}
+
+function hasSentDedupeKey(key) {
+  try { return sessionStorage.getItem(`ajs_analytics_sent:${key}`) === '1'; } catch { return false; }
+}
+
+function markDedupeKey(key) {
+  try { sessionStorage.setItem(`ajs_analytics_sent:${key}`, '1'); } catch { /* best effort */ }
+}
 
 export function trackRegistrationEvent(eventName, details = {}, options = {}) {
   if (typeof window === 'undefined' || !EVENT_NAMES.has(eventName)) return;
   const dedupeKey = options.dedupeKey || (options.once ? `${eventName}:${window.location.pathname}` : null);
-  if (dedupeKey && sentOnce.has(dedupeKey)) return;
-  if (dedupeKey) sentOnce.add(dedupeKey);
+  if (dedupeKey && hasSentDedupeKey(dedupeKey)) return;
+  if (dedupeKey) markDedupeKey(dedupeKey);
 
   const params = new URLSearchParams(window.location.search);
   const payload = {
@@ -72,13 +89,14 @@ export function trackRegistrationEvent(eventName, details = {}, options = {}) {
     pageUrl: `${window.location.origin}${window.location.pathname}`,
     deviceType: getDeviceType(),
     browser: navigator.userAgent.includes('Edg/') ? 'edge' : navigator.userAgent.includes('Chrome') ? 'chrome' : navigator.userAgent.includes('Firefox') ? 'firefox' : navigator.userAgent.includes('Safari') ? 'safari' : 'other',
-    trafficSource: getTrafficSource(),
+    trafficSource: normalizeTrafficSource(details.trafficSource || getTrafficSource()),
     utmSource: params.get('utm_source') || null,
     utmMedium: params.get('utm_medium') || null,
     utmCampaign: params.get('utm_campaign') || null,
     registrationStage: details.registrationStage || null,
     eventStatus: details.eventStatus || 'completed',
     registrationId: details.registrationId || null,
+    attemptId: details.attemptId || null,
     metadata: details.metadata || null
   };
 

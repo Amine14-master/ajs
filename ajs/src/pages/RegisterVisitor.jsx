@@ -171,7 +171,6 @@ export default function RegisterVisitor() {
     setIsSubmitting(true);
     setError(null);
     setFieldErrors({});
-    trackRegistrationEvent('visitor_form_submit', { registrationStage: 'submission_attempt', eventStatus: 'started' });
     
     // Client-side rate limiting
     if (!rateLimiter.canAttempt()) {
@@ -211,6 +210,8 @@ export default function RegisterVisitor() {
     
     rateLimiter.recordAttempt();
     trackRegistrationEvent('visitor_form_step_completed', { registrationStage: 'form_validation' });
+    const attemptId = `attempt_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+    trackRegistrationEvent('visitor_form_submit', { registrationStage: 'submission_attempt', eventStatus: 'attempted', attemptId });
     
     try {
       const visitorsRef = ref(db, 'visitors');
@@ -222,6 +223,7 @@ export default function RegisterVisitor() {
         const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 1200));
         const snapshot = await Promise.race([checkPromise, timeoutPromise]);
         if (snapshot && typeof snapshot.exists === 'function' && snapshot.exists()) {
+          trackRegistrationEvent('visitor_registration_failure', { registrationStage: 'registration', eventStatus: 'rejected', attemptId, metadata: { errorCategory: 'duplicate_registration' } });
           setError(t('register_visitor.form.email_exists', 'Cette adresse email est déjà inscrite.'));
           setIsSubmitting(false);
           return;
@@ -287,7 +289,7 @@ export default function RegisterVisitor() {
         source: source
       });
       setIsSuccess(true);
-      trackRegistrationEvent('visitor_registration_success', { registrationStage: 'registration', registrationId: uniqueId });
+      trackRegistrationEvent('visitor_registration_success', { registrationStage: 'registration', registrationId: uniqueId, attemptId });
 
       // Meta Pixel + CAPI Conversion Tracking (CompleteRegistration & Lead)
       try {
@@ -322,7 +324,7 @@ export default function RegisterVisitor() {
         console.warn('[Meta Tracking] Visitor tracking error:', metaErr);
       }
     } catch (error) {
-      trackRegistrationEvent('visitor_registration_failure', { registrationStage: 'registration', eventStatus: 'failed' });
+      trackRegistrationEvent('visitor_registration_failure', { registrationStage: 'registration', eventStatus: 'failed', attemptId, metadata: { errorCategory: 'backend_error' } });
       console.error("Error adding visitor document: ", error);
       setError(t('register_visitor.form.error', "Une erreur s'est produite lors de l'inscription."));
     } finally {
