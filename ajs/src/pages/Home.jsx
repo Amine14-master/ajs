@@ -9,8 +9,6 @@ import AgendaPreview from '../sections/AgendaPreview';
 import StatsSection from '../sections/StatsSection';
 import ScrollReveal from '../components/ScrollReveal';
 
-import AlgerBanner from '../sections/AlgerBanner';
-
 // Lazy load below-the-fold components
 const Showcase = lazy(() => import('../sections/Showcase'));
 const Gallery3D = lazy(() => import('../sections/Gallery3D'));
@@ -27,7 +25,6 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <AlgerBanner />
       
       {/* Features slides in from left */}
       <ScrollReveal direction="left" distance={60} duration={0.9}>
