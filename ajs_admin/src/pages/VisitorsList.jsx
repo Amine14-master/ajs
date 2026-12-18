@@ -187,6 +187,20 @@ export default function VisitorsList() {
           <p className="text-text-muted font-medium">Gerez et consultez la liste des visiteurs ayant demande un badge.</p>
         </div>
         <div className="flex flex-col md:flex-row items-center gap-3 w-full md:w-auto">
+          <div
+            className="bg-white/70 backdrop-blur-md border border-border-subtle rounded-xl px-4 py-2 shadow-sm flex items-center gap-3 w-full md:w-auto"
+            title="Nombre exact de fiches présentes dans la collection Firebase visitors."
+          >
+            <div className="w-9 h-9 rounded-lg bg-primary-500/10 text-primary-600 flex items-center justify-center">
+              <Users size={19} />
+            </div>
+            <div className="leading-tight">
+              <p className="text-[11px] uppercase tracking-wider font-bold text-text-muted">Visiteurs inscrits</p>
+              <p className="text-xl font-black text-text-main tabular-nums">
+                {loading ? '…' : visitors.length.toLocaleString('fr-FR')}
+              </p>
+            </div>
+          </div>
           <button 
             onClick={() => setScannerOpen(true)}
             className="bg-gradient-to-r from-primary-600 to-primary-500 text-white px-5 py-2.5 rounded-xl flex items-center gap-2 font-bold shadow-lg shadow-primary-500/30 hover:shadow-primary-500/50 transition-all hover:-translate-y-0.5 w-full md:w-auto justify-center"
