@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { db } from '../firebase';
+import { auth, db, firebaseConfig } from '../firebase';
 import { onValue, ref } from 'firebase/database';
 import { ArrowUpRight, BarChart3, Building2, CalendarDays, CheckCircle2, MailCheck, QrCode, TrendingUp, Trophy, UserCheck, Users } from 'lucide-react';
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
@@ -30,7 +30,8 @@ export default function Dashboard() {
   useEffect(() => {
     let active = true;
     const snapshots = {};
-    const paths = { visitors: 'visitors', exhibitors: 'exhibitors', sponsors: 'sponsors' };
+    const paths = { exhibitors: 'exhibitors', sponsors: 'sponsors' };
+    let freshVisitorsLoaded = false;
     setLoading(true); setError('');
     const updateStats = () => {
       if (!active || Object.keys(snapshots).length !== Object.keys(paths).length) return;
@@ -38,7 +39,13 @@ export default function Dashboard() {
         const visitorsSnap = snapshots.visitors;
         const exhibitorsSnap = snapshots.exhibitors;
         const sponsorsSnap = snapshots.sponsors;
-        const readRows = (snapshot) => { const rows = []; if (snapshot.exists()) snapshot.forEach((child) => rows.push({ id: child.key, ...child.val() })); return rows; };
+        const readRows = (snapshot) => {
+          if (!snapshot) return [];
+          if (typeof snapshot.exists !== 'function') return Object.entries(snapshot || {}).map(([id, value]) => ({ id, ...value }));
+          const rows = [];
+          if (snapshot.exists()) snapshot.forEach((child) => rows.push({ id: child.key, ...child.val() }));
+          return rows;
+        };
         const visitors = readRows(visitorsSnap); const exhibitors = readRows(exhibitorsSnap); const sponsors = readRows(sponsorsSnap);
         const today = algeriaDate(Date.now()); const dayStart = new Date(`${today}T00:00:00+01:00`).getTime(); const sevenDaysAgo = dayStart - 6 * 86400000;
         const sourceCounts = {};
@@ -69,6 +76,25 @@ export default function Dashboard() {
     }, (readError) => {
       if (active) { setError(readError.message || 'Impossible de lire les données Firebase.'); setLoading(false); }
     }));
+    unsubscribers.push(onValue(ref(db, 'visitors'), (snapshot) => {
+      if (!freshVisitorsLoaded) { snapshots.visitors = snapshot; updateStats(); }
+    }, () => {}));
+    const loadFreshVisitors = async () => {
+      try {
+        const token = auth.currentUser ? await auth.currentUser.getIdToken() : '';
+        const response = await fetch(`${firebaseConfig.databaseURL}/visitors.json?auth=${encodeURIComponent(token)}&_=${Date.now()}`, { cache: 'no-store' });
+        if (!response.ok) throw new Error(`Visitor database request failed (${response.status})`);
+        freshVisitorsLoaded = true;
+        snapshots.visitors = await response.json();
+        updateStats();
+      } catch (readError) {
+        if (active) {
+          setError(readError.message || 'Impossible de lire les visiteurs depuis Firebase.');
+          if (snapshots.visitors) updateStats();
+        }
+      }
+    };
+    loadFreshVisitors();
     return () => { active = false; unsubscribers.forEach((unsubscribe) => unsubscribe()); };
   }, []);
 

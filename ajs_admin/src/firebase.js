@@ -6,7 +6,7 @@ import { getAuth } from "firebase/auth";
 
 // Your web app's Firebase configuration
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
+export const firebaseConfig = {
   apiKey: "AIzaSyBS_s-Bh0mgv6X1qiMrKv7LlI6z8Ra8Szg",
   authDomain: "ajss-226ba.firebaseapp.com",
   databaseURL: "https://ajss-226ba-default-rtdb.europe-west1.firebasedatabase.app",
