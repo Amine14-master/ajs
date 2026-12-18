@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { db } from '../firebase';
-import { get, ref } from 'firebase/database';
+import { onValue, ref } from 'firebase/database';
 import { ArrowUpRight, BarChart3, Building2, CalendarDays, CheckCircle2, MailCheck, QrCode, TrendingUp, Trophy, UserCheck, Users } from 'lucide-react';
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import GlassCard from '../components/GlassCard';
@@ -29,10 +29,15 @@ export default function Dashboard() {
 
   useEffect(() => {
     let active = true;
-    const fetchStats = async () => {
-      setLoading(true); setError('');
+    const snapshots = {};
+    const paths = { visitors: 'visitors', exhibitors: 'exhibitors', sponsors: 'sponsors' };
+    setLoading(true); setError('');
+    const updateStats = () => {
+      if (!active || Object.keys(snapshots).length !== Object.keys(paths).length) return;
       try {
-        const [visitorsSnap, exhibitorsSnap, sponsorsSnap] = await Promise.all([get(ref(db, 'visitors')), get(ref(db, 'exhibitors')), get(ref(db, 'sponsors'))]);
+        const visitorsSnap = snapshots.visitors;
+        const exhibitorsSnap = snapshots.exhibitors;
+        const sponsorsSnap = snapshots.sponsors;
         const readRows = (snapshot) => { const rows = []; if (snapshot.exists()) snapshot.forEach((child) => rows.push({ id: child.key, ...child.val() })); return rows; };
         const visitors = readRows(visitorsSnap); const exhibitors = readRows(exhibitorsSnap); const sponsors = readRows(sponsorsSnap);
         const today = algeriaDate(Date.now()); const dayStart = new Date(`${today}T00:00:00+01:00`).getTime(); const sevenDaysAgo = dayStart - 6 * 86400000;
@@ -51,12 +56,20 @@ export default function Dashboard() {
           sourceData: Object.entries(sourceCounts).map(([name, value]) => ({ name, value })).sort((a, b) => b.value - a.value), trend,
           attendance: [{ name: 'Scannés', value: visitors.filter((visitor) => visitor.status === 'scanné').length }, { name: 'En attente', value: visitors.filter((visitor) => visitor.status !== 'scanné').length }]
         };
-        if (active) setData(nextData);
-      } catch (fetchError) { if (active) setError(fetchError.message || 'Impossible de charger les statistiques.'); }
-      finally { if (active) setLoading(false); }
+        setData(nextData);
+        setLoading(false);
+      } catch (fetchError) {
+        setError(fetchError.message || 'Impossible de charger les statistiques.');
+        setLoading(false);
+      }
     };
-    fetchStats();
-    return () => { active = false; };
+    const unsubscribers = Object.entries(paths).map(([key, path]) => onValue(ref(db, path), (snapshot) => {
+      snapshots[key] = snapshot;
+      updateStats();
+    }, (readError) => {
+      if (active) { setError(readError.message || 'Impossible de lire les données Firebase.'); setLoading(false); }
+    }));
+    return () => { active = false; unsubscribers.forEach((unsubscribe) => unsubscribe()); };
   }, []);
 
   const badgeCoverage = useMemo(() => data?.totalVisitors ? Math.round((data.badges / data.totalVisitors) * 100) : 0, [data]);
