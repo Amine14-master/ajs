@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { auth, db, firebaseConfig } from '../firebase';
-import { onValue, ref } from 'firebase/database';
+import { auth, firebaseConfig } from '../firebase';
 import { ArrowUpRight, BarChart3, Building2, CalendarDays, CheckCircle2, MailCheck, QrCode, TrendingUp, Trophy, UserCheck, Users } from 'lucide-react';
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import GlassCard from '../components/GlassCard';
@@ -29,75 +28,118 @@ export default function Dashboard() {
 
   useEffect(() => {
     let active = true;
-    const snapshots = {};
-    const paths = { exhibitors: 'exhibitors', sponsors: 'sponsors' };
-    let freshVisitorsLoaded = false;
-    setLoading(true); setError('');
-    const updateStats = () => {
-      if (!active || Object.keys(snapshots).length !== Object.keys(paths).length) return;
-      try {
-        const visitorsSnap = snapshots.visitors;
-        const exhibitorsSnap = snapshots.exhibitors;
-        const sponsorsSnap = snapshots.sponsors;
-        const readRows = (snapshot) => {
-          if (!snapshot) return [];
-          if (typeof snapshot.exists !== 'function') return Object.entries(snapshot || {}).map(([id, value]) => ({ id, ...value }));
-          const rows = [];
-          if (snapshot.exists()) snapshot.forEach((child) => rows.push({ id: child.key, ...child.val() }));
-          return rows;
-        };
-        const visitors = readRows(visitorsSnap); const exhibitors = readRows(exhibitorsSnap); const sponsors = readRows(sponsorsSnap);
-        const today = algeriaDate(Date.now()); const dayStart = new Date(`${today}T00:00:00+01:00`).getTime(); const sevenDaysAgo = dayStart - 6 * 86400000;
-        const sourceCounts = {};
-        visitors.forEach((visitor) => { const source = sourceName(visitor.source); sourceCounts[source] = (sourceCounts[source] || 0) + 1; });
-        const dateKeys = Array.from({ length: 7 }, (_, index) => algeriaDate(dayStart + (index - 6) * 86400000));
-        const trend = dateKeys.map((date) => ({ date, label: formatDate(date), registrations: visitors.filter((visitor) => algeriaDate(visitor.createdAt) === date).length }));
-        const nextData = {
-          totalVisitors: visitors.length,
-          todayVisitors: visitors.filter((visitor) => visitor.createdAt >= dayStart).length,
-          last7Visitors: visitors.filter((visitor) => visitor.createdAt >= sevenDaysAgo).length,
-          scannedVisitors: visitors.filter((visitor) => visitor.status === 'scanné').length,
-          badges: visitors.filter((visitor) => Boolean(visitor.badgeUrl)).length,
-          totalExhibitors: exhibitors.length, totalSponsors: sponsors.length,
-          pendingApprovals: exhibitors.filter((item) => item.status === 'pending').length + sponsors.filter((item) => item.status === 'pending').length,
-          sourceData: Object.entries(sourceCounts).map(([name, value]) => ({ name, value })).sort((a, b) => b.value - a.value), trend,
-          attendance: [{ name: 'Scannés', value: visitors.filter((visitor) => visitor.status === 'scanné').length }, { name: 'En attente', value: visitors.filter((visitor) => visitor.status !== 'scanné').length }]
-        };
-        setData(nextData);
-        setLoading(false);
-      } catch (fetchError) {
-        setError(fetchError.message || 'Impossible de charger les statistiques.');
+    let timer;
+    let inFlight = false;
+    let failures = 0;
+    const user = auth.currentUser;
+    if (!user) {
+      setError('Veuillez vous reconnecter pour charger les statistiques.');
+      setLoading(false);
+      return;
+    }
+    const cacheKey = `ajs-dashboard-v1:${user.uid}`;
+    try {
+      const cached = JSON.parse(sessionStorage.getItem(cacheKey) || 'null');
+      if (cached?.stats && Number.isFinite(cached.savedAt)) {
+        setData(cached.stats);
+        setError('Affichage des dernières statistiques confirmées. Actualisation en cours.');
         setLoading(false);
       }
+    } catch { /* Storage may be unavailable. */ }
+
+    const calculate = (collections) => {
+      const visitors = Object.values(collections.visitors || {}).filter(Boolean);
+      const exhibitors = Object.values(collections.exhibitors || {}).filter(Boolean);
+      const sponsors = Object.values(collections.sponsors || {}).filter(Boolean);
+      const today = algeriaDate(Date.now());
+      const dayStart = new Date(`${today}T00:00:00+01:00`).getTime();
+      const sevenDaysAgo = dayStart - 6 * 86400000;
+      const sourceCounts = {};
+      visitors.forEach((visitor) => {
+        const source = sourceName(visitor.source);
+        sourceCounts[source] = (sourceCounts[source] || 0) + 1;
+      });
+      const dateKeys = Array.from({ length: 7 }, (_, index) => algeriaDate(dayStart + (index - 6) * 86400000));
+      const trend = dateKeys.map((date) => ({
+        date, label: formatDate(date),
+        registrations: visitors.filter((visitor) => Number.isFinite(visitor.createdAt) && algeriaDate(visitor.createdAt) === date).length
+      }));
+      const scannedVisitors = visitors.filter((visitor) => visitor.status === 'scanné').length;
+      return {
+        totalVisitors: visitors.length,
+        todayVisitors: visitors.filter((visitor) => visitor.createdAt >= dayStart && visitor.createdAt < dayStart + 86400000).length,
+        last7Visitors: visitors.filter((visitor) => visitor.createdAt >= sevenDaysAgo && visitor.createdAt < dayStart + 86400000).length,
+        scannedVisitors,
+        badges: visitors.filter((visitor) => Boolean(visitor.badgeUrl)).length,
+        totalExhibitors: exhibitors.length, totalSponsors: sponsors.length,
+        pendingApprovals: exhibitors.filter((item) => item.status === 'pending').length + sponsors.filter((item) => item.status === 'pending').length,
+        sourceData: Object.entries(sourceCounts).map(([name, value]) => ({ name, value })).sort((a, b) => b.value - a.value),
+        trend,
+        attendance: [{ name: 'Scannés', value: scannedVisitors }, { name: 'En attente', value: visitors.length - scannedVisitors }]
+      };
     };
-    const unsubscribers = Object.entries(paths).map(([key, path]) => onValue(ref(db, path), (snapshot) => {
-      snapshots[key] = snapshot;
-      updateStats();
-    }, (readError) => {
-      if (active) { setError(readError.message || 'Impossible de lire les données Firebase.'); setLoading(false); }
-    }));
-    unsubscribers.push(onValue(ref(db, 'visitors'), (snapshot) => {
-      if (!freshVisitorsLoaded) { snapshots.visitors = snapshot; updateStats(); }
-    }, () => {}));
-    const loadFreshVisitors = async () => {
+    const refresh = async () => {
+      if (!active || inFlight) return;
+      clearTimeout(timer);
+      if (!navigator.onLine) {
+        setError('Connexion interrompue. Nouvelle tentative au retour du réseau.');
+        setLoading(false);
+        timer = setTimeout(refresh, 15000);
+        return;
+      }
+      inFlight = true;
       try {
-        const token = auth.currentUser ? await auth.currentUser.getIdToken() : '';
-        const response = await fetch(`${firebaseConfig.databaseURL}/visitors.json?auth=${encodeURIComponent(token)}&_=${Date.now()}`, { cache: 'no-store' });
-        if (!response.ok) throw new Error(`Visitor database request failed (${response.status})`);
-        freshVisitorsLoaded = true;
-        snapshots.visitors = await response.json();
-        updateStats();
-      } catch (readError) {
+        const read = async (forceRefresh = false) => {
+          const token = await user.getIdToken(forceRefresh);
+          const controller = new AbortController();
+          const timeout = setTimeout(() => controller.abort(), 25000);
+          try {
+            const entries = await Promise.all(['visitors', 'exhibitors', 'sponsors'].map(async (path) => {
+              const url = `${firebaseConfig.databaseURL}/${path}.json?auth=${encodeURIComponent(token)}&_=${Date.now()}`;
+              const response = await fetch(url, { cache: 'no-store', signal: controller.signal });
+              if (response.status === 401) throw Object.assign(new Error('Session expirée'), { unauthorized: true });
+              if (!response.ok) throw new Error('Lecture Firebase impossible');
+              return [path, await response.json()];
+            }));
+            return Object.fromEntries(entries);
+          } finally { clearTimeout(timeout); controller.abort(); }
+        };
+        let collections;
+        try { collections = await read(); }
+        catch (readError) {
+          if (!readError.unauthorized) throw readError;
+          collections = await read(true);
+        }
+        if (!active) return;
+        const stats = calculate(collections);
+        setData(stats);
+        setError('');
+        failures = 0;
+        try { sessionStorage.setItem(cacheKey, JSON.stringify({ stats, savedAt: Date.now() })); } catch { /* Storage may be unavailable. */ }
+      } catch {
         if (active) {
-          setError(readError.message || 'Impossible de lire les visiteurs depuis Firebase.');
-          if (snapshots.visitors) updateStats();
+          failures += 1;
+          setError('Actualisation impossible. Les dernières valeurs confirmées restent affichées si disponibles. Nouvelle tentative automatique.');
+        }
+      } finally {
+        inFlight = false;
+        if (active) {
+          setLoading(false);
+          timer = setTimeout(refresh, failures ? Math.min(60000, 2000 * 2 ** Math.min(failures - 1, 5)) : 60000);
         }
       }
     };
-    loadFreshVisitors();
-    return () => { active = false; unsubscribers.forEach((unsubscribe) => unsubscribe()); };
+    const resume = () => { if (document.visibilityState !== 'hidden') refresh(); };
+    refresh();
+    window.addEventListener('online', resume);
+    document.addEventListener('visibilitychange', resume);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+      window.removeEventListener('online', resume);
+      document.removeEventListener('visibilitychange', resume);
+    };
   }, []);
-
   const badgeCoverage = useMemo(() => data?.totalVisitors ? Math.round((data.badges / data.totalVisitors) * 100) : 0, [data]);
   const attendanceRate = useMemo(() => data?.totalVisitors ? Math.round((data.scannedVisitors / data.totalVisitors) * 100) : 0, [data]);
   if (loading) return <div className="min-h-[60vh] flex items-center justify-center"><div className="size-10 rounded-full border-4 border-primary-500/20 border-t-primary-500 animate-spin" /></div>;
