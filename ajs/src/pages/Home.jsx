@@ -89,7 +89,7 @@ export default function Home() {
         
         {/* Exhibitors slides from right */}
         <ScrollReveal direction="right" distance={60} duration={0.9}>
-          <Exhibitors limit={8} />
+          <Exhibitors />
         </ScrollReveal>
         
         <div className="section-divider" />
