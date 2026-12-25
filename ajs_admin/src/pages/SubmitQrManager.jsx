@@ -60,7 +60,7 @@ export default function SubmitQrManager() {
   const [loading, setLoading] = useState(true);
 
   const [activeView, setActiveView] = useState('qr'); // 'qr' | 'cvs'
-  const [collectionFilter, setCollectionFilter] = useState('Exposant');
+  const [collectionFilter, setCollectionFilter] = useState('Tous');
   const [qrStatusFilter, setQrStatusFilter] = useState('all');
   const [cvStatusFilter, setCvStatusFilter] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
@@ -150,7 +150,6 @@ export default function SubmitQrManager() {
     () =>
       companies.filter(
         (c) =>
-          c.collection === 'Exposant' &&
           (c.status === 'approved' || c.status === 'accepted') &&
           !vaultMap[c.id]
       ),
@@ -250,7 +249,7 @@ export default function SubmitQrManager() {
     if (approvedMissing.length === 0) return;
     if (
       !window.confirm(
-        `Créer les identifiants (username/mot de passe) et les codes QR pour ${approvedMissing.length} exposant(s) accepté(s) ?`
+        `Créer les identifiants (username/mot de passe) et les codes QR pour ${approvedMissing.length} exposant(s) & sponsor(s) accepté(s) ?`
       )
     ) {
       return;
