@@ -61,7 +61,7 @@ export default function SubmitQrManager() {
 
   const [activeView, setActiveView] = useState('qr'); // 'qr' | 'cvs'
   const [collectionFilter, setCollectionFilter] = useState('Tous');
-  const [qrStatusFilter, setQrStatusFilter] = useState('all');
+  const [qrStatusFilter, setQrStatusFilter] = useState('home');
   const [cvStatusFilter, setCvStatusFilter] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
   const [cvExposantFilter, setCvExposantFilter] = useState('all');
@@ -86,7 +86,9 @@ export default function SubmitQrManager() {
     const u1 = onValue(ref(db, 'exhibitors'), (snap) => {
       const list = [];
       if (snap.exists()) {
-        snap.forEach((child) => list.push({ id: child.key, collection: 'Exposant', ...child.val() }));
+        snap.forEach((child) => {
+          list.push({ id: child.key, collection: 'Exposant', ...child.val() });
+        });
       }
       exhList = list;
       combine();
@@ -95,7 +97,9 @@ export default function SubmitQrManager() {
     const u2 = onValue(ref(db, 'sponsors'), (snap) => {
       const list = [];
       if (snap.exists()) {
-        snap.forEach((child) => list.push({ id: child.key, collection: 'Sponsor', ...child.val() }));
+        snap.forEach((child) => {
+          list.push({ id: child.key, collection: 'Sponsor', ...child.val() });
+        });
       }
       spoList = list;
       combine();
@@ -146,11 +150,18 @@ export default function SubmitQrManager() {
     return counts;
   }, [cvMap]);
 
+  const isOnHomePage = (c) => {
+    const isApproved = c.status === 'approved' || c.status === 'accepted';
+    const hasLogo = Boolean(String(c.logo || c.logo_url || '').trim());
+    return isApproved && hasLogo;
+  };
+
   const approvedMissing = useMemo(
     () =>
       companies.filter(
         (c) =>
-          (c.status === 'approved' || c.status === 'accepted') &&
+          (c.collection === 'Exposant' || c.collection === 'Sponsor') &&
+          isOnHomePage(c) &&
           !vaultMap[c.id]
       ),
     [companies, vaultMap]
@@ -183,6 +194,7 @@ export default function SubmitQrManager() {
       const matchCol = collectionFilter === 'Tous' || c.collection === collectionFilter;
       const matchQrStatus =
         qrStatusFilter === 'all' ||
+        (qrStatusFilter === 'home' && (Boolean(vault) || isOnHomePage(c))) ||
         (qrStatusFilter === 'approved' && (c.status === 'approved' || c.status === 'accepted')) ||
         (qrStatusFilter === 'configured' && Boolean(vault)) ||
         (qrStatusFilter === 'missing' && !vault);
@@ -249,7 +261,7 @@ export default function SubmitQrManager() {
     if (approvedMissing.length === 0) return;
     if (
       !window.confirm(
-        `Créer les identifiants (username/mot de passe) et les codes QR pour ${approvedMissing.length} exposant(s) & sponsor(s) accepté(s) ?`
+        `Créer les identifiants (username/mot de passe) et les codes QR pour ${approvedMissing.length} exposant(s) accepté(s) ?`
       )
     ) {
       return;
@@ -333,7 +345,7 @@ export default function SubmitQrManager() {
               {bulkProgress ? <Loader2 size={17} className="animate-spin" /> : <Wand2 size={17} />}
               {bulkProgress
                 ? `${bulkProgress.done}/${bulkProgress.total}...`
-                : `Générer en masse (${approvedMissing.length})`}
+                : `Générer QR accueil (${approvedMissing.length})`}
             </button>
           )}
           <a
@@ -376,18 +388,16 @@ export default function SubmitQrManager() {
           <div className="inline-flex bg-white p-1 rounded-xl border border-border-subtle">
             <button
               onClick={() => setActiveView('qr')}
-              className={`px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-1.5 transition-all ${
-                activeView === 'qr' ? 'bg-ajs-navy text-white shadow-sm' : 'text-text-muted hover:text-text-main'
-              }`}
+              className={`px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-1.5 transition-all ${activeView === 'qr' ? 'bg-ajs-navy text-white shadow-sm' : 'text-text-muted hover:text-text-main'
+                }`}
             >
               <QrCode size={16} />
               Codes QR &amp; Accès
             </button>
             <button
               onClick={() => setActiveView('cvs')}
-              className={`px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-1.5 transition-all ${
-                activeView === 'cvs' ? 'bg-ajs-navy text-white shadow-sm' : 'text-text-muted hover:text-text-main'
-              }`}
+              className={`px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-1.5 transition-all ${activeView === 'cvs' ? 'bg-ajs-navy text-white shadow-sm' : 'text-text-muted hover:text-text-main'
+                }`}
             >
               <FileText size={16} />
               CVs reçus ({flatCvs.length})
@@ -404,9 +414,8 @@ export default function SubmitQrManager() {
                       setCollectionFilter(tab);
                       if (focusExposantId) setSearchParams({});
                     }}
-                    className={`px-3.5 py-2 rounded-lg text-xs font-extrabold transition-all ${
-                      collectionFilter === tab ? 'bg-slate-900 text-white' : 'text-text-muted'
-                    }`}
+                    className={`px-3.5 py-2 rounded-lg text-xs font-extrabold transition-all ${collectionFilter === tab ? 'bg-slate-900 text-white' : 'text-text-muted'
+                      }`}
                   >
                     {tab === 'Tous' ? 'Tous' : `${tab}s`}
                   </button>
@@ -417,6 +426,7 @@ export default function SubmitQrManager() {
                 onChange={(e) => setQrStatusFilter(e.target.value)}
                 className="bg-white border border-border-subtle rounded-xl px-3.5 py-2 text-xs font-bold text-text-main"
               >
+                <option value="home">Page d&apos;accueil (avec logo)</option>
                 <option value="all">Tous statuts</option>
                 <option value="approved">Acceptés uniquement</option>
                 <option value="configured">Compte QR créé</option>
@@ -513,9 +523,8 @@ export default function SubmitQrManager() {
                     return (
                       <tr
                         key={company.id}
-                        className={`hover:bg-slate-50/80 transition-colors ${
-                          focusExposantId === company.id ? 'bg-sky-50/70' : ''
-                        }`}
+                        className={`hover:bg-slate-50/80 transition-colors ${focusExposantId === company.id ? 'bg-sky-50/70' : ''
+                          }`}
                       >
                         <td className="p-4">
                           <div className="flex items-center gap-3">
@@ -539,11 +548,10 @@ export default function SubmitQrManager() {
                         <td className="p-4">
                           {vault ? (
                             <span
-                              className={`inline-flex px-2.5 py-1 rounded-full text-xs font-bold border ${
-                                isActive
-                                  ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                                  : 'bg-rose-50 text-rose-700 border-rose-200'
-                              }`}
+                              className={`inline-flex px-2.5 py-1 rounded-full text-xs font-bold border ${isActive
+                                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                : 'bg-rose-50 text-rose-700 border-rose-200'
+                                }`}
                             >
                               {isActive ? 'QR Actif' : 'Désactivé'}
                             </span>
@@ -607,11 +615,10 @@ export default function SubmitQrManager() {
                               setCvExposantFilter(company.id);
                               setActiveView('cvs');
                             }}
-                            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-extrabold border ${
-                              cvCount > 0
-                                ? 'bg-sky-50 text-sky-700 border-sky-200'
-                                : 'bg-slate-50 text-slate-400 border-slate-200'
-                            }`}
+                            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-extrabold border ${cvCount > 0
+                              ? 'bg-sky-50 text-sky-700 border-sky-200'
+                              : 'bg-slate-50 text-slate-400 border-slate-200'
+                              }`}
                           >
                             <FileText size={12} />
                             {cvCount}
@@ -644,11 +651,10 @@ export default function SubmitQrManager() {
                                 </button>
                                 <button
                                   onClick={() => toggleExposantActive(vault, !isActive)}
-                                  className={`p-2 rounded-xl ${
-                                    isActive
-                                      ? 'bg-emerald-50 text-emerald-600 hover:bg-rose-50 hover:text-rose-600'
-                                      : 'bg-rose-50 text-rose-600 hover:bg-emerald-50 hover:text-emerald-600'
-                                  }`}
+                                  className={`p-2 rounded-xl ${isActive
+                                    ? 'bg-emerald-50 text-emerald-600 hover:bg-rose-50 hover:text-rose-600'
+                                    : 'bg-rose-50 text-rose-600 hover:bg-emerald-50 hover:text-emerald-600'
+                                    }`}
                                   title={isActive ? 'Désactiver' : 'Activer'}
                                 >
                                   <Power size={15} />
@@ -709,9 +715,9 @@ export default function SubmitQrManager() {
                       <td className="p-4 text-xs text-slate-500 whitespace-nowrap">
                         {cv.createdAt
                           ? new Date(cv.createdAt).toLocaleString('fr-FR', {
-                              dateStyle: 'short',
-                              timeStyle: 'short',
-                            })
+                            dateStyle: 'short',
+                            timeStyle: 'short',
+                          })
                           : '—'}
                       </td>
                       <td className="p-4">
