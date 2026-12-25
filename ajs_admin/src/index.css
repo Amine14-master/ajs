@@ -3,6 +3,11 @@
 @theme {
   --color-primary-500: #0c58cb;
   --color-primary-600: #0a47a3;
+  --color-ajs-navy: #123f78;
+  --color-ajs-navy-dark: #0b2952;
+  --color-ajs-teal: #20b6b2;
+  --color-ajs-teal-dark: #159490;
+  --color-ajs-orange: #f5a126;
   
   --color-yellow-400: #facc15;
   --color-yellow-500: #eab308;

@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { db } from '../firebase';
 import { ref, get, update, remove, push, set, onValue } from 'firebase/database';
-import { Building2, Search, Download, Trash2, Edit, Plus } from 'lucide-react';
+import { Building2, Search, Download, Trash2, Edit, Plus, QrCode } from 'lucide-react';
 import GlassCard from '../components/GlassCard';
 import EditCompanyModal from '../components/EditCompanyModal';
 import gsap from 'gsap';
@@ -231,6 +231,12 @@ export default function CompaniesList() {
               className="w-full bg-white/50 backdrop-blur-md border border-border-subtle rounded-xl pl-10 pr-4 py-2 text-text-main focus:border-primary-500 outline-none transition-all shadow-sm"
             />
           </div>
+          <Link
+            to="/submit"
+            className="bg-gradient-to-r from-[#123f78] to-[#0c58cb] hover:opacity-95 text-white px-4 py-2 rounded-xl flex items-center gap-2 transition-all whitespace-nowrap shadow-sm hover:scale-105 font-bold"
+          >
+            <QrCode size={18} /> Submit QR
+          </Link>
           <button onClick={() => setEditingCompany({ isNew: true, collection: activeTab })} className="bg-primary-500 hover:bg-primary-600 text-white px-4 py-2 rounded-xl flex items-center gap-2 transition-all whitespace-nowrap shadow-sm hover:scale-105">
             <Plus size={18} /> Ajouter
           </button>
@@ -383,6 +389,13 @@ export default function CompaniesList() {
                             </button>
                           </>
                         )}
+                        <Link
+                          to={`/submit?exposant=${encodeURIComponent(company.id)}`}
+                          className="p-2 text-[#123f78] hover:bg-[#123f78]/10 rounded-lg transition-colors"
+                          title="Gérer Code QR & Accès Submit"
+                        >
+                          <QrCode size={18} />
+                        </Link>
                         <button 
                           onClick={() => setEditingCompany(company)}
                           className="p-2 text-primary-500 hover:bg-primary-500/10 rounded-lg transition-colors"

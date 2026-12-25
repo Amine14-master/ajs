@@ -20,8 +20,12 @@ export default function LoginPage() {
       await login(email, password);
     } catch (err) {
       // Generic error message to avoid leaking info about valid emails
-      setError('Identifiants invalides. Veuillez réessayer.');
-      console.error('Login error:', err.code);
+      setError(
+        err?.message?.includes('Accès refusé')
+          ? err.message
+          : 'Identifiants invalides. Veuillez réessayer.'
+      );
+      console.error('Login error:', err.code || err.message);
     } finally {
       setIsLoading(false);
     }

@@ -1,10 +1,10 @@
 {
   "rules": {
     "visitors": {
-      ".read": "auth != null",
+      ".read": "auth != null && !root.child('submit_exposant_uids').child(auth.uid).exists()",
       ".indexOn": ["email", "createdAt"],
       "$visitorId": {
-        ".write": "auth != null || !data.exists() || (!data.child('badgeUrl').exists() && newData.hasChild('badgeUrl'))"
+        ".write": "(auth != null && !root.child('submit_exposant_uids').child(auth.uid).exists()) || !data.exists() || (!data.child('badgeUrl').exists() && newData.hasChild('badgeUrl'))"
       }
     },
     "exhibitors": {
@@ -23,13 +23,13 @@
       ".indexOn": ["status"]
     },
     "messages": {
-      ".read": "auth != null",
+      ".read": "auth != null && !root.child('submit_exposant_uids').child(auth.uid).exists()",
       "$messageId": {
         ".write": "!data.exists() && newData.exists()"
       }
     },
     "email_notifications": {
-      ".read": "auth != null",
+      ".read": "auth != null && !root.child('submit_exposant_uids').child(auth.uid).exists()",
       "$notifId": {
         ".write": "!data.exists() && newData.exists()"
       }
@@ -47,10 +47,40 @@
       ".write": true
     },
     "analytics_events": {
-      ".read": "auth != null",
+      ".read": "auth != null && !root.child('submit_exposant_uids').child(auth.uid).exists()",
       ".indexOn": ["eventName", "createdAt", "sessionId", "registrationId", "trafficSource"],
       "$eventId": {
         ".write": "!data.exists() && newData.hasChildren(['eventName', 'sessionId', 'deviceType', 'createdAt']) && newData.child('eventName').isString() && newData.child('sessionId').isString() && newData.child('sessionId').val().length <= 100 && newData.child('createdAt').isNumber()"
+      }
+    },
+    "submit_public_exposants": {
+      ".read": true,
+      ".write": "auth != null && !root.child('submit_exposant_uids').child(auth.uid).exists()",
+      ".indexOn": ["exposantId", "active"]
+    },
+    "submit_login_lookup": {
+      ".read": true,
+      ".write": "auth != null && !root.child('submit_exposant_uids').child(auth.uid).exists()"
+    },
+    "submit_exposant_uids": {
+      ".read": "auth != null && !root.child('submit_exposant_uids').child(auth.uid).exists()",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || !root.child('submit_exposant_uids').child(auth.uid).exists())",
+        ".write": "auth != null && !root.child('submit_exposant_uids').child(auth.uid).exists()"
+      }
+    },
+    "submit_admin_vault": {
+      ".read": "auth != null && !root.child('submit_exposant_uids').child(auth.uid).exists()",
+      ".write": "auth != null && !root.child('submit_exposant_uids').child(auth.uid).exists()"
+    },
+    "submit_cvs": {
+      ".read": "auth != null && !root.child('submit_exposant_uids').child(auth.uid).exists()",
+      "$exposantId": {
+        ".read": "auth != null && (!root.child('submit_exposant_uids').child(auth.uid).exists() || (root.child('submit_exposant_uids').child(auth.uid).child('exposantId').val() === $exposantId && root.child('submit_exposant_uids').child(auth.uid).child('active').val() !== false))",
+        ".indexOn": ["createdAt", "status"],
+        "$submissionId": {
+          ".write": "(!data.exists() && newData.exists() && newData.hasChildren(['visitorName', 'visitorEmail', 'visitorPhone', 'cvUrl', 'exposantId', 'createdAt']) && newData.child('exposantId').val() === $exposantId && newData.child('visitorName').isString() && newData.child('cvUrl').isString() && newData.child('createdAt').isNumber()) || (data.exists() && auth != null && (!root.child('submit_exposant_uids').child(auth.uid).exists() || (root.child('submit_exposant_uids').child(auth.uid).child('exposantId').val() === $exposantId && root.child('submit_exposant_uids').child(auth.uid).child('active').val() !== false)))"
+        }
       }
     }
   }

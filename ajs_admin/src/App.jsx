@@ -12,6 +12,7 @@ import ProgrammeList from './pages/ProgrammeList';
 import MessagesList from './pages/MessagesList';
 import IntervenantsList from './pages/IntervenantsList';
 import RegistrationAnalytics from './pages/RegistrationAnalytics';
+import SubmitQrManager from './pages/SubmitQrManager';
 
 function App() {
   return (
@@ -30,6 +31,7 @@ function App() {
             <Route path="visitors" element={<VisitorsList />} />
             <Route path="approvals" element={<ApprovalRequests />} />
             <Route path="companies" element={<CompaniesList />} />
+            <Route path="submit" element={<SubmitQrManager />} />
             <Route path="partenaires" element={<PartenairesList />} />
             <Route path="programme" element={<ProgrammeList />} />
             <Route path="intervenants" element={<IntervenantsList />} />

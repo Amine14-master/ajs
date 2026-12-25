@@ -12,12 +12,22 @@ export function useAuth() {
   return context;
 }
 
+function isExposantAccount(firebaseUser) {
+  return Boolean(firebaseUser?.email && firebaseUser.email.toLowerCase().endsWith('@exposant.ajs.local'));
+}
+
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
+      if (isExposantAccount(currentUser)) {
+        await signOut(auth).catch(() => {});
+        setUser(null);
+        setLoading(false);
+        return;
+      }
       setUser(currentUser);
       setLoading(false);
     });
@@ -25,7 +35,15 @@ export function AuthProvider({ children }) {
   }, []);
 
   const login = async (email, password) => {
-    return signInWithEmailAndPassword(auth, email, password);
+    if (String(email || '').trim().toLowerCase().endsWith('@exposant.ajs.local')) {
+      throw new Error("Accès refusé : ce compte est réservé à l'espace exposant.");
+    }
+    const cred = await signInWithEmailAndPassword(auth, email, password);
+    if (isExposantAccount(cred.user)) {
+      await signOut(auth).catch(() => {});
+      throw new Error("Accès refusé : ce compte est réservé à l'espace exposant.");
+    }
+    return cred;
   };
 
   const logout = async () => {
