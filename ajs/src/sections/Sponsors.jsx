@@ -132,9 +132,9 @@ export default function Sponsors({ limit }) {
           snapshot.forEach((childSnapshot) => {
             const val = childSnapshot.val();
             // Strictly exclude institutional partners from sponsors section
-            const isPartner = ['crea', 'ahk', 'emploipartner'].some(p => 
+            const isPartner = ['crea', 'ahk', 'emploipartner', 'konrad', 'adenauer'].some(p => 
               (val.companyName || val.denomination || '').toLowerCase().includes(p) ||
-              ['partner', 'patronage', 'parrainage'].includes(val.type)
+              ['partner', 'partenaire', 'patronage', 'parrainage'].includes(val.type)
             );
             if (val.status === 'approved' && !isPartner) {
               fetchedSponsors.push({ id: childSnapshot.key, ...val });

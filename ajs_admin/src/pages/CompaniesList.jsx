@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { db } from '../firebase';
 import { ref, get, update, remove, push, set, onValue } from 'firebase/database';
 import { Building2, Search, Download, Trash2, Edit, Plus } from 'lucide-react';
@@ -213,6 +214,12 @@ export default function CompaniesList() {
             >
               Sponsors
             </button>
+            <Link
+              to="/partenaires"
+              className="flex-1 md:flex-none px-5 py-2 rounded-lg font-bold text-sm text-center text-text-muted hover:text-primary-500 transition-all"
+            >
+              Partenaires
+            </Link>
           </div>
           <div className="relative flex-1 w-full md:w-64">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-text-muted" size={18} />

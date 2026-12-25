@@ -7,6 +7,7 @@ import Dashboard from './pages/Dashboard';
 import VisitorsList from './pages/VisitorsList';
 import ApprovalRequests from './pages/ApprovalRequests';
 import CompaniesList from './pages/CompaniesList';
+import PartenairesList from './pages/PartenairesList';
 import ProgrammeList from './pages/ProgrammeList';
 import MessagesList from './pages/MessagesList';
 import IntervenantsList from './pages/IntervenantsList';
@@ -29,6 +30,7 @@ function App() {
             <Route path="visitors" element={<VisitorsList />} />
             <Route path="approvals" element={<ApprovalRequests />} />
             <Route path="companies" element={<CompaniesList />} />
+            <Route path="partenaires" element={<PartenairesList />} />
             <Route path="programme" element={<ProgrammeList />} />
             <Route path="intervenants" element={<IntervenantsList />} />
             <Route path="messages" element={<MessagesList />} />
